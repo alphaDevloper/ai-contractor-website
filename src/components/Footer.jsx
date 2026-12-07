@@ -43,6 +43,7 @@ export default function Footer({ onOpenModal }) {
             <ul className="footer-list">
               <li><Link to="/services/roof-replacement">Roof Replacement</Link></li>
               <li><Link to="/services/roof-repair">Roof Repair</Link></li>
+              <li><Link to="/services/metal-roofing">Metal Roofing</Link></li>
               <li><Link to="/services/residential-roofing">Residential Roofing</Link></li>
               <li><Link to="/services/windows">Window Replacement</Link></li>
               <li><Link to="/services/storm-damage">Hail Damage Restoration</Link></li>

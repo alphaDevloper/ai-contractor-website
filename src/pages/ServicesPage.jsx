@@ -425,6 +425,7 @@ export default function ServicesPage({ onOpenModal }) {
                         onChange={(e) => setFormData({...formData, service: e.target.value})}
                       >
                         <option value="Residential Roof Replacement">Residential Roof Replacement</option>
+                        <option value="Metal Roofing">Metal Roofing</option>
                         <option value="Hail & Storm Damage Restoration">Hail & Storm Damage Restoration</option>
                         <option value="James Hardie & Vinyl Siding">James Hardie & Vinyl Siding</option>
                         <option value="Commercial SBS Flat Roofing">Commercial SBS Flat Roofing</option>

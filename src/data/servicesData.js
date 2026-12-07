@@ -46,6 +46,7 @@ export const servicesHub = {
   buttons: [
     { name: "ROOF REPLACEMENT", id: "roof-replacement", icon: "Home" },
     { name: "ROOF REPAIR", id: "roof-repair", icon: "Hammer" },
+    { name: "METAL ROOFING", id: "metal-roofing", icon: "Layers" },
     { name: "EMERGENCY ROOFING", id: "emergency-roofing", icon: "Zap" },
     { name: "NEW ROOF INSTALLATION", id: "new-roof-installation", icon: "HardHat" },
     { name: "HAIL DAMAGE REPAIR", id: "hail-damage", icon: "Zap" },
@@ -332,6 +333,133 @@ export const servicesShowcase = [
       }
     ],
     relatedServices: ["roof-repair", "storm-damage", "gutters"]
+  },
+
+  // ─── METAL ROOFING ─────────────────────────────────────────────────────────
+  {
+    id: "metal-roofing",
+    breadcrumb: "METAL ROOFING",
+    eyebrow: "LICENSED METAL ROOFING CONTRACTOR CALGARY",
+    title: "METAL ROOFING",
+    heroHeadline: "METAL ROOFING CALGARY — 50 YEARS OF HAIL AND SNOW HANDLED",
+    description:
+      "You have already replaced an asphalt roof once and do not want to do it again. Metal roofing costs more upfront, but a long lasting metal roof can outlast two or three shingle roofs. AeroDome installs Class 4 UL 2218 impact resistant systems built for Calgary hail and snow loads, backed by a 10-year workmanship warranty. Metal roof insurance savings may also apply. Serving NW, NE, SW, SE Calgary, Airdrie, Cochrane, Okotoks, and Chestermere.",
+    bullets: [
+      "Class 4 UL 2218 impact resistance — built for Calgary's hail corridor",
+      "40–70 year lifespan — 2 to 3 times longer than asphalt shingles",
+      "Snow sheds cleanly off metal panels, reducing ice dam risk",
+      "Insurance premium reduction may be available with Class 4 documentation"
+    ],
+    image: "/images/services_aerial_roof.jpg",
+    imageAlt: "Standing seam metal roofing Calgary — AeroDome Roofing metal roof installation",
+    reverse: false,
+    ctaText: "LEARN MORE",
+    secondaryCtaText: "GET MY FREE METAL ROOF ESTIMATE",
+
+    // ── Detail Page Fields ──────────────────────────────────────────────────
+    whyEyebrow: "WHY CHOOSE US",
+    whyHeading: "WHY CALGARY HOMEOWNERS CHOOSE AERODOME FOR METAL ROOFING",
+    whyItems: [
+      {
+        icon: "ShieldCheck",
+        text: "Class 4 Hail Resistance and Insurance Savings — Class 4 UL 2218 is the highest impact rating available, and it matters most in Calgary's hail corridor. Class 4 and fire resistant roofing may qualify your home for an insurance premium reduction depending on your insurer and policy. We provide the rating documentation your insurer asks for, and we never promise a specific discount."
+      },
+      {
+        icon: "Award",
+        text: "Lifecycle Cost Transparency — Metal costs more upfront. A metal roof installed once at \$20,000–\$35,000 compares with two asphalt replacements at \$12,000–\$18,000 each over the same period, and the numbers often favour metal over 40 years. We walk you through your full comparison before you decide, because the numbers make the case better than we can."
+      },
+      {
+        icon: "Clock",
+        text: "Standing Seam Installation Quality and Two Warranties — Concealed fasteners remove the exposed screws that fail first in Calgary's freeze-thaw cycles. As an Owens Corning Platinum, IKO Craftsman, BBB accredited and COR certified contractor with 14+ years in Calgary, we back every install with a 10-year workmanship warranty plus the manufacturer's material warranty, both in writing."
+      }
+    ],
+    scopeEyebrow: "SCOPE OF WORK",
+    scopeHeading: "METAL ROOFING SERVICES WE PROVIDE IN CALGARY",
+    includedItems: [
+      "Standing Seam and Steel Shingle Installation — Concealed fastener standing seam panels give the cleanest freeze-thaw performance, while steel shingles offer a shingle profile, Class 4 rating and faster installation. Both shed Calgary snow loads and resist hail",
+      "Stone-Coated Steel and Aluminum Roofing — Stone-coated steel pairs a traditional shingle look with steel impact resistance. Aluminum is lighter and rust-proof where weight or moisture is a concern. We recommend the right metal for your home, not the most expensive one",
+      "Acoustic Underlayment, Flashing and Trim — Acoustic underlayment keeps rain and hail noise comparable to asphalt, and stainless steel or aluminum flashing resists corrosion through freeze-thaw cycles. Ridge cap, trim and penetrations are sealed to manufacturer specification",
+      "Metal Roof Repair, Hail Assessment and Claim Support — Inspection and repair of existing metal roofs, hail damage assessment, and documentation for your insurance claim. Metal over existing shingles is assessed case by case against structural load and local code"
+    ],
+    processEyebrow: "OUR PROCESS",
+    processHeading: "METAL ROOF INSTALLATION CALGARY IN 4 STEPS",
+    processSubtitle:
+      "A considered decision gets a considered process — assessment, selection, installation and written warranties, in that order.",
+    processSteps: [
+      {
+        step: "01",
+        title: "FREE CONSULTATION & STRUCTURAL ASSESSMENT",
+        desc: "We inspect your roof deck and confirm structural load capacity for metal. We then show you the 40-year lifecycle cost comparison against asphalt for your home."
+      },
+      {
+        step: "02",
+        title: "METAL TYPE, PROFILE & REMOVAL OR OVERLAY DECISION",
+        desc: "You choose between standing seam, steel shingle, stone-coated steel or aluminum, plus colour and finish. We assess whether to remove the existing roof or overlay it."
+      },
+      {
+        step: "03",
+        title: "UNDERLAYMENT & PANEL INSTALLATION",
+        desc: "Acoustic underlayment goes down first for noise reduction and thermal performance. Panels or shingles are then installed to manufacturer specifications."
+      },
+      {
+        step: "04",
+        title: "FLASHING, CLEANUP & WARRANTY DOCUMENTATION",
+        desc: "We seal flashing, trim, ridge cap and every penetration, then clean the full site. You receive workmanship and manufacturer warranties as separate written documents."
+      }
+    ],
+    faqEyebrow: "FREQUENTLY ASKED QUESTIONS",
+    faqHeading: "METAL ROOFING CALGARY — FAQS",
+    faqs: [
+      {
+        q: "HOW MUCH DOES METAL ROOFING COST IN CALGARY?",
+        a: "A metal roof in Calgary typically costs \$20,000–\$35,000 installed, depending on roof size, metal type and complexity. That is more than asphalt upfront. Over 40 years, one metal roof often compares well with two asphalt replacements at \$12,000–\$18,000 each. Book a free consultation — we will show you the full lifecycle cost comparison for your Calgary home."
+      },
+      {
+        q: "HOW LONG DOES METAL ROOFING LAST IN CALGARY?",
+        a: "Metal roofing lasts 40–70 years in Calgary's climate, two to three times longer than asphalt shingles. Lifespan depends on the metal, the installation quality and maintenance. Standing seam systems with concealed fasteners avoid the exposed-screw failures that shorten some metal roofs. Book a free consultation — we will show you the full lifecycle cost comparison for your Calgary home."
+      },
+      {
+        q: "IS METAL ROOFING WORTH IT COMPARED TO ASPHALT SHINGLES IN CALGARY?",
+        a: "For many homeowners planning to stay long term, yes. Metal costs more upfront but lasts two to three times longer, resists hail at a Class 4 rating, and sheds snow cleanly. If you may move within 10 years, asphalt can make more sense. Book a free consultation — we will compare both honestly for your home."
+      },
+      {
+        q: "DOES METAL ROOFING LOWER HOME INSURANCE PREMIUMS IN CALGARY?",
+        a: "It may. Class 4 impact resistance and fire resistance together make metal one of the more insurance-friendly roofing systems, and some Alberta insurers offer premium reductions. Eligibility and discount size vary by insurer and policy, so confirm with yours. We supply the Class 4 documentation. Book a free consultation for the full picture."
+      },
+      {
+        q: "IS METAL ROOFING NOISY IN RAIN AND HAIL?",
+        a: "Not with proper installation. Metal installed over acoustic underlayment and a solid roof deck is comparable in noise to asphalt shingles. The loud tin-roof sound comes from bare panels over open framing, such as barns. Book a free consultation — we will explain the underlayment system we use on Calgary homes."
+      },
+      {
+        q: "DOES METAL ROOFING ATTRACT LIGHTNING?",
+        a: "No. Metal roofing does not attract lightning or raise the chance of a strike. If lightning does hit, a metal roof disperses the energy across the panels, and metal is non-combustible, which lowers fire risk compared with many materials. Book a free consultation if you want the details for your home."
+      },
+      {
+        q: "DOES METAL ROOFING GET TOO HOT IN SUMMER?",
+        a: "Metal reflects solar heat rather than absorbing it, and reflective finishes can reduce summer heat gain. Underlayment and attic ventilation do the rest. In winter, a well-insulated metal roof helps retain attic heat. Book a free consultation — we will explain the energy efficiency options for your Calgary home."
+      },
+      {
+        q: "HOW DOES METAL ROOFING PERFORM IN CALGARY WINTERS AND EXTREME COLD?",
+        a: "Very well. Smooth metal panels shed heavy snow rather than holding it, which reduces ice dam risk, and standing seam systems have no exposed fasteners to loosen in freeze-thaw cycles. Panels are rated for Calgary's snow loads. Book a free consultation — we will show you the full lifecycle cost comparison for your Calgary home."
+      },
+      {
+        q: "CAN METAL ROOFING BE INSTALLED OVER EXISTING SHINGLES IN CALGARY?",
+        a: "Sometimes. It depends on the condition of the existing layer, the roof deck, structural load capacity and local code. Damaged or multiple shingle layers should come off. We assess your roof during the free consultation and tell you plainly whether overlay or full removal is the right call."
+      },
+      {
+        q: "WHAT IS STANDING SEAM METAL ROOFING AND IS IT BETTER FOR CALGARY?",
+        a: "Standing seam uses raised, interlocking panels with concealed fasteners, so no screws are exposed to freeze-thaw cycles. That removes the main leak point of screw-down panels, which is why it suits Calgary's temperature swings. Steel shingles are a good alternative when you want a shingle profile. Book a free consultation to compare."
+      },
+      {
+        q: "DOES METAL ROOFING INCREASE HOME RESALE VALUE IN CALGARY?",
+        a: "Often, yes. Buyers recognise a metal roof as a permanent solution that removes a future replacement cost, and it tends to add more resale appeal than other roofing materials. The effect varies by market and home. Book a free consultation — we will show you the full lifecycle cost comparison for your Calgary home."
+      },
+      {
+        q: "DOES METAL ROOFING LOOK INDUSTRIAL?",
+        a: "Not unless you choose it to. Standing seam gives a clean, modern profile, while steel shingles and stone-coated steel closely match traditional shingle looks in a wide range of colours. Book a free consultation and we will show you profile and colour options for your home."
+      }
+    ],
+    relatedServices: ["roof-replacement", "hail-damage", "roof-inspection"]
   },
 
   // ─── WINDOW REPLACEMENT ────────────────────────────────────────────────────
