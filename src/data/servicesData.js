@@ -908,86 +908,115 @@ export const servicesShowcase = [
   {
     id: "commercial-roofing",
     breadcrumb: "COMMERCIAL ROOFING",
-    eyebrow: "COMMERCIAL FLAT ROOF CONTRACTOR CALGARY",
+    eyebrow: "LICENSED COMMERCIAL ROOFING CONTRACTOR CALGARY",
     title: "COMMERCIAL ROOFING",
-    heroHeadline: "COMMERCIAL & FLAT ROOF SYSTEMS IN CALGARY",
+    heroHeadline: "COMMERCIAL ROOFING CALGARY — BUILT FOR HAIL, SNOW, AND UPTIME",
     description:
-      "A leaking flat roof costs far more than the repair — it interrupts operations, damages inventory, and triggers liability. AeroDome's commercial roofing team installs SBS 2-ply modified bitumen, TPO single-ply, and EPDM flat roof systems engineered for Calgary's temperature extremes. We use infrared thermal imaging to locate entrapped moisture before it destroys your substrate, design tapered insulation to eliminate ponding, and schedule around your business hours — warehouses, multi-family condominiums, and office facilities across Greater Calgary and Chestermere.",
+      "A failing flat roof interrupts operations, damages inventory, and creates liability long before it looks serious. Hail, ponding water, snow load, and seam failure drive most low slope roof problems in Calgary. AeroDome installs and maintains TPO, EPDM, and modified bitumen systems for warehouses, strata, multi-family, retail, and office buildings, with commercial hail claim support and a 10-year workmanship warranty. Serving NW, NE, SW, SE Calgary, Airdrie, Okotoks, Chestermere, and Cochrane.",
     bullets: [
-      "SBS 2-ply modified bitumen & TPO single-ply flat roof systems",
-      "Infrared thermal moisture scan — pinpoints hidden substrate damage",
-      "Tapered polyiso insulation design — eliminates ponding water",
-      "COR™ safety certified with full WCB commercial site coverage"
+      "TPO, EPDM, PVC, and SBS modified bitumen flat roof systems",
+      "Infrared moisture scan — locates hidden substrate damage before replacement scope is set",
+      "Tapered insulation design — corrects ponding water at the drain",
+      "COR™ safety certified with documented WCB site coverage"
     ],
     image: "/images/service_crew.jpg",
-    imageAlt: "Commercial flat roof installation Calgary — AeroDome Roofing",
+    imageAlt: "Commercial roofing Calgary — AeroDome Roofing flat roof installation",
     reverse: false,
     ctaText: "LEARN MORE",
-    secondaryCtaText: "GET MY FREE ESTIMATE",
+    secondaryCtaText: "REQUEST A ROOF ASSESSMENT",
 
     // ── Detail Page Fields ──────────────────────────────────────────────────
-    whyEyebrow: "WHY AERODOME",
-    whyHeading: "WHY AERODOME FOR COMMERCIAL ROOFING",
+    whyEyebrow: "WHY CHOOSE US",
+    whyHeading: "WHY CALGARY PROPERTY MANAGERS CHOOSE AERODOME FOR COMMERCIAL ROOFING",
     whyItems: [
-      { icon: "ShieldCheck", text: "COR™ safety certified with full WCB coverage — zero compromise on commercial site safety" },
-      { icon: "Award", text: "Certified SBS 2-ply torch-on & TPO single-ply flat roof installers" },
-      { icon: "TrendingDown", text: "Zero-downtime scheduling & optional bi-annual preventive maintenance programs" }
+      {
+        icon: "ShieldCheck",
+        text: "Safety Compliant and Documented — AeroDome is a COR certified roofing contractor with WCB coverage, and our safety plan, fall protection, and insurance documentation are available on request before work begins. Calgary property managers get the paperwork their liability review requires, not a promise to send it later."
+      },
+      {
+        icon: "Award",
+        text: "Documented Hail Claim Support and Lifecycle Specification — We provide roof surveys and photo documentation formatted for commercial insurance claims, and hail damage to a flat roof may be covered depending on your policy. We specify systems on 20-year lifecycle cost, not lowest bid, so the budget forecast holds."
+      },
+      {
+        icon: "Clock",
+        text: "Minimal Business Disruption and Maintenance Programs — We phase work around operating hours and tenant access, and we communicate schedules in advance. After installation, annual roof surveys and preventive repairs protect warranty compliance and extend roof life. As a BBB accredited commercial roofing contractor with 14+ years serving Calgary businesses, we stay on the asset after the install."
+      }
     ],
     scopeEyebrow: "SCOPE OF WORK",
-    scopeHeading: "WHAT'S INCLUDED",
+    scopeHeading: "COMMERCIAL ROOFING SERVICES WE PROVIDE IN CALGARY",
     includedItems: [
-      "Thermal infrared moisture scan & substrate core testing",
-      "Tapered insulation drainage design to stop ponding water",
-      "Industrial base & cap sheet membrane torch application",
-      "Parapet coping, scuppers, roof drains & expansion joint sealing"
+      "Commercial Roof Replacement and Single-Ply Systems — TPO and PVC single-ply, EPDM, and flat roof replacement with tapered insulation to correct ponding water. Specified for Calgary snow load, freeze-thaw movement, and hail exposure, with an overlay vs replacement recommendation based on survey findings",
+      "Modified Bitumen and Built-Up Roofing — Multi-layer SBS modified bitumen and built-up systems add redundancy for heavy-use roofs, warehouses, and industrial buildings, with reinforced flashing at parapets, drains, and penetrations",
+      "Commercial Repair, Leak Detection and Emergency Response — Membrane repair, seam and flashing correction, infrared moisture scanning, and emergency commercial roof repair to contain active leaks and protect inventory and tenants",
+      "Hail Claims, Coatings, Surveys and Maintenance Programs — Commercial hail damage documentation for insurance claims, roof coating and restoration where the substrate allows, and annual roof surveys with condition reports and budget forecasts for single buildings or portfolios"
     ],
-    processEyebrow: "THE PROCESS",
-    processHeading: "HOW IT WORKS",
+    processEyebrow: "OUR PROCESS",
+    processHeading: "COMMERCIAL ROOF INSTALLATION CALGARY IN 4 STEPS",
     processSubtitle:
-      "Simple, transparent, and seamless — from your first call to the final signed warranty.",
+      "Documented findings, a defined budget, a safety plan, and closeout records — in that order.",
     processSteps: [
       {
         step: "01",
-        title: "ROOF AUDIT & INFRARED SCAN",
-        desc: "Comprehensive infrared thermal assessment to pinpoint entrapped moisture, substrate deterioration, and drainage failures before they compromise your building envelope."
+        title: "FREE ROOF ASSESSMENT & DOCUMENTED SURVEY",
+        desc: "We survey the roof, scan for entrapped moisture, and document membrane, drainage, and flashing condition with photos. You receive written findings and a scope with a fixed or itemized budget."
       },
       {
         step: "02",
-        title: "ENGINEERED SYSTEM DESIGN",
-        desc: "Custom tapered polyiso insulation design to direct standing water efficiently toward commercial drains — eliminating the ponding that voids most flat roof warranties."
+        title: "SCOPE, SPECIFICATION & SAFETY PLAN",
+        desc: "We specify the system on lifecycle cost, then issue a site safety plan covering WCB requirements, fall protection, and access. Tenant and operations coordination is agreed before work starts."
       },
       {
         step: "03",
-        title: "CERTIFIED COMMERCIAL INSTALLATION",
-        desc: "Execution under rigorous fire watch and COR™ site safety protocols with minimal disruption to your building operations, staff, and tenants."
+        title: "PHASED INSTALLATION & DETAILING",
+        desc: "Work runs in phases to limit disruption to operations. Flashing, drainage, and penetrations are detailed to specification at every roof section."
       },
       {
         step: "04",
-        title: "WARRANTY & MAINTENANCE PLAN",
-        desc: "Final warranty sign-off with the option to enrol in bi-annual preventive maintenance — the most cost-effective way to extend flat roof service life in Calgary's climate."
+        title: "INSPECTION, WARRANTY & CLOSEOUT",
+        desc: "We complete a final inspection, register the manufacturer warranty, and issue the 10-year workmanship warranty. Closeout documentation and maintenance recommendations go into your building records."
       }
     ],
-    faqEyebrow: "GOT QUESTIONS?",
-    faqHeading: "COMMON QUESTIONS",
+    faqEyebrow: "FREQUENTLY ASKED QUESTIONS",
+    faqHeading: "COMMERCIAL ROOFING CALGARY — FAQS",
     faqs: [
       {
-        q: "WHICH FLAT ROOF SYSTEM WORKS BEST IN CALGARY'S CLIMATE?",
-        a: "SBS 2-ply modified bitumen is the gold standard for Calgary due to its elastomeric flexibility through -40°C freeze-thaw extremes. TPO single-ply is also popular where reflective energy efficiency is a priority."
+        q: "HOW MUCH DOES COMMERCIAL ROOF REPLACEMENT COST IN CALGARY?",
+        a: "Cost depends on roof area, system, insulation requirements, access, and the condition of the substrate. A documented survey sets the scope, and we provide a fixed or itemized budget before work begins. Request a roof assessment and we will deliver a condition report with a budget forecast for your building."
       },
       {
-        q: "CAN OUR FACILITY STAY OPEN DURING FLAT ROOF INSTALLATION?",
-        a: "Yes. We coordinate staging areas, material hoisting schedules, and low-odour adhesive alternatives so warehouse, retail, or office operations continue without meaningful disruption."
+        q: "WHAT IS THE BEST COMMERCIAL FLAT ROOF SYSTEM FOR CALGARY'S CLIMATE?",
+        a: "No single system fits every building. SBS modified bitumen and EPDM handle freeze-thaw movement well, while TPO adds reflectivity and strong seams. The right choice depends on roof use, traffic, drainage, and hail exposure. Request a roof assessment and we will specify on lifecycle cost."
       },
       {
-        q: "HOW DO YOU SOLVE PONDING WATER ON FLAT ROOFS?",
-        a: "We engineer custom tapered polyisocyanurate insulation packages that create positive drainage slope, channeling all rainfall and snowmelt directly toward properly sized roof drains."
+        q: "TPO VS EPDM: WHICH IS BETTER IN CALGARY?",
+        a: "TPO offers heat-welded seams and reflectivity, which suits buildings with high cooling loads. EPDM offers proven flexibility through Calgary's freeze-thaw cycles and simple repairs. Detailing and installation quality affect performance as much as the membrane. We compare both against your roof's use and budget during the assessment."
       },
       {
-        q: "DO YOU OFFER EMERGENCY COMMERCIAL ROOF REPAIR IN CALGARY?",
-        a: "Yes. Our commercial emergency rapid-response truck is equipped to dispatch and permanently seal critical roof penetrations and active leaks within hours of your call."
+        q: "HOW LONG DOES A COMMERCIAL ROOF LAST IN CALGARY?",
+        a: "Lifespan varies by system, installation quality, drainage, and maintenance. Ponding water, hail, and unmanaged leaks shorten it, while annual surveys and preventive repairs extend it. We estimate remaining service life in the roof survey so you can plan replacement budgets years ahead."
+      },
+      {
+        q: "DOES COMMERCIAL PROPERTY INSURANCE COVER HAIL DAMAGE TO A FLAT ROOF?",
+        a: "It may, depending on your policy, deductible, and the extent of damage. Hail can damage membranes, insulation, and rooftop equipment. We provide photo documentation and survey reports formatted for commercial insurance claims, and we coordinate with your adjuster. Request a roof assessment to document condition."
+      },
+      {
+        q: "CAN YOU REPLACE A COMMERCIAL ROOF WITHOUT SHUTTING DOWN OUR BUSINESS?",
+        a: "In most cases, yes. We phase work by roof section, schedule around operating hours and tenant access, and agree staging and communication plans before starting. Some occupancies or roof structures limit options, which we identify at the assessment stage."
+      },
+      {
+        q: "HOW OFTEN SHOULD A COMMERCIAL ROOF BE INSPECTED?",
+        a: "At minimum annually, and after any significant hail or snow event. Regular commercial roof inspections catch seam, flashing, and drainage issues early and support manufacturer warranty compliance. Our maintenance programs include annual surveys with written condition reports. Book a commercial roof survey to establish a baseline."
+      },
+      {
+        q: "SHOULD I REPAIR, RECOAT, OR REPLACE MY FLAT ROOF?",
+        a: "It depends on moisture content in the insulation, membrane condition, and remaining service life. Repair suits isolated failures, coatings suit sound substrates, and replacement suits widespread moisture or end of life. A survey with moisture scanning gives you the data to compare costs honestly."
+      },
+      {
+        q: "WHAT WARRANTIES COME WITH A COMMERCIAL ROOF INSTALLATION?",
+        a: "Every installation includes a 10-year workmanship warranty from AeroDome, plus the manufacturer's membrane or system warranty where the system carries one. Both are issued in writing at closeout. Maintenance records help keep manufacturer warranties valid, which is why we recommend annual surveys."
       }
     ],
-    relatedServices: ["residential-roofing", "storm-damage", "gutters"]
+    relatedServices: ["roof-inspection", "hail-damage", "emergency-roofing"]
   },
 
   // ─── GUTTERS & DOWNSPOUTS ─────────────────────────────────────────────────

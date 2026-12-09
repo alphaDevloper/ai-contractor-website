@@ -8,18 +8,19 @@
 
 export const galleryHero = {
   breadcrumb: "HOME > OUR WORK",
-  eyebrow: "AERODOME ROOFING PROJECT GALLERY",
-  headline: "Real Roofs. Real Calgary Homes.",
+  eyebrow: "ROOFING GALLERY CALGARY",
+  headline: "Calgary Roofing Projects We've Completed",
   subtitle:
-    "Explore residential roofing Calgary projects completed by licensed roofing contractor Nolan Thrace and our dedicated in-house crew. From storm damage roof replacement in NW Calgary to durable asphalt shingle installations across the city, every project is backed by our 10-year workmanship warranty.",
-  bgImage: "/images/services_aerial_roof.jpg"
+    "Roof replacements, hail damage repairs, siding, and exteriors across NW, NE, SE, and SW Calgary.",
+  bgImage: "/images/services_aerial_roof.jpg",
+  bgImageAlt: "Completed roof replacement aerial view Calgary"
 };
 
 export const galleryCategories = [
   "All Projects",
-  "Residential Roof Replacement",
-  "Hail Damage Roof Repair",
-  "James Hardie Siding & Gutters",
+  "Roof Replacement",
+  "Hail Damage Repair",
+  "Siding, Gutters & Windows",
   "Asphalt Shingle Roofs"
 ];
 
@@ -27,134 +28,113 @@ export const galleryProjects = [
   {
     id: "full-roof-nw-calgary",
     title: "FULL ROOF REPLACEMENT, NW CALGARY",
-    category: "Residential Roof Replacement",
-    categories: ["All Projects", "Residential Roof Replacement", "Asphalt Shingle Roofs"],
+    category: "Roof Replacement",
+    categories: ["All Projects", "Roof Replacement", "Asphalt Shingle Roofs"],
     categoryLabel: "RESIDENTIAL ROOFING",
     image: "/images/about_residential_home.jpg",
-    imageAlt: "Class 4 impact resistant shingles roof replacement NW Calgary - AeroDome Roofing",
-    caption: "Full residential roof replacement in NW Calgary using Class 4 impact resistant shingles with high-grade synthetic underlayment and custom drip edge flashing."
+    imageAlt: "Class 4 shingle roof replacement NW Calgary",
+    caption: "Full roof replacement with Class 4 impact resistant shingles in NW Calgary, finished with synthetic underlayment and custom drip edge flashing."
   },
   {
     id: "new-architectural-shingle",
     title: "ARCHITECTURAL SHINGLE INSTALLATION",
     category: "Asphalt Shingle Roofs",
-    categories: ["All Projects", "Asphalt Shingle Roofs", "Residential Roof Replacement"],
+    categories: ["All Projects", "Asphalt Shingle Roofs", "Roof Replacement"],
     categoryLabel: "ASPHALT SHINGLES",
     image: "/images/after_roof.jpg",
-    imageAlt: "IKO Dynasty shingles asphalt shingle roof Calgary - AeroDome Roofing",
-    caption: "Complete asphalt shingle roof Calgary installation using IKO Dynasty shingles in [[NEIGHBOURHOOD]], providing Class 3 hail resistance and wind rating up to 210 km/h."
+    imageAlt: "IKO Dynasty shingle roof installation Calgary",
+    caption: "Asphalt shingle roof installation with IKO Dynasty shingles, Calgary. Architectural profile, completed by our in-house crew."
   },
   {
     id: "hail-damage-restoration",
-    title: "HAIL STORM DAMAGE RESTORATION",
-    category: "Hail Damage Roof Repair",
-    categories: ["All Projects", "Hail Damage Roof Repair", "Residential Roof Replacement"],
+    title: "HAIL DAMAGE ROOF REPAIR, NE CALGARY",
+    category: "Hail Damage Repair",
+    categories: ["All Projects", "Hail Damage Repair", "Roof Replacement"],
     categoryLabel: "HAIL RESTORATION",
     image: "/images/before_hail.jpg",
-    imageAlt: "Impact resistant shingles hail damage roof repair Calgary - AeroDome Roofing",
-    caption: "Comprehensive hail damage roof repair Calgary restoration in NE Calgary, replacing fractured ridge caps, damaged vents, and dented flashings with impact resistant shingles."
+    imageAlt: "Hail damage roof repair with ridge cap replacement NE Calgary",
+    caption: "Hail damage roof repair with impact resistant shingles, NE Calgary, replacing fractured ridge caps, damaged vents, and dented flashings."
   },
   {
     id: "complete-roof-replacement",
-    title: "RESIDENTIAL ROOF REPLACEMENT",
-    category: "Residential Roof Replacement",
-    categories: ["All Projects", "Residential Roof Replacement", "Asphalt Shingle Roofs"],
+    title: "ROOF REPLACEMENT, SW CALGARY",
+    category: "Roof Replacement",
+    categories: ["All Projects", "Roof Replacement", "Asphalt Shingle Roofs"],
     categoryLabel: "RESIDENTIAL ROOFING",
     image: "/images/services_aerial_roof.jpg",
-    imageAlt: "Owens Corning Duration shingles roof replacement SW Calgary - AeroDome Roofing",
-    caption: "Complete roof replacement Calgary installation in SW Calgary featuring Owens Corning Duration shingles, complete ice and water shield membrane, and ridge ventilation."
+    imageAlt: "Owens Corning Duration shingle roof SW Calgary",
+    caption: "Complete roof replacement with Owens Corning Duration shingles in SW Calgary, including ice and water shield and ridge ventilation."
   },
   {
     id: "roof-replacement-in-progress",
-    title: "CREW ROOF INSTALLATION IN PROGRESS",
+    title: "ROOF INSTALLATION IN PROGRESS, SE CALGARY",
     category: "Asphalt Shingle Roofs",
-    categories: ["All Projects", "Asphalt Shingle Roofs", "Residential Roof Replacement"],
+    categories: ["All Projects", "Asphalt Shingle Roofs", "Roof Replacement"],
     categoryLabel: "IN-HOUSE CREW",
-    image: "/images/hero_roofing.jpg",
-    imageAlt: "Asphalt shingle roof replacement SE Calgary - AeroDome Roofing",
-    caption: "Owner-supervised residential roofing installation in SE Calgary by our in-house crew, adhering strictly to Alberta building code and manufacturer nail pattern standards."
+    image: "/images/hero-bg.webp",
+    imageAlt: "Asphalt shingle roof replacement crew SE Calgary",
+    caption: "In-progress asphalt shingle roof replacement in SE Calgary, installed by our in-house crew to Alberta building code and manufacturer nailing standards."
   },
   {
     id: "professional-roof-inspection",
-    title: "MULTI-POINT ROOF INSPECTION & REPAIR",
-    category: "Residential Roof Replacement",
-    categories: ["All Projects", "Residential Roof Replacement", "Hail Damage Roof Repair"],
+    title: "ROOF INSPECTION & LEAK REPAIR, NW CALGARY",
+    category: "Roof Replacement",
+    categories: ["All Projects", "Roof Replacement", "Hail Damage Repair"],
     categoryLabel: "INSPECTION & REPAIR",
     image: "/images/service_crew.jpg",
-    imageAlt: "Roof inspection and roof repair NW Calgary - AeroDome Roofing",
-    caption: "Detailed roof inspection Calgary assessment and leak detection in NW Calgary, executing targeted roof repair to stop interior moisture intrusion without unnecessary full re-roofing."
-  },
-  {
-    id: "owner-managed-installation",
-    title: "OWNER-MANAGED QUALITY INSTALLATION",
-    category: "Residential Roof Replacement",
-    categories: ["All Projects", "Residential Roof Replacement", "Asphalt Shingle Roofs"],
-    categoryLabel: "SUPERVISED INSTALL",
-    image: "/images/owner_nolan.jpg",
-    imageAlt: "Licensed roofing contractor residential roofing Calgary - AeroDome Roofing",
-    caption: "On-site quality audit conducted by licensed roofing contractor Nolan Thrace in [[NEIGHBOURHOOD]], confirming flashing alignment and magnetic perimeter nail sweep completion."
+    imageAlt: "Roof leak inspection and repair NW Calgary",
+    caption: "Roof inspection and leak detection in NW Calgary, followed by targeted roof repair to stop moisture entry without a full re-roof."
   },
   {
     id: "seamless-aluminum-gutters",
-    title: "CONTINUOUS SEAMLESS EAVESTROUGHS",
-    category: "James Hardie Siding & Gutters",
-    categories: ["All Projects", "James Hardie Siding & Gutters"],
+    title: "SEAMLESS GUTTERS, AIRDRIE",
+    category: "Siding, Gutters & Windows",
+    categories: ["All Projects", "Siding, Gutters & Windows"],
     categoryLabel: "EAVESTROUGHS",
     image: "/images/service_gutters.jpg",
-    imageAlt: "Heavy gauge aluminum gutter installation Calgary - AeroDome Roofing",
-    caption: "Continuous heavy-gauge aluminum gutter installation Calgary service in Airdrie, paired with leaf relief screening to direct storm run-off away from home foundations."
+    imageAlt: "Seamless aluminum gutter installation Airdrie",
+    caption: "Seamless gutter installation with heavy-gauge aluminum and leaf guard screening in Airdrie, routing storm runoff away from the foundation."
   },
   {
     id: "james-hardie-siding",
-    title: "JAMES HARDIE® SIDING & ACCENTS",
-    category: "James Hardie Siding & Gutters",
-    categories: ["All Projects", "James Hardie Siding & Gutters"],
+    title: "JAMES HARDIE® SIDING, COCHRANE",
+    category: "Siding, Gutters & Windows",
+    categories: ["All Projects", "Siding, Gutters & Windows"],
     categoryLabel: "FIBER CEMENT",
     image: "/images/services_siding_living.jpg",
-    imageAlt: "James Hardie siding exterior installation Cochrane - AeroDome Roofing",
-    caption: "Non-combustible James Hardie siding Calgary and trim installation in Cochrane, delivering high-durability weather protection against driving Alberta rain, hail, and extreme freeze-thaw cycles."
+    imageAlt: "James Hardie siding and trim installation Cochrane",
+    caption: "James Hardie siding and trim installation in Cochrane, built for Alberta hail, driving rain, and freeze-thaw cycles."
   },
   {
     id: "energy-star-windows",
-    title: "HIGH-EFFICIENCY WINDOW UPGRADE",
-    category: "James Hardie Siding & Gutters",
-    categories: ["All Projects", "James Hardie Siding & Gutters"],
+    title: "WINDOW REPLACEMENT, OKOTOKS",
+    category: "Siding, Gutters & Windows",
+    categories: ["All Projects", "Siding, Gutters & Windows"],
     categoryLabel: "WINDOWS & TRIM",
     image: "/images/service_windows.jpg",
-    imageAlt: "Triple pane exterior window replacement Okotoks - AeroDome Roofing",
-    caption: "Energy-efficient window replacement and insulated flashing integration in Okotoks, sealed against cold drafts and designed to withstand severe Alberta winter temperature swings."
+    imageAlt: "Energy efficient window replacement Okotoks",
+    caption: "Window replacement with insulated flashing integration in Okotoks, sealed for Alberta winter temperature swings."
   },
   {
     id: "storm-emergency-tarping",
-    title: "STORM DAMAGE ROOF RESTORATION",
-    category: "Hail Damage Roof Repair",
-    categories: ["All Projects", "Hail Damage Roof Repair", "Asphalt Shingle Roofs"],
+    title: "STORM DAMAGE ROOF REPLACEMENT, CHESTERMERE",
+    category: "Hail Damage Repair",
+    categories: ["All Projects", "Hail Damage Repair", "Asphalt Shingle Roofs"],
     categoryLabel: "STORM MITIGATION",
-    image: "/images/hero_roofing.jpg",
-    imageAlt: "Class 4 shingles storm damage roof replacement Chestermere - AeroDome Roofing",
-    caption: "Rapid storm damage roof replacement Calgary project in Chestermere following summer hail, upgrading compromised decking and installing impact resistant shingles with complete insurance documentation."
-  },
-  {
-    id: "stamped-concrete-patio",
-    title: "EXTERIOR HARDSCAPE & WALKWAYS",
-    category: "Residential Roof Replacement",
-    categories: ["All Projects", "Residential Roof Replacement"],
-    categoryLabel: "EXTERIOR SURFACES",
-    image: "/images/services_concrete_patio.jpg",
-    imageAlt: "Sealed decorative concrete patio installation Calgary - AeroDome Roofing",
-    caption: "Reinforced decorative concrete patio and perimeter walkway installation in Calgary, properly graded for positive drainage away from roof downspout discharge areas."
+    image: "/images/hero-bg.webp",
+    imageAlt: "Storm damage roof replacement Chestermere",
+    caption: "Storm damage roof replacement in Chestermere after summer hail, with decking repairs, impact resistant shingles, and insurance documentation."
   }
 ];
 
 export const galleryCta = {
   eyebrow: "GET STARTED TODAY",
-  headline: "Like What You See? Get a Free Estimate for Your Home.",
-  description:
-    "Protect your property before the next Calgary storm season. Contact licensed roofing contractor Nolan Thrace for a comprehensive roof inspection and flat-rate proposal.",
+  headline: "Like What You See? Get a Free Roof Estimate",
+  description: "We inspect, quote, and explain your options. No obligation.",
   phoneLabel: "Direct Line · Speak Directly With Nolan",
   phoneNumber: "(403) 918-4444",
   formTitle: "GET MY FREE ESTIMATE",
   formSubtitle: "Fast response time · 100% Free on-site inspection",
-  formButton: "GET MY FREE ESTIMATE",
+  formButton: "BOOK MY FREE ESTIMATE",
   microcopy: "Free on-site inspection · No obligation · Flat-rate pricing"
 };

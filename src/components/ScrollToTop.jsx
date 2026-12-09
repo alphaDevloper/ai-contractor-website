@@ -45,7 +45,7 @@ export default function ScrollToTop() {
       pathname === '/portfolio' ||
       pathname === '/case-studies'
     ) {
-      document.title = "Project Gallery & Portfolio | AeroDome Roofing Calgary";
+      document.title = "Roofing Gallery Calgary | Completed Projects | AeroDome";
     } else if (pathname === '/service-areas') {
       document.title = "Service Areas | AeroDome Roofing Calgary";
     } else if (pathname.startsWith('/service-areas/')) {

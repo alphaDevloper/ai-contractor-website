@@ -46,7 +46,7 @@ export default function GalleryPage({ onOpenModal }) {
         <div className="gallery-hero-bg">
           <img 
             src={galleryHero.bgImage} 
-            alt="Completed contractor projects in Calgary" 
+            alt={galleryHero.bgImageAlt} 
             className="gallery-hero-img"
           />
           <div className="gallery-hero-overlay"></div>
