@@ -86,42 +86,232 @@ export const serviceAreaLeadSection = {
   securityText: "We will never share your personal information with third parties. No spam ever."
 };
 
-// 14 Services for the 2-Column Grid in Service Area Details
+// Services for the 2-Column Grid in Service Area Details
 export const serviceMenuItems = [
-  { name: "Roof Repair", path: "/services/residential-roofing" },
-  { name: "Roof Replacement", path: "/services/residential-roofing" },
-  { name: "New Roof Installation", path: "/services/residential-roofing" },
-  { name: "Emergency Roofing", path: "/services/storm-damage" },
-  { name: "Roof Inspections", path: "/services/residential-roofing" },
-  { name: "Hail Damage Repair", path: "/services/storm-damage" },
+  { name: "Roof Replacement", path: "/services/roof-replacement" },
+  { name: "Roof Repair", path: "/services/roof-repair" },
+  { name: "New Roof Installation", path: "/services/new-roof-installation" },
+  { name: "Emergency Roofing", path: "/services/emergency-roofing" },
+  { name: "Roof Inspections", path: "/services/roof-inspection" },
+  { name: "Hail Damage Repair", path: "/services/hail-damage" },
   { name: "Storm Damage Restoration", path: "/services/storm-damage" },
-  { name: "Insurance Claims", path: "/services/storm-damage" },
-  { name: "Siding", path: "/services/siding" },
-  { name: "Gutters", path: "/services/gutters" },
-  { name: "Windows", path: "/services/windows" },
-  { name: "Garage Doors", path: "/services" },
-  { name: "Metal Roofing", path: "/services/commercial-roofing" },
+  { name: "Residential Roofing", path: "/services/residential-roofing" },
+  { name: "Metal Roofing", path: "/services/metal-roofing" },
+  { name: "James Hardie Siding", path: "/services/siding" },
+  { name: "Seamless Gutters", path: "/services/gutters" },
+  { name: "Window Replacement", path: "/services/windows" },
   { name: "Commercial Roofing", path: "/services/commercial-roofing" }
 ];
 
 // List of Top Service Areas for Header Dropdown
 export const serviceAreaDropdownList = [
-  { name: "Parkville, MO", slug: "parkville", region: "Clay & Platte County" },
-  { name: "Overland Park, KS", slug: "overland-park", region: "Johnson County, KS" },
-  { name: "Lee's Summit, MO", slug: "lees-summit", region: "Kansas City Metro" },
-  { name: "Liberty, MO", slug: "liberty", region: "Clay & Platte County" },
-  { name: "Blue Springs, MO", slug: "blue-springs", region: "Eastern Jackson County" },
-  { name: "Shawnee, KS", slug: "shawnee", region: "Johnson County, KS" },
-  { name: "Olathe, KS", slug: "olathe", region: "Johnson County, KS" },
-  { name: "Grain Valley, MO", slug: "grain-valley", region: "Eastern Jackson County" },
-  { name: "Platte City, MO", slug: "platte-city", region: "Clay & Platte County" },
-  { name: "Riverside, MO", slug: "riverside", region: "Clay & Platte County" },
-  { name: "North Kansas City, MO", slug: "north-kansas-city", region: "Clay & Platte County" },
-  { name: "Lenexa, KS", slug: "lenexa", region: "Johnson County, KS" }
+  { name: "Calgary NW", slug: "calgary-nw", region: "Northwest Calgary" },
+  { name: "Calgary NE", slug: "calgary-ne", region: "Northeast Calgary" },
+  { name: "Calgary SW", slug: "calgary-sw", region: "Southwest Calgary" },
+  { name: "Calgary SE", slug: "calgary-se", region: "Southeast Calgary" },
+  { name: "Airdrie", slug: "airdrie", region: "Rocky View / North" },
+  { name: "Cochrane", slug: "cochrane", region: "Bow Valley / Northwest" },
+  { name: "Chestermere", slug: "chestermere", region: "East Calgary" },
+  { name: "Okotoks", slug: "okotoks", region: "Foothills / South" },
+  { name: "High River", slug: "high-river", region: "Foothills County" },
+  { name: "Strathmore", slug: "strathmore", region: "Wheatland County" },
+  { name: "Crossfield", slug: "crossfield", region: "Rocky View County" },
+  { name: "Carstairs", slug: "carstairs", region: "Mountain View County" },
+  { name: "Didsbury", slug: "didsbury", region: "Mountain View County" },
+  { name: "Nanton", slug: "nanton", region: "Willow Creek" },
+  { name: "Vulcan", slug: "vulcan", region: "Vulcan County" },
+  { name: "Irricana", slug: "irricana", region: "Rocky View County" },
+  { name: "Beiseker", slug: "beiseker", region: "Rocky View County" },
+  { name: "Diamond Valley", slug: "diamond-valley", region: "Foothills County" },
+  { name: "Bearspaw", slug: "bearspaw", region: "Rocky View Foothills" },
+  { name: "Bragg Creek", slug: "bragg-creek", region: "Foothills / West" },
+  { name: "Springbank", slug: "springbank", region: "Rocky View West" },
+  { name: "Redwood Meadows", slug: "redwood-meadows", region: "Foothills / West" },
+  { name: "Priddis", slug: "priddis", region: "Foothills County" },
+  { name: "Langdon", slug: "langdon", region: "Rocky View East" },
+  { name: "Balzac", slug: "balzac", region: "Rocky View North" },
+  { name: "Canmore", slug: "canmore", region: "Bow Valley / Rockies" },
+  { name: "Banff", slug: "banff", region: "Bow Valley / Rockies" }
 ];
 
 // Detailed curated service area profiles
 export const serviceAreaDetails = {
+  "calgary-nw": {
+    slug: "calgary-nw",
+    city: "NW Calgary",
+    state: "AB",
+    fullName: "NW Calgary, AB",
+    region: "NORTHWEST CALGARY · ALBERTA",
+    heroHeadline: "ROOFING CONTRACTOR IN NW CALGARY",
+    heroSubtitle:
+      "Roof repair, replacement, and hail damage restoration for NW Calgary homes, with free inspections, insurance claim support, and a 10-year workmanship warranty.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "All of NW Calgary",
+      distance: "In-City Dispatch",
+      responseTime: "24/7 Emergency",
+      travelFees: "No Extra Fee"
+    },
+    whyChooseEyebrow: "WHY NW CALGARY HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "NORTHWEST CALGARY ROOFERS. IN-HOUSE CREW.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "Confirmed NW Calgary Community Coverage — Our in-house crews work across Tuscany, Arbour Lake, Citadel, Brentwood, Bowness, University Heights, Hillhurst, Kensington, and Sunnyside with free on-site estimates."
+      },
+      {
+        num: "2",
+        text: "Hail Claim Documentation & Support — We inspect roofs across northwest Calgary and provide photo-documented reports for Alberta insurers; hail and storm damage may be covered depending on your policy."
+      },
+      {
+        num: "3",
+        text: "Certified & Warrantied — 14+ years serving Calgary, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, 10-year workmanship warranty, and Class 4 shingles that may reduce premiums depending on your insurer."
+      }
+    ],
+    climateEyebrow: "NW CALGARY CLIMATE & COVERAGE",
+    climateHeadline: "BUILT FOR CALGARY'S HAIL CORRIDOR & CHINOOKS",
+    climateDescription:
+      "NW Calgary sits in Alberta's hail corridor, exposing roofs in Tuscany, Arbour Lake, Bowness, and across the quadrant to hail impacts, chinook winds, freeze-thaw cycles, and heavy winter snow. We provide full-service residential and commercial roofing NW Calgary homeowners rely on — from 24/7 emergency tarping and hail claims to Class 4 shingle, metal, siding, gutter, and window upgrades.",
+    topServices: [
+      { name: "HAIL DAMAGE REPAIR NW CALGARY", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT NW CALGARY", path: "/services/roof-replacement" },
+      { name: "FREE ROOF INSPECTION NW CALGARY", path: "/services/roof-inspection" },
+      { name: "EMERGENCY ROOF REPAIR NW CALGARY", path: "/services/emergency-roofing" }
+    ],
+    neighborhoodsIntro:
+      "Confirmed NW Calgary communities we serve, plus neighbouring northwest areas. Call us if your community is not listed:",
+    neighborhoods: [
+      "Tuscany",
+      "Arbour Lake",
+      "Citadel",
+      "Brentwood",
+      "University Heights",
+      "Bowness",
+      "Hillhurst / Kensington",
+      "Sunnyside"
+    ],
+    adjacentCommunities: [
+      { name: "Calgary NE", slug: "calgary-ne" },
+      { name: "Calgary SW", slug: "calgary-sw" },
+      { name: "Cochrane", slug: "cochrane" },
+      { name: "Airdrie", slug: "airdrie" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN NW CALGARY?",
+        answer: "Yes. AeroDome Roofing serves all of NW Calgary with our in-house crew. We complete roof replacements, roof repairs, 24/7 emergency tarping, hail inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing across the northwest quadrant."
+      },
+      {
+        question: "WHICH NW CALGARY COMMUNITIES DO YOU SERVE?",
+        answer: "We serve homeowners across NW Calgary, including Tuscany, Arbour Lake, Citadel, Brentwood, University Heights, Bowness, Hillhurst, Kensington, and Sunnyside, as well as the rest of northwest Calgary. Call (403) 918-4444 to book an inspection for your address."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN NW CALGARY?",
+        answer: "We operate 24/7 for active roof leaks and emergency tarping across NW Calgary. For non-emergency roof inspections and hail damage assessments, we schedule prompt on-site visits across the quadrant — call (403) 918-4444 for [[RESPONSE TIME]] availability."
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN NW CALGARY, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. Calgary sits in Alberta's hail corridor, so hail, chinook winds, and freeze-thaw cycles affect roofs throughout NW Calgary. Hail damage may be covered depending on your policy, and we provide free photo-documented inspection reports to support your insurance claim."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN NW CALGARY?",
+        answer: "We offer residential roof replacement, roof repair, 24/7 emergency roofing, new roof installation, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing — all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "ARE CLASS 4 IMPACT RESISTANT SHINGLES RECOMMENDED FOR NW CALGARY HOMES?",
+        answer: "Yes. Class 4 impact-resistant shingles offer stronger protection against hail bruising and granule loss in Calgary's hail corridor, whether you need a repair or full replacement. Some Alberta insurers also offer premium discounts for Class 4 roofs, depending on your insurer and policy."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN NW CALGARY?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in NW Calgary, explain your options clearly, and deliver a flat-rate written quote with no obligation."
+      }
+    ]
+  },
+  "airdrie": {
+    slug: "airdrie",
+    city: "Airdrie",
+    state: "AB",
+    fullName: "Airdrie, AB",
+    region: "HIGHWAY 2 CORRIDOR · ALBERTA",
+    heroHeadline: "ROOFING CONTRACTOR IN AIRDRIE, ALBERTA",
+    heroSubtitle:
+      "Roof repair, replacement, and hail damage restoration for Airdrie homes, with free inspections, insurance claim support, and no extra travel fees.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "All of Airdrie, AB",
+      distance: "Highway 2 Corridor",
+      responseTime: "24/7 Emergency",
+      travelFees: "No Extra Fee"
+    },
+    whyChooseEyebrow: "WHY AIRDRIE HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "DEDICATED AIRDRIE SERVICE. NO TRAVEL PREMIUM.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "No Extra Travel Fee for Airdrie — Our crews serve Airdrie directly along the Highway 2 corridor with free on-site estimates and the same pricing as Calgary."
+      },
+      {
+        num: "2",
+        text: "Hail Claim Support for Airdrie Homeowners — We provide free inspections and photo-documented reports formatted for Alberta insurers; storm damage may be covered depending on your policy."
+      },
+      {
+        num: "3",
+        text: "Certified & Warrantied — 14+ years in business, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, 10-year workmanship warranty, and Class 4 shingles that may reduce premiums depending on your insurer."
+      }
+    ],
+    climateEyebrow: "AIRDRIE CLIMATE & COVERAGE",
+    climateHeadline: "WHAT AIRDRIE ROOFS FACE EVERY YEAR",
+    climateDescription:
+      "Located just north of Calgary along Highway 2, Airdrie sits squarely inside Alberta's hail corridor and faces recurring freeze-thaw cycles, chinook winds, and heavy winter snow. We deliver full-service residential and commercial roofing Airdrie homeowners can rely on — from emergency tarping and hail claims to Class 4 shingle, metal, siding, gutter, and window upgrades.",
+    topServices: [
+      { name: "HAIL DAMAGE REPAIR AIRDRIE", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT AIRDRIE", path: "/services/roof-replacement" },
+      { name: "FREE ROOF INSPECTION AIRDRIE", path: "/services/roof-inspection" },
+      { name: "EMERGENCY ROOF REPAIR AIRDRIE", path: "/services/emergency-roofing" }
+    ],
+    neighborhoodsIntro:
+      "Serving all of Airdrie, AB. Confirm your neighbourhood or nearby Rocky View community when you book your free inspection:",
+    neighborhoods: [
+      "All of Airdrie, AB",
+      "[[AIRDRIE NEIGHBOURHOODS]]"
+    ],
+    adjacentCommunities: [
+      { name: "Calgary NE", slug: "calgary-ne" },
+      { name: "Calgary NW", slug: "calgary-nw" },
+      { name: "Cochrane", slug: "cochrane" },
+      { name: "Chestermere", slug: "chestermere" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN AIRDRIE?",
+        answer: "Yes. AeroDome Roofing serves all of Airdrie, AB as a primary service area, not an afterthought. Our in-house crews complete roof replacements, repairs, hail inspections, emergency tarping, siding, gutters, windows, metal roofing, and commercial roofing across the city."
+      },
+      {
+        question: "DO YOU CHARGE EXTRA TO TRAVEL TO AIRDRIE?",
+        answer: "No. We charge no extra travel fee for Airdrie inspections, estimates, or installations. Airdrie sits right along the Highway 2 corridor north of Calgary, so homeowners receive the same flat-rate pricing and free on-site quotes as our Calgary clients."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN AIRDRIE?",
+        answer: "We operate 24/7 for emergency roof leaks and tarping across Airdrie. For non-emergency roof inspections and hail damage assessments, we schedule prompt on-site visits across the city — call (403) 918-4444 for [[RESPONSE TIME]] availability."
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN AIRDRIE, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. Airdrie sits in Alberta's hail corridor, where hail, chinook winds, and freeze-thaw cycles can bruise shingles and dent flashing. Hail damage may be covered depending on your policy, and we provide free photo-documented inspection reports to support your insurance claim."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN AIRDRIE?",
+        answer: "We offer full residential roof replacement, roof repair, 24/7 emergency roofing, new roof installation, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing, all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "ARE CLASS 4 IMPACT RESISTANT SHINGLES WORTH IT FOR AIRDRIE HOMES?",
+        answer: "In Airdrie's hail corridor, Class 4 impact-resistant shingles offer stronger protection against bruising and granule loss than standard shingles. Some Alberta insurers also offer premium discounts for Class 4 roofs, though eligibility and savings vary by insurer and policy."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN AIRDRIE?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in Airdrie, review our findings with you, and provide a written quote with no obligation."
+      }
+    ]
+  },
   "parkville": {
     slug: "parkville",
     city: "Parkville",
@@ -362,7 +552,7 @@ export const serviceAreaDetails = {
 
 // Dynamic helper function: returns curated or dynamically generated data for ANY slug
 export function getServiceAreaDetail(slug) {
-  if (!slug) return serviceAreaDetails["parkville"];
+  if (!slug) return serviceAreaDetails["airdrie"];
   
   const cleanSlug = slug.toLowerCase().trim();
   
@@ -371,28 +561,19 @@ export function getServiceAreaDetail(slug) {
     return serviceAreaDetails[cleanSlug];
   }
 
-  // Generate dynamic profile for any city in regions or any slug requested
-  // Convert slug to human city name: e.g. "blue-springs" -> "Blue Springs"
-  const formattedCity = cleanSlug
-    .replace(/-mo$|-ks$|-ab$/, '')
-    .split('-')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
+  // Generate dynamic profile for any Calgary quadrant or surrounding Alberta community
+  const dropdownMatch = serviceAreaDropdownList.find(item => item.slug === cleanSlug);
+  const formattedCity = dropdownMatch
+    ? dropdownMatch.name
+    : cleanSlug
+        .replace(/-mo$|-ks$|-ab$/, '')
+        .split('-')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
 
-  // Determine state based on common Kansas vs Missouri cities
-  const isKs = cleanSlug.includes('ks') || 
-    ['overland-park', 'olathe', 'shawnee', 'lenexa', 'leawood', 'gardner', 'prairie-village', 'merriam', 'roeland-park', 'fairway'].includes(cleanSlug);
-  const state = isKs ? "KS" : "MO";
-  const fullName = `${formattedCity}, ${state}`;
-
-  // Find region from serviceAreaRegions
-  let regionName = isKs ? "JOHNSON COUNTY, KS" : "KANSAS CITY METRO";
-  for (const reg of serviceAreaRegions) {
-    if (reg.locations.some(loc => loc.toLowerCase().includes(formattedCity.toLowerCase()))) {
-      regionName = reg.regionName;
-      break;
-    }
-  }
+  const state = "AB";
+  const fullName = `${formattedCity}, AB`;
+  const regionName = dropdownMatch ? dropdownMatch.region.toUpperCase() : "GREATER CALGARY AREA · ALBERTA";
 
   return {
     slug: cleanSlug,
@@ -400,75 +581,68 @@ export function getServiceAreaDetail(slug) {
     state: state,
     fullName: fullName,
     region: regionName,
-    heroHeadline: `ROOFING CONTRACTOR IN ${formattedCity.toUpperCase()}, ${state}`,
-    heroSubtitle: `${formattedCity} homeowners face severe Midwest weather. Hail storms, high winds, and heavy snow all take a toll on roofs in ${formattedCity} and surrounding communities. Capstone is locally owned, woman-led, and on-site for every inspection and installation.`,
+    heroHeadline: `ROOFING CONTRACTOR IN ${formattedCity.toUpperCase()}, ALBERTA`,
+    heroSubtitle: `Roof repair, replacement, and hail damage restoration for ${formattedCity} homes, with free inspections, insurance claim support, and a 10-year workmanship warranty.`,
     bgImage: "/images/services_aerial_roof.jpg",
     stats: {
-      coverage: `${formattedCity} Metro`,
-      distance: "Local Dispatch",
-      responseTime: "Same Day",
-      travelFees: "None"
+      coverage: `${formattedCity}, AB`,
+      distance: "Greater Calgary Zone",
+      responseTime: "24/7 Emergency",
+      travelFees: "No Extra Fee"
     },
-    whyChooseEyebrow: `WHY ${formattedCity.toUpperCase()} HOMEOWNERS CHOOSE CAPSTONE`,
-    whyChooseTitle: "LOCAL ROOFING. OWNER ON SITE.",
+    whyChooseEyebrow: `WHY ${formattedCity.toUpperCase()} HOMEOWNERS CHOOSE AERODOME`,
+    whyChooseTitle: "LOCAL IN-HOUSE CREW. NO SUBCONTRACTORS.",
     whyChoosePoints: [
       {
         num: "1",
-        text: `We are situated close to ${formattedCity} with fast response times. We dispatch directly from HQ with our local in-house crew.`
+        text: `Direct local dispatch serving ${formattedCity} with free on-site roof inspections and flat-rate written quotes.`
       },
       {
         num: "2",
-        text: "Receive personal inspections every single time. Nolan inspects your roof personally to ensure zero markup surprises."
+        text: "Photo-documented hail and storm damage reports formatted for Alberta home insurance claims."
       },
       {
         num: "3",
-        text: "Free comprehensive inspection reports. No high-pressure sales. You will get an honest, custom proposal that fits your exact needs."
+        text: "14+ years serving Greater Calgary — Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, and a 10-year workmanship warranty."
       }
     ],
-    climateEyebrow: `${formattedCity.toUpperCase()} CLIMATE NOTES`,
+    climateEyebrow: `${formattedCity.toUpperCase()} CLIMATE & COVERAGE`,
     climateHeadline: "WHAT YOUR ROOF FACES HERE",
-    climateDescription: `${formattedCity} sits in the active Midwest storm corridor. Severe hail storms, straight-line winds, and rapid freeze-thaw cycles cause unnoticed granule loss and shingle deterioration. Fast forensic roof inspections prevent costly water leaks.`,
+    climateDescription: `${formattedCity} sits in Southern Alberta's hail corridor, where hail storms, chinook winds, heavy snow loads, and rapid freeze-thaw cycles test shingles and flashing every year. AeroDome Roofing provides full residential and commercial roofing, siding, gutters, and windows across ${formattedCity}.`,
     topServices: [
-      { name: "STORM DAMAGE RESTORATION", path: "/services/storm-damage" },
-      { name: "ROOF REPLACEMENT", path: "/services/residential-roofing" },
-      { name: "INSURANCE CLAIMS", path: "/services/storm-damage" },
-      { name: "SIDING", path: "/services/siding" }
+      { name: "HAIL DAMAGE REPAIR", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT", path: "/services/roof-replacement" },
+      { name: "FREE ROOF INSPECTION", path: "/services/roof-inspection" },
+      { name: "EMERGENCY ROOFING", path: "/services/emergency-roofing" }
     ],
-    neighborhoodsIntro: `${formattedCity} neighborhoods and subdivisions we regularly service in the area. If your subdivision is not listed, call us; we likely cover it:`,
+    neighborhoodsIntro: `Serving homeowners and property managers across ${formattedCity} and surrounding communities:`,
     neighborhoods: [
-      `${formattedCity} North`,
-      `${formattedCity} South`,
-      `${formattedCity} Estates`,
-      `${formattedCity} Hills`,
-      "Downtown District",
-      "Crestview Village"
+      `All of ${formattedCity}`,
+      "Residential & Acreage Properties",
+      "Commercial & Multi-Family"
     ],
     adjacentCommunities: [
-      { name: "Kansas City", slug: "kansas-city-mo" },
-      { name: "Parkville", slug: "parkville" },
-      { name: "Liberty", slug: "liberty" },
-      { name: "Overland Park", slug: "overland-park" }
+      { name: "Calgary NW", slug: "calgary-nw" },
+      { name: "Calgary NE", slug: "calgary-ne" },
+      { name: "Airdrie", slug: "airdrie" },
+      { name: "Cochrane", slug: "cochrane" }
     ],
     faqs: [
       {
-        question: `DO YOU SERVE ${formattedCity.toUpperCase()}?`,
-        answer: `Yes, ${formattedCity} is part of our core service area. We dispatch local in-house crews daily with zero travel fees.`
+        question: `DO YOU PROVIDE ROOFING SERVICES IN ${formattedCity.toUpperCase()}?`,
+        answer: `Yes. AeroDome Roofing serves ${formattedCity} with roof replacement, roof repair, 24/7 emergency tarping, hail inspections, metal roofing, James Hardie siding, seamless gutters, and triple-pane windows.`
       },
       {
-        question: `HOW FAST CAN YOU RESPOND TO A ${formattedCity.toUpperCase()} ROOF EMERGENCY?`,
-        answer: `We provide same-day emergency response across ${formattedCity}. Our team can arrive to tarp and secure damaged roofs within 2 to 4 hours.`
+        question: `HOW FAST CAN YOU INSPECT MY ROOF IN ${formattedCity.toUpperCase()}?`,
+        answer: `We operate 24/7 for emergency roof leaks and tarping, and schedule prompt on-site inspections across ${formattedCity}. Call (403) 918-4444 to book your free inspection.`
       },
       {
-        question: `DO YOU HANDLE ${formattedCity.toUpperCase()} HOA APPROVALS?`,
-        answer: `Yes. We provide complete shingle spec sheets, color options, and documentation required by ${formattedCity} homeowners associations.`
+        question: `DOES INSURANCE COVER HAIL DAMAGE IN ${formattedCity.toUpperCase()}?`,
+        answer: `Hail and storm damage may be covered depending on your policy. We provide free photo-documented inspection reports to support your Alberta home insurance claim.`
       },
       {
-        question: `WHAT PERMITS DOES ${formattedCity.toUpperCase()} REQUIRE FOR A FULL ROOF REPLACEMENT?`,
-        answer: `We pull all required local and municipal building permits, coordinate city inspections, and ensure 100% building code compliance.`
-      },
-      {
-        question: `WILL MY ${formattedCity.toUpperCase()} HOMEOWNER INSURANCE COVER HAIL DAMAGE?`,
-        answer: `Yes, storm damage from wind and hail is typically covered. We provide forensic digital inspection reports and meet your insurance adjuster on-site.`
+        question: `HOW DO I GET A FREE ROOF ESTIMATE IN ${formattedCity.toUpperCase()}?`,
+        answer: `Call (403) 918-4444 or submit the form on this page for a free on-site inspection and written flat-rate quote with no obligation.`
       }
     ]
   };

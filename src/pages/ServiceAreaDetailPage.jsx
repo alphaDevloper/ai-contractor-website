@@ -105,9 +105,9 @@ export default function ServiceAreaDetailPage({ onOpenModal }) {
               <ArrowRight size={18} />
             </button>
 
-            <a href="tel:8165424103" className="btn-hero-phone">
+            <a href="tel:4039184444" className="btn-hero-phone">
               <Phone size={17} className="hero-phone-icon" />
-              <span>CALL (816) 542-4103</span>
+              <span>CALL (403) 918-4444</span>
             </a>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function ServiceAreaDetailPage({ onOpenModal }) {
         <div className="container">
           <div className="area-values-grid">
             
-            {/* Left Column: Why Homeowners Choose Capstone */}
+            {/* Left Column: Why Homeowners Choose AeroDome */}
             <div className="area-why-choose-col">
               <div className="eyebrow-gold">
                 {area.whyChooseEyebrow}
@@ -224,7 +224,7 @@ export default function ServiceAreaDetailPage({ onOpenModal }) {
               </h2>
 
               <p className="area-services-intro">
-                We bring the full Capstone service menu to {area.fullName}. Click any service to see what is included and request an on-site quote:
+                We bring the full AeroDome Roofing service menu to {area.fullName}. Click any service to see what is included and request an on-site quote:
               </p>
 
               <div className="area-services-buttons-grid">
@@ -372,13 +372,13 @@ export default function ServiceAreaDetailPage({ onOpenModal }) {
                 {serviceAreaLeadSection.description}
               </p>
 
-              <a href="tel:8165424103" className="cta-direct-phone-box">
+              <a href="tel:4039184444" className="cta-direct-phone-box">
                 <div className="cta-phone-icon-wrap">
                   <Phone size={22} />
                 </div>
                 <div>
                   <span className="cta-phone-label">Direct Line &bull; Free Local Inspection</span>
-                  <span className="cta-phone-number">(816) 542-4103</span>
+                  <span className="cta-phone-number">(403) 918-4444</span>
                 </div>
               </a>
             </div>
@@ -481,7 +481,7 @@ export default function ServiceAreaDetailPage({ onOpenModal }) {
                         required
                       />
                       <label htmlFor="area-consent" className="consent-text">
-                        I agree to receive communications from Capstone Contracting Solutions at the phone number provided, including messages sent by autodialer. Consent is not a condition of any purchase. Message and data rates may apply. Message frequency varies. Reply HELP for help or STOP to cancel.
+                        I agree to receive communications from AeroDome Roofing at the phone number provided, including messages regarding my estimate request. Consent is not a condition of any purchase. Message and data rates may apply. Reply STOP to cancel.
                       </label>
                     </div>
 
