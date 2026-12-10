@@ -1,121 +1,88 @@
 export const serviceAreasHero = {
   breadcrumb: "HOME > SERVICE AREAS",
-  eyebrow: "WHERE WE WORK",
-  headline: "SERVING GREATER KANSAS CITY & BEYOND",
-  subtitle: "Rapid response times, zero travel fees, and on-site owner inspections across Missouri and Kansas, with dedicated teams for inspection or emergency calls.",
+  eyebrow: "CALGARY & SURROUNDING AREAS",
+  headline: "ROOFING CONTRACTOR IN CALGARY & SURROUNDING AREAS",
+  subtitle:
+    "Roof replacement, repair, hail damage restoration, metal roofing, siding, gutters, windows, and commercial roofing across NW, NE, SE, and SW Calgary, Airdrie, Cochrane, Okotoks, Chestermere, and Strathmore — with free inspections.",
   bgImage: "/images/services_aerial_roof.jpg"
 };
 
 export const serviceAreaHighlights = [
   {
     icon: "Clock",
-    title: "SAME-DAY RESPONSE",
-    description: "We schedule inspections within 24 to 48 hours, with emergency response crews for immediate assistance."
+    title: "24/7 EMERGENCY RESPONSE",
+    description:
+      "Fast dispatch across Greater Calgary for storm leaks and tarping, with free roof inspections scheduled promptly."
   },
   {
     icon: "Car",
-    title: "NO TRAVEL FEES",
-    description: "Free on-site estimates and accurate quotes anywhere across Missouri and Kansas."
+    title: "NO TRAVEL FEES IN OUR ZONE",
+    description:
+      "Free on-site estimates and written quotes anywhere in Calgary, Airdrie, Cochrane, Okotoks, Chestermere, and Strathmore."
   },
   {
     icon: "UserCheck",
-    title: "OWNER VISITS EVERY VISIT",
-    description: "Receive personal inspections every single time to ensure high-quality service and no middleman markup."
+    title: "LICENSED LOCAL IN-HOUSE CREW",
+    description:
+      "14+ years in Calgary, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, and a 10-year workmanship warranty."
   }
 ];
 
 export const serviceAreaContent = {
   eyebrow: "OUR SERVICE AREA",
-  headline: "WHERE WE WORK",
-  description: "We serve homeowners across the greater Kansas City metro on the Kansas or Missouri sides of the state line. If you're within roughly 50 miles of Grain Valley, MO, you're in our zone. Not sure? Just call and we'll let you know.",
-  disclaimerText: "Don't see your city? Call us at (816) 542-4103 and we'll confirm if you're in our service area.",
-  phone: "(816) 542-4103",
-  mapEmbedUrl: "https://maps.google.com/maps?q=Kansas%20City%2C%20MO&t=&z=10&ie=UTF8&iwloc=&output=embed",
-  mapHeader: "KANSAS CITY & SURROUNDING METRO COVERAGE",
-  mapBadge: "Active Coverage Radius (50 Miles)"
+  headline: "ROOFING & EXTERIORS ACROSS GREATER CALGARY",
+  description:
+    "Our in-house crews serve NW, NE, SE, and SW Calgary along with Airdrie, Cochrane, Okotoks, Chestermere, and Strathmore. Every area we cover has access to our full lineup: roof replacement, roof repair, emergency roofing, new roof installation, roof inspections, metal roofing, hail and storm damage claims, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing. Hail and storm damage may be covered under your policy, and we provide documented inspection reports to support your claim.",
+  disclaimerText:
+    "Don't see your community? Call us at (403) 918-4444 and we'll confirm coverage for your address.",
+  phone: "(403) 918-4444",
+  mapEmbedUrl:
+    "https://maps.google.com/maps?q=Calgary%2C%20AB&t=&z=10&ie=UTF8&iwloc=&output=embed",
+  mapHeader: "CALGARY & SURROUNDING AREA COVERAGE",
+  mapBadge: "Active Greater Calgary Service Zone"
 };
 
 // Easily add, remove, or edit regions and their locations here
 export const serviceAreaRegions = [
   {
-    regionName: "KANSAS CITY METRO",
+    regionName: "CALGARY QUADRANTS",
     locations: [
-      "Kansas City, MO",
-      "Kansas City, KS",
-      "Overland Park, KS",
-      "Olathe, KS",
-      "Lee's Summit, MO",
-      "Independence, MO",
-      "Blue Springs, MO",
-      "Raytown, MO",
-      "Grandview, MO",
-      "Belton, MO"
+      "Calgary NW",
+      "Calgary NE",
+      "Calgary SW",
+      "Calgary SE"
     ]
   },
   {
-    regionName: "EASTERN JACKSON COUNTY",
+    regionName: "SURROUNDING TOWNS",
     locations: [
-      "Grain Valley, MO",
-      "Blue Springs, MO",
-      "Oak Grove, MO",
-      "Lone Jack, MO",
-      "Odessa, MO",
-      "Bates City, MO",
-      "Lake Tapawingo, MO",
-      "Greenwood, MO"
-    ]
-  },
-  {
-    regionName: "JOHNSON COUNTY, KS",
-    locations: [
-      "Shawnee, KS",
-      "Lenexa, KS",
-      "Prairie Village, KS",
-      "Leawood, KS",
-      "Gardner, KS",
-      "Roeland Park, KS",
-      "Fairway, KS",
-      "Merriam, KS"
-    ]
-  },
-  {
-    regionName: "CLAY & PLATTE COUNTY",
-    locations: [
-      "Liberty, MO",
-      "North Kansas City, MO",
-      "Gladstone, MO",
-      "Parkville, MO",
-      "Kearney, MO",
-      "Smithville, MO",
-      "Riverside, MO",
-      "Platte City, MO",
-      "Weatherby Lake, MO"
-    ]
-  },
-  {
-    regionName: "ST. LOUIS METRO",
-    locations: [
-      "St. Louis, MO"
+      "Airdrie",
+      "Cochrane",
+      "Chestermere",
+      "Okotoks",
+      "Strathmore"
     ]
   }
 ];
 
 export const serviceAreaMidBanner = {
-  eyebrow: "READY TO START",
-  headline: "IN YOUR AREA. READY TO HELP.",
-  description: "Request your free inspection today. Our crew is in your neighborhood daily so we can give you an honest, custom proposal that fits your exact roof needs.",
-  phone: "(816) 542-4103",
-  primaryCtaText: "GET A FREE INSPECTION"
+  eyebrow: "BOOK A LOCAL INSPECTION",
+  headline: "NEED A ROOFER IN CALGARY OR AREA? START WITH A FREE INSPECTION",
+  description:
+    "Not sure what your roof needs? Request a free on-site inspection in Greater Calgary — local crew, written report, and no obligation.",
+  phone: "(403) 918-4444",
+  primaryCtaText: "BOOK MY FREE INSPECTION"
 };
 
 export const serviceAreaLeadSection = {
   eyebrow: "GET STARTED TODAY",
-  headline: "READY TO GET STARTED?",
-  description: "It's free, easy to request, and custom tailored for Kansas City weather. Get started online with a no-pressure consultation or a free roof inspection. Capstone is family owned, woman-led, locally managed, and just one phone call away.",
-  phone: "(816) 542-4103",
-  formTitle: "GET MY FREE ESTIMATE",
-  formSubtitle: "Tell us your needs and get an answer in minutes.",
-  submitBtnText: "GET MY FREE ESTIMATE",
+  headline: "GET A FREE ROOF ESTIMATE IN GREATER CALGARY",
+  description:
+    "Whether you need a post-hail inspection, a roof replacement quote, or exterior upgrades, our local team is ready to help. AeroDome Roofing brings 14+ years of Alberta experience, COR safety certification, and a 10-year workmanship warranty to every project across Calgary and surrounding towns.",
+  phone: "(403) 918-4444",
+  formTitle: "BOOK MY FREE ESTIMATE",
+  formSubtitle: "Free on-site inspection · Written quote · 10-year workmanship warranty",
+  submitBtnText: "BOOK MY FREE ESTIMATE",
   securityText: "We will never share your personal information with third parties. No spam ever."
 };
 

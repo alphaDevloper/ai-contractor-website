@@ -192,7 +192,7 @@ export default function ServiceAreasPage({ onOpenModal }) {
                     <span>{serviceAreaContent.mapBadge}</span>
                   </div>
                   <a 
-                    href="https://maps.google.com/?q=Kansas+City" 
+                    href="https://maps.google.com/?q=Calgary,+AB" 
                     target="_blank" 
                     rel="noreferrer" 
                     className="map-open-link"
@@ -380,7 +380,7 @@ export default function ServiceAreasPage({ onOpenModal }) {
                         required
                       />
                       <label htmlFor="areas-consent" className="consent-text">
-                        I agree to receive communications from Capstone Contracting Solutions at the phone number provided, including messages sent by autodialer. Consent is not a condition of any purchase. Message and data rates may apply. Message frequency varies. Reply HELP for help or STOP to cancel.
+                        I agree to receive communications from AeroDome Roofing at the phone number provided, including messages regarding my estimate request. Consent is not a condition of any purchase. Message and data rates may apply. Reply STOP to cancel.
                       </label>
                     </div>
 
