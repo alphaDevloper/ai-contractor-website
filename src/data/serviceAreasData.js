@@ -225,6 +225,176 @@ export const serviceAreaDetails = {
       }
     ]
   },
+  "okotoks": {
+    slug: "okotoks",
+    city: "Okotoks",
+    state: "AB",
+    fullName: "Okotoks, AB",
+    region: "SOUTH OF CALGARY · FOOTHILLS ALBERTA",
+    heroHeadline: "ROOFING CONTRACTOR IN OKOTOKS, ALBERTA",
+    heroSubtitle:
+      "Roof repair, replacement, and hail damage restoration for Okotoks homes, with free inspections, insurance claim support, and no extra travel fees.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "All of Okotoks, AB",
+      distance: "South of Calgary",
+      responseTime: "24/7 Emergency",
+      travelFees: "No Extra Fee"
+    },
+    whyChooseEyebrow: "WHY OKOTOKS HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "DEDICATED OKOTOKS SERVICE. NO TRAVEL PREMIUM.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "No Extra Travel Fee for Okotoks — Okotoks is a primary service town south of Calgary, so our crews provide free on-site estimates and the same flat-rate pricing as Calgary."
+      },
+      {
+        num: "2",
+        text: "Honest Repair vs. Replacement & Claim Support — Hail bruising and lifted shingles are often invisible from the ground; we give you a clear written report and photo documentation for Alberta insurers, and storm damage may be covered depending on your policy."
+      },
+      {
+        num: "3",
+        text: "Certified & Warrantied — 14+ years serving the Greater Calgary area, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, 10-year workmanship warranty, and Class 4 shingles that may reduce premiums depending on your insurer."
+      }
+    ],
+    climateEyebrow: "OKOTOKS CLIMATE & COVERAGE",
+    climateHeadline: "WHAT OKOTOKS ROOFS FACE SOUTH OF CALGARY",
+    climateDescription:
+      "Located south of Calgary, Okotoks sits in the Calgary region where recurring hail, chinook winds, freeze-thaw cycles, and heavy winter snow wear down shingles and flashing. Because impact bruising is often unseen from the ground, a free inspection protects your roof and budget. We deliver full-service roofing Okotoks homeowners rely on — from 24/7 emergency tarping, repairs, and hail claims to Class 4 shingles, metal roofing, siding, gutters, and windows.",
+    topServices: [
+      { name: "HAIL DAMAGE REPAIR OKOTOKS", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT OKOTOKS", path: "/services/roof-replacement" },
+      { name: "ROOF REPAIR OKOTOKS", path: "/services/roof-repair" },
+      { name: "FREE ROOF INSPECTION OKOTOKS", path: "/services/roof-inspection" }
+    ],
+    neighborhoodsIntro:
+      "Serving all of Okotoks, AB. Confirm your neighbourhood or nearby Foothills community when you book your free inspection:",
+    neighborhoods: [
+      "All of Okotoks, AB",
+      "[[OKOTOKS NEIGHBOURHOODS]]"
+    ],
+    adjacentCommunities: [
+      { name: "Calgary SW", slug: "calgary-sw" },
+      { name: "Calgary SE", slug: "calgary-se" },
+      { name: "High River", slug: "high-river" },
+      { name: "Priddis", slug: "priddis" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN OKOTOKS?",
+        answer: "Yes. AeroDome Roofing serves all of Okotoks, AB as a core service town south of Calgary. Our in-house crews complete roof replacements, roof repairs, 24/7 emergency tarping, hail inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing."
+      },
+      {
+        question: "DO YOU CHARGE EXTRA TO TRAVEL TO OKOTOKS?",
+        answer: "No. We charge no extra travel fee for Okotoks inspections, estimates, or installations. Okotoks sits within our regular Greater Calgary service zone, so homeowners receive the exact same flat-rate pricing and free on-site estimates as Calgary clients."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN OKOTOKS?",
+        answer: "We operate 24/7 for active roof leaks and emergency tarping across Okotoks. For non-emergency roof inspections and post-storm assessments, we schedule prompt on-site visits across town — call (403) 918-4444 for [[RESPONSE TIME]] availability."
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN OKOTOKS, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. Okotoks sits in the Calgary region, where hail, chinook winds, and freeze-thaw cycles can bruise shingles and dent flashing without obvious signs from the ground. Hail damage may be covered depending on your policy, and we provide free photo-documented reports to support your claim."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN OKOTOKS?",
+        answer: "We offer residential roof replacement, roof repair, 24/7 emergency roofing, new roof installation, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing — all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "SHOULD I REPAIR OR REPLACE MY OKOTOKS ROOF AFTER HAIL OR WIND WEAR?",
+        answer: "It depends on roof age, shingle condition, and how widespread the impact or wind lift is. We inspect the full roof first, show you photos of what we find, and tell you plainly whether a targeted repair solves it or whether full replacement or Class 4 upgrade makes more sense."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN OKOTOKS?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in Okotoks, walk you through our written report, and provide a flat-rate quote with no obligation."
+      }
+    ]
+  },
+  "chestermere": {
+    slug: "chestermere",
+    city: "Chestermere",
+    state: "AB",
+    fullName: "Chestermere, AB",
+    region: "EAST OF CALGARY · ALBERTA",
+    heroHeadline: "ROOFING CONTRACTOR IN CHESTERMERE, ALBERTA",
+    heroSubtitle:
+      "Roof repair, replacement, hail damage restoration, and full exterior services for Chestermere homes, with free inspections and no extra travel fees.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "All of Chestermere, AB",
+      distance: "East of Calgary",
+      responseTime: "24/7 Emergency",
+      travelFees: "No Extra Fee"
+    },
+    whyChooseEyebrow: "WHY CHESTERMERE HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "DEDICATED CHESTERMERE SERVICE. NO TRAVEL PREMIUM.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "No Extra Travel Fee for Chestermere — Chestermere is a primary service city just east of Calgary, so our crews provide free on-site estimates and the same flat-rate pricing as Calgary."
+      },
+      {
+        num: "2",
+        text: "Hail Claim Documentation & Support — Because hail damage is often invisible from the ground, we provide free photo-documented reports for Alberta insurers; storm damage may be covered depending on your policy."
+      },
+      {
+        num: "3",
+        text: "Full Exterior Scope & Credentials — 14+ years serving the Greater Calgary area, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, 10-year workmanship warranty, and Class 4 shingles that may lower premiums depending on your insurer."
+      }
+    ],
+    climateEyebrow: "CHESTERMERE CLIMATE & COVERAGE",
+    climateHeadline: "PROTECTING CHESTERMERE ROOFS & EXTERIORS",
+    climateDescription:
+      "Located just east of Calgary, Chestermere sits in the Calgary region where hail damage is a recurring roofing concern alongside freeze-thaw cycles, chinook winds, and heavy winter snow. Hail bruising and granule loss often go unseen from the ground, making free inspections essential. We provide full-service roofing Chestermere homeowners rely on — from 24/7 emergency tarping and hail claims to Class 4 shingles, metal roofing, James Hardie siding, seamless gutters, and windows.",
+    topServices: [
+      { name: "HAIL DAMAGE REPAIR CHESTERMERE", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT CHESTERMERE", path: "/services/roof-replacement" },
+      { name: "JAMES HARDIE SIDING CHESTERMERE", path: "/services/siding" },
+      { name: "SEAMLESS GUTTERS CHESTERMERE", path: "/services/gutters" }
+    ],
+    neighborhoodsIntro:
+      "Serving all of Chestermere, AB. Confirm your neighbourhood or nearby Rocky View / Wheatland community when you book your free inspection:",
+    neighborhoods: [
+      "All of Chestermere, AB",
+      "[[CHESTERMERE NEIGHBOURHOODS]]"
+    ],
+    adjacentCommunities: [
+      { name: "Calgary NE", slug: "calgary-ne" },
+      { name: "Calgary SE", slug: "calgary-se" },
+      { name: "Langdon", slug: "langdon" },
+      { name: "Strathmore", slug: "strathmore" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN CHESTERMERE?",
+        answer: "Yes. AeroDome Roofing serves all of Chestermere, AB as a dedicated service city east of Calgary. Our in-house crews complete roof replacements, roof repairs, 24/7 emergency tarping, hail inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing."
+      },
+      {
+        question: "DO YOU CHARGE EXTRA TO TRAVEL TO CHESTERMERE?",
+        answer: "No. We charge no extra travel fee for Chestermere inspections, estimates, or installations. Because Chestermere sits just east of Calgary, homeowners receive the exact same flat-rate pricing and free on-site estimates as our Calgary clients."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN CHESTERMERE?",
+        answer: "We operate 24/7 for active roof leaks and emergency tarping across Chestermere. For non-emergency roof inspections and hail damage assessments, we schedule prompt on-site visits across the city — call (403) 918-4444 for [[RESPONSE TIME]] availability."
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN CHESTERMERE, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. Chestermere sits in the Calgary region, where hail, chinook winds, and freeze-thaw cycles can damage shingles and flashing without showing obvious signs from the ground. Hail damage may be covered depending on your policy, and we provide free photo-documented reports to support your claim."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN CHESTERMERE?",
+        answer: "We offer residential roof replacement, roof repair, 24/7 emergency roofing, new roof installation, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing — all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "CAN ONE CONTRACTOR HANDLE MY ROOF, SIDING, AND GUTTERS IN CHESTERMERE?",
+        answer: "Yes. AeroDome Roofing handles complete exterior packages in Chestermere, coordinating roof replacement, James Hardie siding, seamless gutters, and windows under one 10-year workmanship warranty. If hail damaged multiple exterior surfaces, we document all items together for your insurer."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN CHESTERMERE?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in Chestermere, review our findings with you clearly, and provide a written flat-rate quote with no obligation."
+      }
+    ]
+  },
   "cochrane": {
     slug: "cochrane",
     city: "Cochrane",
