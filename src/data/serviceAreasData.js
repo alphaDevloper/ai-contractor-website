@@ -225,6 +225,97 @@ export const serviceAreaDetails = {
       }
     ]
   },
+  "calgary-sw": {
+    slug: "calgary-sw",
+    city: "SW Calgary",
+    state: "AB",
+    fullName: "SW Calgary, AB",
+    region: "SOUTHWEST CALGARY · ALBERTA",
+    heroHeadline: "ROOFING CONTRACTOR IN SW CALGARY",
+    heroSubtitle:
+      "Roof repair, replacement, hail damage restoration, and full exterior packages for SW Calgary homes, with free inspections and insurance claim support.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "All of SW Calgary",
+      distance: "In-City Dispatch",
+      responseTime: "24/7 Emergency",
+      travelFees: "No Extra Fee"
+    },
+    whyChooseEyebrow: "WHY SW CALGARY HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "SOUTHWEST CALGARY ROOFERS. FULL EXTERIOR CREW.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "Confirmed SW Calgary Coverage — Our in-house crews serve Beltline, Mission, Elbow Park, Mount Royal, Altadore, Killarney, Lakeview, and Evergreen with zero extra travel fees."
+      },
+      {
+        num: "2",
+        text: "Full Exterior Packages Under One Warranty — Combine roof replacement, metal roofing, James Hardie siding, seamless gutters, and triple-pane windows under one 10-year workmanship warranty."
+      },
+      {
+        num: "3",
+        text: "Hail Inspections & Insurance Support — Free photo-documented reports for Alberta insurers; hail damage may be covered depending on your policy. 14+ years in Calgary, Owens Corning Platinum, IKO Craftsman, BBB accredited, and COR certified."
+      }
+    ],
+    climateEyebrow: "SW CALGARY CLIMATE & COVERAGE",
+    climateHeadline: "PROTECTING SW CALGARY ROOFS & EXTERIORS",
+    climateDescription:
+      "Calgary sits in Alberta's hail corridor, exposing homes across Altadore, Killarney, Lakeview, and Evergreen to hail impacts, chinook winds, freeze-thaw cycles, and heavy winter snow. Because hail damage is often invisible from the ground, free inspections protect your roof and exterior. We deliver full-service roofing SW Calgary homeowners rely on — from 24/7 emergency tarping and hail claims to Class 4 shingles, metal, siding, gutters, and windows.",
+    topServices: [
+      { name: "HAIL DAMAGE REPAIR SW CALGARY", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT SW CALGARY", path: "/services/roof-replacement" },
+      { name: "JAMES HARDIE SIDING SW CALGARY", path: "/services/siding" },
+      { name: "SEAMLESS GUTTERS SW CALGARY", path: "/services/gutters" }
+    ],
+    neighborhoodsIntro:
+      "Confirmed SW Calgary communities we serve, plus neighbouring southwest areas. Call us if your community is not listed:",
+    neighborhoods: [
+      "Beltline",
+      "Mission",
+      "Elbow Park",
+      "Mount Royal",
+      "Altadore",
+      "Killarney",
+      "Lakeview",
+      "Evergreen"
+    ],
+    adjacentCommunities: [
+      { name: "Calgary NW", slug: "calgary-nw" },
+      { name: "Calgary SE", slug: "calgary-se" },
+      { name: "Okotoks", slug: "okotoks" },
+      { name: "Cochrane", slug: "cochrane" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN SW CALGARY?",
+        answer: "Yes. AeroDome Roofing serves all of SW Calgary with our in-house crew. We complete residential roof replacements, roof repairs, 24/7 emergency tarping, hail inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing across southwest Calgary."
+      },
+      {
+        question: "WHICH SW CALGARY COMMUNITIES DO YOU SERVE?",
+        answer: "We serve homeowners across SW Calgary, including Beltline, Mission, Elbow Park, Mount Royal, Altadore, Killarney, Lakeview, and Evergreen, as well as the rest of the southwest quadrant. Call (403) 918-4444 to schedule a free inspection for your address."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN SW CALGARY?",
+        answer: "We operate 24/7 for active roof leaks and emergency tarping across SW Calgary. For non-emergency roof inspections and hail damage assessments, we schedule prompt on-site visits across the quadrant — call (403) 918-4444 for [[RESPONSE TIME]] availability."
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN SW CALGARY, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. Calgary sits in Alberta's hail corridor, so hail, chinook winds, and freeze-thaw cycles affect roofs throughout SW Calgary — often leaving bruising hidden from the ground. Hail damage may be covered depending on your policy, and we provide free photo-documented reports to support your claim."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN SW CALGARY?",
+        answer: "We offer roof replacement, roof repair, 24/7 emergency roofing, new roof installation, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing — all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "CAN ONE CONTRACTOR HANDLE MY ROOF, SIDING, GUTTERS, AND WINDOWS IN SW CALGARY?",
+        answer: "Yes. AeroDome Roofing handles complete exterior packages in SW Calgary, coordinating roof replacement, James Hardie siding, seamless gutters, and triple-pane windows under one schedule and one 10-year workmanship warranty. If hail damaged multiple exterior items, we document everything together for your insurer."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN SW CALGARY?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in SW Calgary, review our findings clearly, and provide a flat-rate written quote with no obligation."
+      }
+    ]
+  },
   "calgary-nw": {
     slug: "calgary-nw",
     city: "NW Calgary",
