@@ -225,6 +225,176 @@ export const serviceAreaDetails = {
       }
     ]
   },
+  "strathmore": {
+    slug: "strathmore",
+    city: "Strathmore",
+    state: "AB",
+    fullName: "Strathmore, AB",
+    region: "WHEATLAND COUNTY · EAST OF CALGARY",
+    heroHeadline: "ROOFING CONTRACTOR IN STRATHMORE, ALBERTA",
+    heroSubtitle:
+      "Roof repair, replacement, and hail damage restoration for Strathmore homes, with free on-site inspections, insurance claim support, and a 10-year workmanship warranty.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "Strathmore, AB",
+      distance: "East of Calgary",
+      responseTime: "[[RESPONSE TIME]]",
+      travelFees: "No Estimate Travel Fee"
+    },
+    whyChooseEyebrow: "WHY STRATHMORE HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "DEDICATED STRATHMORE SERVICE. ACCOUNTABLE WORK.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "Clear Strathmore Pricing & Warranty Follow-Up — Free on-site estimates with no travel fee in our service zone ([[TRAVEL FEE DETAIL]]). Every install carries our 10-year workmanship warranty: [[WARRANTY FOLLOW-UP DETAIL]]."
+      },
+      {
+        num: "2",
+        text: "Hail Claim Documentation & Support — Because hail bruising and wind wear are often invisible from the ground, we provide free photo-documented reports for Alberta insurers; storm damage may be covered depending on your policy."
+      },
+      {
+        num: "3",
+        text: "Certified & Warrantied — 14+ years serving the Greater Calgary area, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, and Class 4 shingles that may reduce premiums depending on your insurer."
+      }
+    ],
+    climateEyebrow: "STRATHMORE CLIMATE & COVERAGE",
+    climateHeadline: "BUILT FOR ALBERTA HAIL, WIND & FREEZE-THAW",
+    climateDescription:
+      "Located east of Calgary, Strathmore sits in the Calgary region where hail damage is a recurring roofing concern alongside chinook winds, freeze-thaw cycles, and heavy winter snow. Because hail bruising and lifted shingles often go unseen from the ground, a free inspection protects your roof and budget. We deliver full-service roofing Strathmore homeowners rely on — from emergency tarping and hail claims to Class 4 shingles, metal roofing, siding, gutters, and windows.",
+    topServices: [
+      { name: "HAIL DAMAGE REPAIR STRATHMORE", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT STRATHMORE", path: "/services/roof-replacement" },
+      { name: "EMERGENCY ROOFING STRATHMORE", path: "/services/emergency-roofing" },
+      { name: "FREE ROOF INSPECTION STRATHMORE", path: "/services/roof-inspection" }
+    ],
+    neighborhoodsIntro:
+      "Serving all of Strathmore, AB. Confirm your neighbourhood or nearby Wheatland County community when you book your free inspection:",
+    neighborhoods: [
+      "All of Strathmore, AB",
+      "[[STRATHMORE NEIGHBOURHOODS]]"
+    ],
+    adjacentCommunities: [
+      { name: "Chestermere", slug: "chestermere" },
+      { name: "Langdon", slug: "langdon" },
+      { name: "Calgary SE", slug: "calgary-se" },
+      { name: "Calgary NE", slug: "calgary-ne" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN STRATHMORE?",
+        answer: "Yes. AeroDome Roofing serves Strathmore, AB as a dedicated town east of Calgary, not a long-distance afterthought. Our in-house crews complete residential roof replacements, roof repairs, emergency roofing, hail inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing."
+      },
+      {
+        question: "DO YOU CHARGE EXTRA TO TRAVEL TO STRATHMORE?",
+        answer: "We provide free on-site estimates and written quotes in Strathmore with no travel fee. [[TRAVEL FEE DETAIL]] Call (403) 918-4444 or request a quote on this page and we will confirm all Strathmore pricing in writing before any work starts."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN STRATHMORE?",
+        answer: "[[RESPONSE TIME]] Call (403) 918-4444 for current Strathmore inspection scheduling or urgent leak assistance across town."
+      },
+      {
+        question: "WILL YOU COME BACK FOR WARRANTY WORK IN STRATHMORE?",
+        answer: "Yes. Every installation in Strathmore includes our 10-year workmanship warranty alongside applicable manufacturer warranties. [[WARRANTY FOLLOW-UP DETAIL]]"
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN STRATHMORE, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. Strathmore sits in the Calgary region, where hail, chinook winds, and freeze-thaw cycles can bruise shingles and dent flashing without obvious signs from the ground. Hail damage may be covered depending on your policy, and we provide free photo-documented reports for your insurer."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN STRATHMORE?",
+        answer: "We offer residential roof replacement, roof repair, emergency roofing, new roof installation, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing — all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN STRATHMORE?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in Strathmore, review our written findings with you, and provide a clear quote with no obligation."
+      }
+    ]
+  },
+  "high-river": {
+    slug: "high-river",
+    city: "High River",
+    state: "AB",
+    fullName: "High River, AB",
+    region: "FOOTHILLS REGION · SOUTH OF CALGARY",
+    heroHeadline: "ROOFING CONTRACTOR IN HIGH RIVER, ALBERTA",
+    heroSubtitle:
+      "Roof repair, replacement, and hail damage restoration for High River homes, with free inspections, insurance claim support, and a 10-year workmanship warranty.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "High River, AB",
+      distance: "Foothills Region",
+      responseTime: "[[RESPONSE TIME]]",
+      travelFees: "[[TRAVEL FEE DETAIL]]"
+    },
+    whyChooseEyebrow: "WHY HIGH RIVER HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "DEDICATED HIGH RIVER SERVICE. BACKED IN WRITING.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "Clear High River Pricing & Follow-Up — [[TRAVEL FEE DETAIL]]. Our 10-year workmanship warranty applies in High River: [[WARRANTY FOLLOW-UP DETAIL]]."
+      },
+      {
+        num: "2",
+        text: "Hail Claim Documentation & Support — Because hail bruising and wind wear are often invisible from the ground, we provide free photo-documented reports for Alberta insurers; storm damage may be covered depending on your policy."
+      },
+      {
+        num: "3",
+        text: "Certified & Warrantied — 14+ years serving the Greater Calgary area, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, and Class 4 shingles that may reduce premiums depending on your insurer."
+      }
+    ],
+    climateEyebrow: "HIGH RIVER CLIMATE & COVERAGE",
+    climateHeadline: "BUILT FOR FOOTHILLS WEATHER & ALBERTA HAIL",
+    climateDescription:
+      "Located south of Calgary in the foothills region, High River sits in the Calgary region where recurring hail, chinook winds, freeze-thaw cycles, and heavy snow test every roof. Because hail impact and lifted shingles are often hidden from the ground, a free inspection is the practical first step. We deliver full-service roofing High River homeowners rely on — from repairs and hail claims to Class 4 shingles, metal roofing, siding, gutters, and windows.",
+    topServices: [
+      { name: "HAIL DAMAGE REPAIR HIGH RIVER", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT HIGH RIVER", path: "/services/roof-replacement" },
+      { name: "METAL ROOFING HIGH RIVER", path: "/services/metal-roofing" },
+      { name: "FREE ROOF INSPECTION HIGH RIVER", path: "/services/roof-inspection" }
+    ],
+    neighborhoodsIntro:
+      "Serving High River, AB. Confirm your neighbourhood or nearby Foothills community when you book your free inspection:",
+    neighborhoods: [
+      "All of High River, AB",
+      "[[HIGH RIVER NEIGHBOURHOODS]]"
+    ],
+    adjacentCommunities: [
+      { name: "Okotoks", slug: "okotoks" },
+      { name: "Nanton", slug: "nanton" },
+      { name: "Diamond Valley", slug: "diamond-valley" },
+      { name: "Calgary SE", slug: "calgary-se" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN HIGH RIVER?",
+        answer: "Yes. AeroDome Roofing serves High River, AB as a dedicated town south of Calgary, not an afterthought. Our in-house crews complete residential roof replacements, roof repairs, emergency roofing, hail inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing."
+      },
+      {
+        question: "DO YOU CHARGE EXTRA TO TRAVEL TO HIGH RIVER?",
+        answer: "[[TRAVEL FEE DETAIL]] Call (403) 918-4444 or request a quote on this page and we will confirm all High River pricing in writing before any work begins."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN HIGH RIVER?",
+        answer: "[[RESPONSE TIME]] Call (403) 918-4444 for current High River inspection scheduling or urgent leak assistance across town."
+      },
+      {
+        question: "WILL YOU COME BACK FOR WARRANTY WORK IN HIGH RIVER?",
+        answer: "Yes. Every installation in High River includes our 10-year workmanship warranty alongside applicable manufacturer warranties. [[WARRANTY FOLLOW-UP DETAIL]]"
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN HIGH RIVER, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. High River sits in the Calgary region, where hail, chinook winds, and freeze-thaw cycles can bruise shingles and dent flashing without obvious signs from the ground. Hail damage may be covered depending on your policy, and we provide free photo-documented reports for your insurer."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN HIGH RIVER?",
+        answer: "We offer residential roof replacement, roof repair, emergency roofing, new roof installation, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing — all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN HIGH RIVER?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in High River, review our written findings with you, and provide a clear quote with no obligation."
+      }
+    ]
+  },
   "okotoks": {
     slug: "okotoks",
     city: "Okotoks",
