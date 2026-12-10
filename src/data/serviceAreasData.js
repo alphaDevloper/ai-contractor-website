@@ -225,6 +225,91 @@ export const serviceAreaDetails = {
       }
     ]
   },
+  "cochrane": {
+    slug: "cochrane",
+    city: "Cochrane",
+    state: "AB",
+    fullName: "Cochrane, AB",
+    region: "FOOTHILLS CORRIDOR · WEST OF CALGARY",
+    heroHeadline: "ROOFING CONTRACTOR IN COCHRANE, ALBERTA",
+    heroSubtitle:
+      "Roof repair, replacement, and storm damage restoration for Cochrane homes, with free inspections, insurance claim support, and no extra travel fees.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "All of Cochrane, AB",
+      distance: "West of Calgary",
+      responseTime: "24/7 Emergency",
+      travelFees: "No Extra Fee"
+    },
+    whyChooseEyebrow: "WHY COCHRANE HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "DEDICATED COCHRANE SERVICE. NO TRAVEL PREMIUM.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "No Extra Travel Fee for Cochrane — Our in-house crews travel west of Calgary to Cochrane regularly for free on-site inspections and quotes at the same pricing as Calgary."
+      },
+      {
+        num: "2",
+        text: "Foothills Weather & Storm Claim Support — Chinook winds, heavy snow, freeze-thaw cycles, and regional hail often leave damage invisible from the ground; we provide photo-documented reports for Alberta insurers, and storm damage may be covered depending on your policy."
+      },
+      {
+        num: "3",
+        text: "Certified & Warrantied — 14+ years serving the Greater Calgary area, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, 10-year workmanship warranty, and Class 4 shingles or metal roofing that may reduce premiums depending on your insurer."
+      }
+    ],
+    climateEyebrow: "COCHRANE CLIMATE & COVERAGE",
+    climateHeadline: "BUILT FOR FOOTHILLS WEATHER WEST OF CALGARY",
+    climateDescription:
+      "Located west of Calgary in the foothills near the Rocky Mountains, Cochrane faces chinook winds, heavy winter snow loads, freeze-thaw cycles, and the Calgary region's recurring hail risk. Because lifted shingles, wind wear, and hail bruising are often hidden from the ground, a free inspection is the right first step. We deliver full-service roofing Cochrane homeowners rely on — from 24/7 emergency tarping and storm claims to Class 4 shingles, metal roofing, siding, gutters, and windows.",
+    topServices: [
+      { name: "STORM DAMAGE REPAIR COCHRANE", path: "/services/storm-damage" },
+      { name: "ROOF REPLACEMENT COCHRANE", path: "/services/roof-replacement" },
+      { name: "METAL ROOFING COCHRANE", path: "/services/metal-roofing" },
+      { name: "FREE ROOF INSPECTION COCHRANE", path: "/services/roof-inspection" }
+    ],
+    neighborhoodsIntro:
+      "Serving all of Cochrane, AB. Confirm your neighbourhood or nearby foothills community when you book your free inspection:",
+    neighborhoods: [
+      "All of Cochrane, AB",
+      "[[COCHRANE NEIGHBOURHOODS]]"
+    ],
+    adjacentCommunities: [
+      { name: "Calgary NW", slug: "calgary-nw" },
+      { name: "Bearspaw", slug: "bearspaw" },
+      { name: "Springbank", slug: "springbank" },
+      { name: "Airdrie", slug: "airdrie" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN COCHRANE?",
+        answer: "Yes. AeroDome Roofing serves all of Cochrane, AB as a core service area, not an afterthought. Our in-house crews complete roof replacements, roof repairs, 24/7 emergency tarping, storm and hail inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing."
+      },
+      {
+        question: "DO YOU CHARGE EXTRA TO TRAVEL TO COCHRANE?",
+        answer: "No. We charge no extra travel fee for Cochrane inspections, estimates, or installations. Cochrane is part of our regular Greater Calgary service zone, so homeowners receive the same flat-rate pricing and free on-site estimates as Calgary clients."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN COCHRANE?",
+        answer: "We operate 24/7 for active roof leaks and emergency tarping in Cochrane. For non-emergency roof inspections and post-storm assessments, we schedule prompt on-site visits across town — call (403) 918-4444 for [[RESPONSE TIME]] availability."
+      },
+      {
+        question: "CAN YOU HELP WITH A STORM OR HAIL DAMAGE INSURANCE CLAIM IN COCHRANE?",
+        answer: "Yes. Storm, wind, and hail damage may be covered depending on your Alberta home insurance policy. Because wind lift and shingle bruising are often invisible from the ground, we complete a free photo-documented inspection and provide the report your adjuster needs."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN COCHRANE?",
+        answer: "We offer residential roof replacement, roof repair, 24/7 emergency roofing, new roof installation, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing — all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "HOW DO CHINOOK WINDS AND FREEZE-THAW CYCLES AFFECT COCHRANE ROOFS?",
+        answer: "Chinook winds can lift shingle tabs and loosen flashing, while freeze-thaw cycles and heavy snow loads stress valleys, eaves, and seams. Pairing proper ice and water shield, attic ventilation, and Class 4 shingles or standing seam metal roofing helps protect Cochrane homes year-round."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN COCHRANE?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in Cochrane, review our findings clearly, and provide a flat-rate written quote with no obligation."
+      }
+    ]
+  },
   "calgary-se": {
     slug: "calgary-se",
     city: "SE Calgary",
