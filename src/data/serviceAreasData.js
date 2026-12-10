@@ -136,6 +136,95 @@ export const serviceAreaDropdownList = [
 
 // Detailed curated service area profiles
 export const serviceAreaDetails = {
+  "calgary-ne": {
+    slug: "calgary-ne",
+    city: "NE Calgary",
+    state: "AB",
+    fullName: "NE Calgary, AB",
+    region: "NORTHEAST CALGARY · ALBERTA",
+    heroHeadline: "ROOFING CONTRACTOR IN NE CALGARY",
+    heroSubtitle:
+      "Roof repair, replacement, and hail damage restoration for NE Calgary homes and commercial buildings, with free inspections and insurance claim support.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "All of NE Calgary",
+      distance: "In-City Dispatch",
+      responseTime: "24/7 Emergency",
+      travelFees: "No Extra Fee"
+    },
+    whyChooseEyebrow: "WHY NE CALGARY PROPERTY OWNERS CHOOSE AERODOME",
+    whyChooseTitle: "NORTHEAST CALGARY ROOFERS. CERTIFIED & LOCAL.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "Direct NE Calgary Community Coverage — Our in-house crews work across Saddle Ridge, Martindale, Castleridge, Pineridge, Whitehorn, and Renfrew with zero extra travel fees."
+      },
+      {
+        num: "2",
+        text: "Hidden Hail Damage Inspections & Claim Support — Hail bruising and granule loss are often invisible from the ground; we provide free photo-documented reports for Alberta insurers, and storm damage may be covered depending on your policy."
+      },
+      {
+        num: "3",
+        text: "Residential & Commercial Credentials — 14+ years in Calgary, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, 10-year workmanship warranty, and Class 4 shingles that may reduce premiums depending on your insurer."
+      }
+    ],
+    climateEyebrow: "NE CALGARY CLIMATE & COVERAGE",
+    climateHeadline: "WHAT NE CALGARY ROOFS FACE EVERY SEASON",
+    climateDescription:
+      "Calgary sits in Alberta's hail corridor, exposing roofs across Saddle Ridge, Martindale, Whitehorn, and Renfrew to hail impacts, chinook winds, freeze-thaw cycles, and heavy snow. Because hail damage often goes unseen from street level, free inspections protect both residential and commercial roofs. We provide full-service roofing NE Calgary owners trust, from 24/7 emergency tarping and hail claims to Class 4 shingles, siding, gutters, windows, and flat roofs.",
+    topServices: [
+      { name: "HAIL DAMAGE REPAIR NE CALGARY", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT NE CALGARY", path: "/services/roof-replacement" },
+      { name: "FREE ROOF INSPECTION NE CALGARY", path: "/services/roof-inspection" },
+      { name: "COMMERCIAL ROOFING NE CALGARY", path: "/services/commercial-roofing" }
+    ],
+    neighborhoodsIntro:
+      "Confirmed NE Calgary communities we serve, plus neighbouring northeast areas. Call us if your community is not listed:",
+    neighborhoods: [
+      "Saddle Ridge",
+      "Martindale",
+      "Castleridge",
+      "Pineridge",
+      "Whitehorn",
+      "Renfrew"
+    ],
+    adjacentCommunities: [
+      { name: "Calgary NW", slug: "calgary-nw" },
+      { name: "Calgary SE", slug: "calgary-se" },
+      { name: "Chestermere", slug: "chestermere" },
+      { name: "Airdrie", slug: "airdrie" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN NE CALGARY?",
+        answer: "Yes. AeroDome Roofing serves all of NE Calgary with our in-house crew. We complete residential roof replacements, roof repairs, 24/7 emergency tarping, hail inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing across northeast Calgary."
+      },
+      {
+        question: "WHICH NE CALGARY COMMUNITIES DO YOU SERVE?",
+        answer: "We serve homeowners and property managers across NE Calgary, including Saddle Ridge, Martindale, Castleridge, Pineridge, Whitehorn, and Renfrew, as well as the rest of the northeast quadrant. Call (403) 918-4444 to book an inspection for your property."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN NE CALGARY?",
+        answer: "We operate 24/7 for active roof leaks and emergency tarping across NE Calgary. For non-emergency roof inspections and hail damage assessments, we schedule prompt on-site visits across the quadrant — call (403) 918-4444 for [[RESPONSE TIME]] availability."
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN NE CALGARY, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. Calgary sits in Alberta's hail corridor, and hail, chinook winds, and freeze-thaw cycles affect roofs across NE Calgary — often causing bruising not visible from the ground. Hail damage may be covered depending on your policy, and we provide free photo-documented reports for your insurer."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN NE CALGARY?",
+        answer: "We offer residential roof replacement, roof repair, 24/7 emergency roofing, new roof installation, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing — all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "DO YOU HANDLE COMMERCIAL OR MULTI-FAMILY ROOFING IN NE CALGARY?",
+        answer: "Yes. Our COR-certified commercial team installs and repairs TPO, EPDM, PVC, and SBS modified bitumen flat roofs for warehouses, retail, office, and multi-family buildings in NE Calgary, with infrared moisture scans and documented hail claim support."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN NE CALGARY?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in NE Calgary, explain what your roof needs, and provide a flat-rate written quote with no obligation."
+      }
+    ]
+  },
   "calgary-nw": {
     slug: "calgary-nw",
     city: "NW Calgary",
