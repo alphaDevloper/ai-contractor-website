@@ -225,6 +225,97 @@ export const serviceAreaDetails = {
       }
     ]
   },
+  "calgary-se": {
+    slug: "calgary-se",
+    city: "SE Calgary",
+    state: "AB",
+    fullName: "SE Calgary, AB",
+    region: "SOUTHEAST CALGARY · ALBERTA",
+    heroHeadline: "ROOFING CONTRACTOR IN SE CALGARY",
+    heroSubtitle:
+      "Roof repair, replacement, new roof installation, hail damage restoration, and commercial roofing in SE Calgary, with free inspections and claim support.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "All of SE Calgary",
+      distance: "In-City Dispatch",
+      responseTime: "24/7 Emergency",
+      travelFees: "No Extra Fee"
+    },
+    whyChooseEyebrow: "WHY SE CALGARY HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "SOUTHEAST CALGARY ROOFERS. RESIDENTIAL & COMMERCIAL.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "Confirmed SE Calgary Coverage — Our in-house crews serve Inglewood, Ramsay, Lake Bonavista, Mahogany, Auburn Bay, Seton, McKenzie Towne, and Chaparral with zero extra travel fees."
+      },
+      {
+        num: "2",
+        text: "New Builds, Replacements & Commercial Flat Roofs — Whether you need a new roof installation, an aging-roof replacement, or COR-certified commercial flat roofing, one local crew handles the scope under a 10-year workmanship warranty."
+      },
+      {
+        num: "3",
+        text: "Free Hail Inspections & Claim Support — Hail damage is often invisible from the ground; we document damage for Alberta insurers, and storm damage may be covered depending on your policy. 14+ years in Calgary, Owens Corning Platinum, IKO Craftsman, and BBB accredited."
+      }
+    ],
+    climateEyebrow: "SE CALGARY CLIMATE & COVERAGE",
+    climateHeadline: "PROTECTING SE CALGARY ROOFS THROUGH EVERY SEASON",
+    climateDescription:
+      "Calgary sits in Alberta's hail corridor, exposing roofs across Auburn Bay, Mahogany, Lake Bonavista, and Inglewood to hail impacts, chinook winds, freeze-thaw cycles, and heavy snow. Because hail damage often goes unseen from the ground, free inspections catch issues early. We deliver full-service roofing SE Calgary owners trust — from 24/7 emergency tarping and hail claims to new roof installation, Class 4 shingles, siding, gutters, windows, and commercial flat roofs.",
+    topServices: [
+      { name: "HAIL DAMAGE REPAIR SE CALGARY", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT SE CALGARY", path: "/services/roof-replacement" },
+      { name: "NEW ROOF INSTALLATION SE CALGARY", path: "/services/new-roof-installation" },
+      { name: "FREE ROOF INSPECTION SE CALGARY", path: "/services/roof-inspection" }
+    ],
+    neighborhoodsIntro:
+      "Confirmed SE Calgary communities we serve, plus neighbouring southeast areas. Call us if your community is not listed:",
+    neighborhoods: [
+      "Inglewood",
+      "Ramsay",
+      "Lake Bonavista",
+      "Mahogany",
+      "Auburn Bay",
+      "Seton",
+      "McKenzie Towne",
+      "Chaparral"
+    ],
+    adjacentCommunities: [
+      { name: "Calgary NE", slug: "calgary-ne" },
+      { name: "Calgary SW", slug: "calgary-sw" },
+      { name: "Chestermere", slug: "chestermere" },
+      { name: "Okotoks", slug: "okotoks" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN SE CALGARY?",
+        answer: "Yes. AeroDome Roofing serves all of SE Calgary with our in-house crew. We complete residential roof replacements, roof repairs, new roof installations, 24/7 emergency tarping, hail inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing across southeast Calgary."
+      },
+      {
+        question: "WHICH SE CALGARY COMMUNITIES DO YOU SERVE?",
+        answer: "We serve homeowners and property managers across SE Calgary, including Inglewood, Ramsay, Lake Bonavista, Mahogany, Auburn Bay, Seton, McKenzie Towne, and Chaparral, as well as the rest of the southeast quadrant. Call (403) 918-4444 to book an inspection."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN SE CALGARY?",
+        answer: "We operate 24/7 for active roof leaks and emergency tarping across SE Calgary. For non-emergency roof inspections and hail damage assessments, we schedule prompt on-site visits across the quadrant — call (403) 918-4444 for [[RESPONSE TIME]] availability."
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN SE CALGARY, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. Calgary sits in Alberta's hail corridor, so hail, chinook winds, and freeze-thaw cycles affect roofs throughout SE Calgary — often causing bruising invisible from the ground. Hail damage may be covered depending on your policy, and we provide free photo-documented reports for your insurer."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN SE CALGARY?",
+        answer: "We offer roof replacement, roof repair, new roof installation, 24/7 emergency roofing, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing — all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "DO YOU OFFER NEW ROOF INSTALLATION AND COMMERCIAL ROOFING IN SE CALGARY?",
+        answer: "Yes. We complete new roof installations alongside residential builders in SE Calgary, and our COR-certified commercial crew installs and repairs TPO, EPDM, PVC, and SBS modified bitumen flat roofs for commercial and industrial buildings across southeast Calgary."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN SE CALGARY?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in SE Calgary, explain your options clearly, and provide a flat-rate written quote with no obligation."
+      }
+    ]
+  },
   "calgary-sw": {
     slug: "calgary-sw",
     city: "SW Calgary",
