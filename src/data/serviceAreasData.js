@@ -225,6 +225,91 @@ export const serviceAreaDetails = {
       }
     ]
   },
+  "nanton": {
+    slug: "nanton",
+    city: "Nanton",
+    state: "AB",
+    fullName: "Nanton, AB",
+    region: "WILLOW CREEK · HIGHWAY 2 SOUTH",
+    heroHeadline: "ROOFING CONTRACTOR IN NANTON, ALBERTA",
+    heroSubtitle:
+      "Roof repair, replacement, and storm damage restoration for Nanton homes, with free inspections, insurance claim support, and a 10-year workmanship warranty.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "Nanton, AB",
+      distance: "Highway 2 South",
+      responseTime: "[[RESPONSE TIME]]",
+      travelFees: "[[TRAVEL FEE DETAIL]]"
+    },
+    whyChooseEyebrow: "WHY NANTON HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "DEDICATED NANTON SERVICE. ACCOUNTABLE FOLLOW-UP.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "Clear Nanton Pricing & Warranty Service — [[TRAVEL FEE DETAIL]]. Every project includes our 10-year workmanship warranty in Nanton: [[WARRANTY FOLLOW-UP DETAIL]]."
+      },
+      {
+        num: "2",
+        text: "Wind & Hail Claim Support — Chinook winds can lift shingles and loosen flashing, while hail bruising often stays hidden from the ground; we provide free photo-documented reports for Alberta insurers, and storm damage may be covered depending on your policy."
+      },
+      {
+        num: "3",
+        text: "Certified Crew & Class 4 Options — 14+ years serving southern Alberta, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, and Class 4 impact-resistant shingles that may reduce premiums depending on your insurer."
+      }
+    ],
+    climateEyebrow: "NANTON CLIMATE & COVERAGE",
+    climateHeadline: "BUILT FOR SOUTHERN ALBERTA WIND, HAIL & WINTERS",
+    climateDescription:
+      "Located south of Calgary along the Highway 2 corridor, Nanton sits in southern Alberta's hail-prone region where chinook winds, freeze-thaw cycles, and heavy snow test shingles and flashing. Because wind lift and hail bruising often go unseen from the ground, a free inspection catches damage early. We deliver full-service roofing Nanton homeowners rely on — from wind and hail repairs to Class 4 shingles, metal roofing, siding, gutters, and windows.",
+    topServices: [
+      { name: "STORM DAMAGE REPAIR NANTON", path: "/services/storm-damage" },
+      { name: "HAIL DAMAGE REPAIR NANTON", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT NANTON", path: "/services/roof-replacement" },
+      { name: "ROOF REPAIR NANTON", path: "/services/roof-repair" }
+    ],
+    neighborhoodsIntro:
+      "Serving all of Nanton, AB. Confirm your neighbourhood or nearby Willow Creek address when you book your free inspection:",
+    neighborhoods: [
+      "All of Nanton, AB",
+      "[[NANTON NEIGHBOURHOODS]]"
+    ],
+    adjacentCommunities: [
+      { name: "High River", slug: "high-river" },
+      { name: "Okotoks", slug: "okotoks" },
+      { name: "Vulcan", slug: "vulcan" },
+      { name: "Diamond Valley", slug: "diamond-valley" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN NANTON?",
+        answer: "Yes. AeroDome Roofing serves Nanton, AB as its own town south of Calgary, not an afterthought on another route. Our in-house crews complete residential roof replacements, roof repairs, emergency roofing, hail and wind inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing."
+      },
+      {
+        question: "DO YOU CHARGE EXTRA TO TRAVEL TO NANTON?",
+        answer: "[[TRAVEL FEE DETAIL]] Call (403) 918-4444 or submit the estimate form on this page and we will put all Nanton pricing in writing before any work starts."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN NANTON?",
+        answer: "[[RESPONSE TIME]] Call (403) 918-4444 for current Nanton inspection scheduling or urgent leak assistance across town."
+      },
+      {
+        question: "WILL YOU COME BACK FOR WARRANTY WORK IN NANTON?",
+        answer: "Yes. Every installation in Nanton includes our 10-year workmanship warranty alongside applicable manufacturer warranties. [[WARRANTY FOLLOW-UP DETAIL]]"
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN NANTON, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. Nanton sits in southern Alberta's hail-prone region, where hail and wind can bruise shingles and dent flashing without obvious signs from the ground. Storm damage may be covered depending on your policy, and we provide free photo-documented reports for your insurer."
+      },
+      {
+        question: "HOW DO CHINOOK WINDS AND FREEZE-THAW CYCLES AFFECT ROOFS IN NANTON?",
+        answer: "Chinook winds can lift shingle edges and loosen flashing around vents and chimneys, while freeze-thaw cycles push moisture under compromised seals. Our inspections check shingles, flashing, and ventilation across your full roof so small repairs prevent interior leaks."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN NANTON?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in Nanton, review our written findings with you, and provide a clear quote with no obligation."
+      }
+    ]
+  },
   "didsbury": {
     slug: "didsbury",
     city: "Didsbury",
