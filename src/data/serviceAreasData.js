@@ -225,6 +225,91 @@ export const serviceAreaDetails = {
       }
     ]
   },
+  "carstairs": {
+    slug: "carstairs",
+    city: "Carstairs",
+    state: "AB",
+    fullName: "Carstairs, AB",
+    region: "MOUNTAIN VIEW COUNTY · HIGHWAY 2 CORRIDOR",
+    heroHeadline: "ROOFING CONTRACTOR IN CARSTAIRS, ALBERTA",
+    heroSubtitle:
+      "Roof repair, replacement, and hail damage restoration for Carstairs homes, with free inspections, insurance claim support, and a 10-year workmanship warranty.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "Carstairs, AB",
+      distance: "Mountain View County",
+      responseTime: "[[RESPONSE TIME]]",
+      travelFees: "[[TRAVEL FEE DETAIL]]"
+    },
+    whyChooseEyebrow: "WHY CARSTAIRS HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "DEDICATED CARSTAIRS SERVICE. DOCUMENTED SUPPORT.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "Clear Carstairs Pricing & Warranty Service — [[TRAVEL FEE DETAIL]]. Every installation carries our 10-year workmanship warranty in Carstairs: [[WARRANTY FOLLOW-UP DETAIL]]."
+      },
+      {
+        num: "2",
+        text: "Hail Claim Documentation & Support — Because hail bruising and shingle wear are often invisible from the ground, we provide free photo-documented reports for Alberta insurers; storm damage may be covered depending on your policy."
+      },
+      {
+        num: "3",
+        text: "Certified & Warrantied — 14+ years serving the Calgary region, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, and Class 4 shingles or metal roofing that may reduce premiums depending on your insurer."
+      }
+    ],
+    climateEyebrow: "CARSTAIRS CLIMATE & COVERAGE",
+    climateHeadline: "BUILT FOR CENTRAL ALBERTA HAIL & WINTERS",
+    climateDescription:
+      "Located north of Calgary along the Highway 2 corridor, Carstairs sits in central Alberta's hail-prone region, where hail, chinook winds, freeze-thaw cycles, and heavy snow wear on shingles and flashing. Because impact bruising is often unseen from the ground, a free inspection helps you act early. We provide full-service roofing Carstairs homeowners rely on — from repairs and hail claims to Class 4 shingles, metal roofing, siding, gutters, and windows.",
+    topServices: [
+      { name: "FREE ROOF INSPECTION CARSTAIRS", path: "/services/roof-inspection" },
+      { name: "HAIL DAMAGE REPAIR CARSTAIRS", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT CARSTAIRS", path: "/services/roof-replacement" },
+      { name: "JAMES HARDIE SIDING CARSTAIRS", path: "/services/siding" }
+    ],
+    neighborhoodsIntro:
+      "Serving all of Carstairs, AB. Confirm your neighbourhood or nearby Mountain View County area when you book your free inspection:",
+    neighborhoods: [
+      "All of Carstairs, AB",
+      "[[CARSTAIRS NEIGHBOURHOODS]]"
+    ],
+    adjacentCommunities: [
+      { name: "Crossfield", slug: "crossfield" },
+      { name: "Didsbury", slug: "didsbury" },
+      { name: "Airdrie", slug: "airdrie" },
+      { name: "Calgary NW", slug: "calgary-nw" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN CARSTAIRS?",
+        answer: "Yes. AeroDome Roofing serves Carstairs, AB as its own town north of Calgary, not a stop on the way elsewhere. Our in-house crews complete residential roof replacements, roof repairs, emergency roofing, hail inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing."
+      },
+      {
+        question: "DO YOU CHARGE EXTRA TO TRAVEL TO CARSTAIRS?",
+        answer: "[[TRAVEL FEE DETAIL]] Call (403) 918-4444 or submit the estimate form on this page and we will confirm all Carstairs pricing in writing before any work starts."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN CARSTAIRS?",
+        answer: "[[RESPONSE TIME]] Call (403) 918-4444 for current Carstairs inspection availability or urgent leak assistance across town."
+      },
+      {
+        question: "WILL YOU COME BACK FOR WARRANTY WORK IN CARSTAIRS?",
+        answer: "Yes. Every installation in Carstairs includes our 10-year workmanship warranty alongside applicable manufacturer warranties. [[WARRANTY FOLLOW-UP DETAIL]]"
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN CARSTAIRS, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. Carstairs sits in central Alberta's hail-prone region, where hail, chinook winds, and freeze-thaw cycles can bruise shingles and dent flashing without obvious signs from the ground. Hail damage may be covered depending on your policy, and we provide free photo-documented reports for your insurer."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN CARSTAIRS?",
+        answer: "We offer residential roof replacement, roof repair, emergency roofing, new roof installation, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing — all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN CARSTAIRS?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in Carstairs, walk through our written report with you, and provide a clear quote with no obligation."
+      }
+    ]
+  },
   "crossfield": {
     slug: "crossfield",
     city: "Crossfield",
