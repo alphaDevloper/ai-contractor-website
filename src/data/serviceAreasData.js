@@ -225,6 +225,91 @@ export const serviceAreaDetails = {
       }
     ]
   },
+  "crossfield": {
+    slug: "crossfield",
+    city: "Crossfield",
+    state: "AB",
+    fullName: "Crossfield, AB",
+    region: "ROCKY VIEW COUNTY · NORTH OF CALGARY",
+    heroHeadline: "ROOFING CONTRACTOR IN CROSSFIELD, ALBERTA",
+    heroSubtitle:
+      "Roof repair, replacement, and hail damage restoration for Crossfield homes, with free inspections, insurance claim support, and a 10-year workmanship warranty.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "Crossfield, AB",
+      distance: "North of Calgary",
+      responseTime: "[[RESPONSE TIME]]",
+      travelFees: "[[TRAVEL FEE DETAIL]]"
+    },
+    whyChooseEyebrow: "WHY CROSSFIELD HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "DEDICATED CROSSFIELD SERVICE. WRITTEN ACCOUNTABILITY.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "Clear Crossfield Pricing & Follow-Up — [[TRAVEL FEE DETAIL]]. Crossfield is served as its own community with our 10-year workmanship warranty: [[WARRANTY FOLLOW-UP DETAIL]]."
+      },
+      {
+        num: "2",
+        text: "Hail Claim Documentation & Support — Because hail bruising and wind wear are often invisible from the ground, we provide free photo-documented reports for Alberta insurers; storm damage may be covered depending on your policy."
+      },
+      {
+        num: "3",
+        text: "Certified & Warrantied — 14+ years serving the Greater Calgary area, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, and Class 4 shingles that may reduce premiums depending on your insurer."
+      }
+    ],
+    climateEyebrow: "CROSSFIELD CLIMATE & COVERAGE",
+    climateHeadline: "BUILT FOR ALBERTA HAIL, WIND & FREEZE-THAW",
+    climateDescription:
+      "Located north of Calgary near Airdrie, Crossfield sits in the Calgary region where hail damage is a recurring concern alongside chinook winds, freeze-thaw cycles, and heavy winter snow. Because impact bruising and lifted shingles often go unseen from the ground, a free inspection protects your roof before leaks start. We deliver full-service roofing Crossfield homeowners rely on — from repairs and hail claims to Class 4 shingles, metal roofing, siding, gutters, and windows.",
+    topServices: [
+      { name: "HAIL DAMAGE REPAIR CROSSFIELD", path: "/services/hail-damage" },
+      { name: "ROOF REPLACEMENT CROSSFIELD", path: "/services/roof-replacement" },
+      { name: "ROOF REPAIR CROSSFIELD", path: "/services/roof-repair" },
+      { name: "METAL ROOFING CROSSFIELD", path: "/services/metal-roofing" }
+    ],
+    neighborhoodsIntro:
+      "Serving all of Crossfield, AB. Confirm your neighbourhood or nearby Rocky View community when you book your free inspection:",
+    neighborhoods: [
+      "All of Crossfield, AB",
+      "[[CROSSFIELD NEIGHBOURHOODS]]"
+    ],
+    adjacentCommunities: [
+      { name: "Airdrie", slug: "airdrie" },
+      { name: "Carstairs", slug: "carstairs" },
+      { name: "Didsbury", slug: "didsbury" },
+      { name: "Calgary NE", slug: "calgary-ne" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN CROSSFIELD?",
+        answer: "Yes. AeroDome Roofing serves Crossfield, AB as its own community north of Calgary, not a stop on the way to somewhere else. Our in-house crews complete residential roof replacements, roof repairs, emergency roofing, hail inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing."
+      },
+      {
+        question: "DO YOU CHARGE EXTRA TO TRAVEL TO CROSSFIELD?",
+        answer: "[[TRAVEL FEE DETAIL]] Call (403) 918-4444 or submit the estimate form on this page and we will confirm all Crossfield pricing in writing before any work begins."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN CROSSFIELD?",
+        answer: "[[RESPONSE TIME]] Call (403) 918-4444 for current Crossfield inspection scheduling or urgent leak assistance across town."
+      },
+      {
+        question: "WILL YOU COME BACK FOR WARRANTY WORK IN CROSSFIELD?",
+        answer: "Yes. Every installation in Crossfield includes our 10-year workmanship warranty alongside applicable manufacturer warranties. [[WARRANTY FOLLOW-UP DETAIL]]"
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN CROSSFIELD, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. Crossfield sits in the Calgary region, where hail, chinook winds, and freeze-thaw cycles can bruise shingles and dent flashing without obvious signs from the ground. Hail damage may be covered depending on your policy, and we provide free photo-documented reports for your insurer."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN CROSSFIELD?",
+        answer: "We offer residential roof replacement, roof repair, emergency roofing, new roof installation, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing — all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN CROSSFIELD?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in Crossfield, review our written findings with you, and provide a clear quote with no obligation."
+      }
+    ]
+  },
   "strathmore": {
     slug: "strathmore",
     city: "Strathmore",
