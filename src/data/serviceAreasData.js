@@ -225,6 +225,91 @@ export const serviceAreaDetails = {
       }
     ]
   },
+  "didsbury": {
+    slug: "didsbury",
+    city: "Didsbury",
+    state: "AB",
+    fullName: "Didsbury, AB",
+    region: "CENTRAL ALBERTA · NORTH OF CALGARY",
+    heroHeadline: "ROOFING CONTRACTOR IN DIDSBURY, ALBERTA",
+    heroSubtitle:
+      "Roof repair, replacement, and storm damage restoration for Didsbury homes, with free inspections, insurance claim support, and a 10-year workmanship warranty.",
+    bgImage: "/images/services_aerial_roof.jpg",
+    stats: {
+      coverage: "Didsbury, AB",
+      distance: "Central Alberta",
+      responseTime: "[[RESPONSE TIME]]",
+      travelFees: "[[TRAVEL FEE DETAIL]]"
+    },
+    whyChooseEyebrow: "WHY DIDSBURY HOMEOWNERS CHOOSE AERODOME",
+    whyChooseTitle: "DEDICATED DIDSBURY SERVICE. WRITTEN ACCOUNTABILITY.",
+    whyChoosePoints: [
+      {
+        num: "1",
+        text: "Upfront Didsbury Terms & Warranty Service — [[TRAVEL FEE DETAIL]]. Every project includes our 10-year workmanship warranty in Didsbury: [[WARRANTY FOLLOW-UP DETAIL]]."
+      },
+      {
+        num: "2",
+        text: "Storm & Hail Claim Support — Because hail bruising and wind lift are often hidden from street level, we provide free photo-documented reports for Alberta insurers; storm damage may be covered depending on your policy."
+      },
+      {
+        num: "3",
+        text: "Certified Crew & Full Exterior Options — 14+ years serving Calgary and surrounding communities, Owens Corning Platinum, IKO Craftsman, BBB accredited, COR certified, and Class 4 shingles that may reduce premiums depending on your insurer."
+      }
+    ],
+    climateEyebrow: "DIDSBURY CLIMATE & COVERAGE",
+    climateHeadline: "BUILT FOR CENTRAL ALBERTA STORMS & WINTERS",
+    climateDescription:
+      "Located north of Calgary in central Alberta, Didsbury sits in a hail-prone region where hail, chinook winds, freeze-thaw cycles, and heavy winter snow test shingles, flashing, and eavestroughs. Because roof damage is often invisible from the ground, a free inspection prevents minor wear from turning into leaks. We deliver full-service roofing Didsbury homeowners rely on — from storm repairs and hail claims to Class 4 shingles, metal roofing, siding, gutters, and windows.",
+    topServices: [
+      { name: "STORM DAMAGE REPAIR DIDSBURY", path: "/services/storm-damage" },
+      { name: "ROOF REPLACEMENT DIDSBURY", path: "/services/roof-replacement" },
+      { name: "SEAMLESS GUTTERS DIDSBURY", path: "/services/gutters" },
+      { name: "WINDOW REPLACEMENT DIDSBURY", path: "/services/windows" }
+    ],
+    neighborhoodsIntro:
+      "Serving all of Didsbury, AB. Confirm your neighbourhood or nearby central Alberta address when you book your free inspection:",
+    neighborhoods: [
+      "All of Didsbury, AB",
+      "[[DIDSBURY NEIGHBOURHOODS]]"
+    ],
+    adjacentCommunities: [
+      { name: "Carstairs", slug: "carstairs" },
+      { name: "Crossfield", slug: "crossfield" },
+      { name: "Airdrie", slug: "airdrie" },
+      { name: "Calgary NW", slug: "calgary-nw" }
+    ],
+    faqs: [
+      {
+        question: "DO YOU PROVIDE ROOFING SERVICES IN DIDSBURY?",
+        answer: "Yes. AeroDome Roofing serves Didsbury, AB as its own town north of Calgary, not an afterthought on another route. Our in-house crews complete residential roof replacements, roof repairs, emergency roofing, hail inspections, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing."
+      },
+      {
+        question: "DO YOU CHARGE EXTRA TO TRAVEL TO DIDSBURY?",
+        answer: "[[TRAVEL FEE DETAIL]] Call (403) 918-4444 or submit the estimate form on this page and we will put all Didsbury pricing in writing before any work starts."
+      },
+      {
+        question: "HOW QUICKLY CAN YOU INSPECT MY ROOF IN DIDSBURY?",
+        answer: "[[RESPONSE TIME]] Call (403) 918-4444 for current Didsbury inspection scheduling or urgent leak assistance across town."
+      },
+      {
+        question: "WILL YOU COME BACK FOR WARRANTY WORK IN DIDSBURY?",
+        answer: "Yes. Every installation in Didsbury includes our 10-year workmanship warranty alongside applicable manufacturer warranties. [[WARRANTY FOLLOW-UP DETAIL]]"
+      },
+      {
+        question: "DOES HAIL DAMAGE AFFECT ROOFS IN DIDSBURY, AND CAN YOU HELP WITH THE INSURANCE CLAIM?",
+        answer: "Yes. Didsbury sits in central Alberta's hail-prone region, where hail, chinook winds, and freeze-thaw cycles can bruise shingles and dent flashing without obvious signs from the ground. Hail damage may be covered depending on your policy, and we provide free photo-documented reports for your insurer."
+      },
+      {
+        question: "WHAT ROOFING SERVICES DO YOU OFFER IN DIDSBURY?",
+        answer: "We offer residential roof replacement, roof repair, emergency roofing, new roof installation, roof inspections, hail and storm restoration, metal roofing, James Hardie siding, seamless gutters, triple-pane windows, and commercial flat roofing — all backed by our 10-year workmanship warranty."
+      },
+      {
+        question: "HOW DO I GET A FREE ROOF ESTIMATE IN DIDSBURY?",
+        answer: "Call (403) 918-4444 or submit the estimate form on this page. We will schedule a free on-site roof inspection in Didsbury, review our written findings with you, and provide a clear quote with no obligation."
+      }
+    ]
+  },
   "carstairs": {
     slug: "carstairs",
     city: "Carstairs",
