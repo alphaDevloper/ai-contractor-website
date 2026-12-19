@@ -53,7 +53,7 @@ function ContactMarquee() {
 export default function ContactPage({ onOpenModal }) {
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Contact Us | AeroDome Roofing Calgary";
+    document.title = "Contact Calgary Roofing Contractor | AeroDome Roofing";
   }, []);
 
   // Main Contact Form Hook (Web3Forms)
@@ -101,7 +101,7 @@ export default function ContactPage({ onOpenModal }) {
         <div className="contact-hero-bg-wrapper">
           <img 
             src={heroBg} 
-            alt="AeroDome Roofing Calgary Residential Exterior" 
+            alt="Residential shingle roof and exterior in Calgary, Alberta" 
             className="contact-hero-bg-img"
           />
           <div className="contact-hero-overlay"></div>
@@ -115,15 +115,15 @@ export default function ContactPage({ onOpenModal }) {
           </nav>
 
           <div className="contact-hero-eyebrow">
-            GET IN TOUCH
+            CONTACT ROOFER CALGARY
           </div>
 
           <h1 className="contact-hero-title">
-            CONTACT US
+            CONTACT YOUR CALGARY ROOFING CONTRACTOR
           </h1>
 
           <p className="contact-hero-subtitle">
-            Ready to get started? Reach out by phone, email, or fill out the form below. We'll get back to you same day.
+            Call for active roof leaks or use the form below to book a free roof inspection and written report.
           </p>
         </div>
       </section>
@@ -137,9 +137,9 @@ export default function ContactPage({ onOpenModal }) {
 
             {/* ----------------- LEFT COLUMN: SEND US A MESSAGE FORM ----------------- */}
             <div className="contact-form-card">
-              <h2 className="contact-form-title">SEND US A MESSAGE</h2>
+              <h2 className="contact-form-title">REQUEST YOUR FREE ROOF INSPECTION</h2>
               <p className="contact-form-subtitle">
-                Fill out the form below and a member of our team will contact you within 24 hours to schedule your free inspection.
+                Have an active leak? Call +1 333 456789 for 24/7 emergency service. For inspections and quotes, send the form below with your address and any claim details.
               </p>
 
               {isMainSuccess ? (
@@ -147,10 +147,10 @@ export default function ContactPage({ onOpenModal }) {
                   <div className="contact-success-icon-wrap">
                     <CheckCircle2 size={54} color="#10B981" />
                   </div>
-                  <h3 className="contact-success-title">Message Sent Successfully!</h3>
+                  <h3 className="contact-success-title">Inspection Request Received</h3>
                   <p className="contact-success-desc">
                     {mainSuccessMessage || (
-                      <>Thank you, <strong>{mainFullName}</strong>. Nolan Thrace or our senior roofing team will review your inquiry and contact you shortly.</>
+                      <>Thanks, <strong>{mainFullName}</strong>. We received your request and will contact you within [[RESPONSE TIME]] to schedule your inspection.</>
                     )}
                   </p>
                   <button 
@@ -158,7 +158,7 @@ export default function ContactPage({ onOpenModal }) {
                     onClick={resetMain}
                     className="contact-success-reset-btn"
                   >
-                    Send Another Message
+                    Send Another Request
                   </button>
                 </div>
               ) : (
@@ -175,18 +175,17 @@ export default function ContactPage({ onOpenModal }) {
                     <div className="contact-error-alert" role="alert">
                       <AlertCircle size={18} />
                       <span>
-                        {mainErrorMessage ||
-                          Object.values(mainErrors)[0]?.message ||
-                          'Please fill out all required fields.'}
+                        {Object.values(mainErrors)[0]?.message ||
+                          'Something went wrong sending your request. Check required fields or call +1 333 456789.'}
                       </span>
                     </div>
                   )}
 
-                  {/* Row 1: Full Name & Phone Number */}
+                  {/* Row 1: Name & Phone */}
                   <div className="contact-form-row-2">
                     <div className="contact-field-group">
                       <label className="contact-label-light" htmlFor="main-fullname">
-                        FULL NAME *
+                        NAME *
                       </label>
                       <input 
                         type="text" 
@@ -194,15 +193,15 @@ export default function ContactPage({ onOpenModal }) {
                         placeholder="John Smith" 
                         className="contact-control-light"
                         {...registerMain("fullName", {
-                          required: "Full name is required",
-                          maxLength: { value: 80, message: "Full name is too long" }
+                          required: "Please enter your name",
+                          maxLength: { value: 80, message: "Name must be under 80 characters" }
                         })}
                       />
                     </div>
 
                     <div className="contact-field-group">
                       <label className="contact-label-light" htmlFor="main-phone">
-                        PHONE NUMBER *
+                        PHONE *
                       </label>
                       <input 
                         type="tel" 
@@ -210,17 +209,17 @@ export default function ContactPage({ onOpenModal }) {
                         placeholder="(403) 555-0192" 
                         className="contact-control-light"
                         {...registerMain("phone", {
-                          required: "Phone number is required"
+                          required: "Please enter your phone number"
                         })}
                       />
                     </div>
                   </div>
 
-                  {/* Row 2: Email Address & Property Address */}
+                  {/* Row 2: Email & Address or Postal Code */}
                   <div className="contact-form-row-2">
                     <div className="contact-field-group">
                       <label className="contact-label-light" htmlFor="main-email">
-                        EMAIL ADDRESS *
+                        EMAIL *
                       </label>
                       <input 
                         type="email" 
@@ -228,7 +227,7 @@ export default function ContactPage({ onOpenModal }) {
                         placeholder="john@example.com" 
                         className="contact-control-light"
                         {...registerMain("email", {
-                          required: "Email address is required",
+                          required: "Please enter your email address",
                           pattern: {
                             value: /^\S+@\S+$/i,
                             message: "Please enter a valid email address"
@@ -239,22 +238,22 @@ export default function ContactPage({ onOpenModal }) {
 
                     <div className="contact-field-group">
                       <label className="contact-label-light" htmlFor="main-address">
-                        PROPERTY ADDRESS
+                        ADDRESS OR POSTAL CODE
                       </label>
                       <input 
                         type="text" 
                         id="main-address"
-                        placeholder="123 Main St, Calgary, AB" 
+                        placeholder="123 Main St NW, Calgary" 
                         className="contact-control-light"
                         {...registerMain("address")}
                       />
                     </div>
                   </div>
 
-                  {/* Row 3: How Can We Help? */}
+                  {/* Row 3: Service Needed */}
                   <div className="contact-field-group">
                     <label className="contact-label-light" htmlFor="main-service">
-                      HOW CAN WE HELP? *
+                      SERVICE NEEDED *
                     </label>
                     <select 
                       id="main-service"
@@ -263,17 +262,35 @@ export default function ContactPage({ onOpenModal }) {
                         required: "Please select a service"
                       })}
                     >
-                      <option value="">Select a service...</option>
-                      <option value="Residential Roof Replacement">Residential Roof Replacement</option>
-                      <option value="Hail & Storm Damage Restoration">Hail &amp; Storm Damage Restoration</option>
-                      <option value="Roof Repair & Leak Detection">Roof Repair &amp; Leak Detection</option>
-                      <option value="Eavestrough & Gutters">Eavestrough &amp; Gutters</option>
+                      <option value="">Select a service</option>
+                      <option value="Roof Replacement">Roof Replacement</option>
+                      <option value="Roof Repair">Roof Repair</option>
+                      <option value="Emergency Roof Repair">Emergency Roof Repair</option>
+                      <option value="Hail Damage Roof Repair">Hail Damage Roof Repair</option>
+                      <option value="Storm Damage Restoration">Storm Damage Restoration</option>
+                      <option value="Free Roof Inspection">Free Roof Inspection</option>
+                      <option value="New Roof Installation">New Roof Installation</option>
+                      <option value="Metal Roofing">Metal Roofing</option>
                       <option value="James Hardie Siding">James Hardie Siding</option>
-                      <option value="Skylight Installation & Repair">Skylight Installation &amp; Repair</option>
+                      <option value="Gutters & Eavestroughs">Gutters &amp; Eavestroughs</option>
+                      <option value="Window Replacement">Window Replacement</option>
                       <option value="Commercial Roofing">Commercial Roofing</option>
-                      <option value="Free Roof Inspection">Free Comprehensive Inspection</option>
-                      <option value="Other Inquiries">Other Inquiries</option>
+                      <option value="Other Question">Other Question</option>
                     </select>
+                  </div>
+
+                  {/* Optional Insurance Claim Checkbox */}
+                  <div className="contact-consent-box" style={{ marginBottom: '4px' }}>
+                    <label className="contact-consent-label">
+                      <input 
+                        type="checkbox" 
+                        className="contact-custom-checkbox"
+                        {...registerMain("hasInsuranceClaim")}
+                      />
+                      <span className="contact-consent-text" style={{ fontWeight: 600, color: 'var(--color-navy)' }}>
+                        I have an insurance claim
+                      </span>
+                    </label>
                   </div>
 
                   {/* Row 4: Message */}
@@ -284,7 +301,7 @@ export default function ContactPage({ onOpenModal }) {
                     <textarea 
                       id="main-message"
                       rows={5}
-                      placeholder="Tell us about your project, current issues, or any questions you have..."
+                      placeholder="Leak near chimney, hail last week"
                       className="contact-control-light contact-textarea-light"
                       {...registerMain("message")}
                     />
@@ -335,11 +352,11 @@ export default function ContactPage({ onOpenModal }) {
                     {isMainSubmitting ? (
                       <>
                         <Loader2 size={20} className="animate-spin" />
-                        <span>SENDING MESSAGE...</span>
+                        <span>SENDING REQUEST...</span>
                       </>
                     ) : (
                       <>
-                        <span>SEND MY MESSAGE</span>
+                        <span>REQUEST MY FREE INSPECTION</span>
                         <ArrowRight size={20} />
                       </>
                     )}
@@ -347,7 +364,7 @@ export default function ContactPage({ onOpenModal }) {
 
                   {/* Row 8: Microcopy */}
                   <p className="contact-form-microcopy">
-                    No spam. No obligation. We typically respond within 2 hours.
+                    We reply within [[RESPONSE TIME]]. Free inspection, no pressure.
                   </p>
                 </form>
               )}
@@ -371,6 +388,9 @@ export default function ContactPage({ onOpenModal }) {
                       <a href="tel:+1333456789" className="contact-item-link">
                         +1 333 456789
                       </a>
+                      <div style={{ fontSize: '0.82rem', color: 'var(--color-text-muted)', marginTop: '4px' }}>
+                        24/7 line for active leaks &amp; emergency roof repair Calgary
+                      </div>
                     </div>
                   </div>
 
@@ -421,18 +441,20 @@ export default function ContactPage({ onOpenModal }) {
                 {/* 24/7 Emergency Indicator */}
                 <div className="contact-emergency-strip">
                   <span className="contact-pulse-dot"></span>
-                  <span className="contact-emergency-text">24/7 Emergency Roofing Available</span>
+                  <span className="contact-emergency-text">
+                    24/7 Emergency Service: If water is coming in, call us and move belongings out of reach where it is safe.
+                  </span>
                 </div>
               </div>
 
               {/* CARD 3: SERVING GREATER CALGARY & SURROUNDING */}
               <div className="contact-service-area-card">
-                <h3 className="contact-card-heading">SERVING GREATER CALGARY</h3>
+                <h3 className="contact-card-heading">AREAS WE SERVE</h3>
                 <p className="contact-service-area-sub">
-                  Calgary Metro &amp; Surrounding Foothills Communities
+                  Serving NW, NE, SW &amp; SE Calgary, Airdrie, Cochrane, Chestermere, Okotoks, Strathmore, High River, Crossfield, Carstairs, Didsbury, and Nanton.
                 </p>
                 <Link to="/service-areas" className="contact-view-area-btn">
-                  <span>VIEW OUR SERVICE AREA</span>
+                  <span>VIEW ALL SERVICE AREAS</span>
                   <ArrowRight size={16} />
                 </Link>
               </div>
@@ -453,8 +475,8 @@ export default function ContactPage({ onOpenModal }) {
             {/* Overlay Location Badge */}
             <div className="contact-map-overlay-badge">
               <div className="contact-map-badge-header">
-                <h4 className="contact-map-badge-title">Calgary Operations HQ</h4>
-                <p className="contact-map-badge-sub">Calgary, AB, Canada</p>
+                <h4 className="contact-map-badge-title">Serving Calgary and Area</h4>
+                <p className="contact-map-badge-sub">NW, NE, SW &amp; SE Calgary · Airdrie · Cochrane · Chestermere · Okotoks</p>
               </div>
               <div className="contact-map-badge-actions">
                 <a 
@@ -512,34 +534,34 @@ export default function ContactPage({ onOpenModal }) {
               </div>
 
               <div className="contact-bottom-cta-eyebrow">
-                GET STARTED TODAY
+                FREE ROOF ESTIMATE CALGARY
               </div>
 
               <h2 className="contact-bottom-cta-heading">
-                READY TO GET STARTED?
+                NEED A ROOFING QUOTE IN CALGARY?
               </h2>
 
               <p className="contact-bottom-cta-desc">
-                The best time to fix your roof is before the next Calgary storm hits. Get started today with a no-pressure consultation and a free roof inspection. AeroDome is family-owned, woman-led, owner-managed, and just a click or call away.
+                Send your details for a free on-site inspection and written flat-rate quote. If hail or storm damage is involved, we can help document damage for your claim — coverage depends on your policy. Backed by 14+ years in Calgary, BBB accreditation, COR certification, and a 10-year workmanship warranty.
               </p>
             </div>
 
             {/* Right Form Card */}
             <div className="contact-estimate-card">
-              <h3 className="contact-estimate-title">GET MY FREE ESTIMATE</h3>
+              <h3 className="contact-estimate-title">GET A ROOFING QUOTE</h3>
               <p className="contact-estimate-sub">
-                Fast response. Honest guidance. No pressure.
+                Written report. No obligation. No pressure.
               </p>
 
               {isBottomSuccess ? (
                 <div className="contact-success-box" style={{ background: 'transparent', padding: '20px 0' }}>
                   <CheckCircle2 size={46} color="#10B981" />
                   <h4 style={{ color: '#FFFFFF', fontSize: '1.4rem', margin: '12px 0 6px' }}>
-                    Estimate Request Sent!
+                    Estimate Request Received
                   </h4>
                   <p style={{ color: '#CBD5E1', fontSize: '0.95rem' }}>
                     {bottomSuccessMessage || (
-                      <>Thanks, <strong>{bottomFullName}</strong>. We will contact you shortly.</>
+                      <>Thanks, <strong>{bottomFullName}</strong>. We received your request and will call you within [[RESPONSE TIME]].</>
                     )}
                   </p>
                   <button 
@@ -565,9 +587,8 @@ export default function ContactPage({ onOpenModal }) {
                     <div className="contact-error-alert" style={{ marginBottom: '12px' }} role="alert">
                       <AlertCircle size={16} />
                       <span>
-                        {bottomErrorMessage ||
-                          Object.values(bottomErrors)[0]?.message ||
-                          'Please fill out all required fields.'}
+                        {Object.values(bottomErrors)[0]?.message ||
+                          'Something went wrong. Please check required fields or call +1 333 456789.'}
                       </span>
                     </div>
                   )}
@@ -575,18 +596,18 @@ export default function ContactPage({ onOpenModal }) {
                   <div className="contact-bottom-row-2">
                     <input 
                       type="text" 
-                      placeholder="Your Name *"
+                      placeholder="Name *"
                       className="contact-bottom-input"
                       {...registerBottom("fullName", {
-                        required: "Name is required"
+                        required: "Please enter your name"
                       })}
                     />
                     <input 
                       type="tel" 
-                      placeholder="Phone Number *"
+                      placeholder="Phone *"
                       className="contact-bottom-input"
                       {...registerBottom("phone", {
-                        required: "Phone number is required"
+                        required: "Please enter your phone number"
                       })}
                     />
                   </div>
@@ -594,7 +615,7 @@ export default function ContactPage({ onOpenModal }) {
                   <div style={{ marginBottom: '12px' }}>
                     <input 
                       type="email" 
-                      placeholder="Email Address"
+                      placeholder="Email"
                       className="contact-bottom-input"
                       {...registerBottom("email", {
                         pattern: {
@@ -610,14 +631,18 @@ export default function ContactPage({ onOpenModal }) {
                       className="contact-bottom-input contact-bottom-select"
                       {...registerBottom("service")}
                     >
-                      <option value="">How Can We Help?</option>
-                      <option value="Residential Roof Replacement">Residential Roof Replacement</option>
-                      <option value="Hail & Storm Damage Restoration">Hail &amp; Storm Damage Restoration</option>
-                      <option value="Roof Repair & Leak Detection">Roof Repair &amp; Leak Detection</option>
-                      <option value="Eavestrough & Gutters">Eavestrough &amp; Gutters</option>
-                      <option value="Siding & Flashing">Siding &amp; Flashing</option>
-                      <option value="Commercial Roofing">Commercial Roofing</option>
+                      <option value="">Select a service</option>
+                      <option value="Roof Replacement">Roof Replacement</option>
+                      <option value="Roof Repair">Roof Repair</option>
+                      <option value="Emergency Roof Repair">Emergency Roof Repair</option>
+                      <option value="Hail Damage Roof Repair">Hail Damage Roof Repair</option>
+                      <option value="Storm Damage Restoration">Storm Damage Restoration</option>
                       <option value="Free Roof Inspection">Free Roof Inspection</option>
+                      <option value="Metal Roofing">Metal Roofing</option>
+                      <option value="James Hardie Siding">James Hardie Siding</option>
+                      <option value="Gutters & Eavestroughs">Gutters &amp; Eavestroughs</option>
+                      <option value="Window Replacement">Window Replacement</option>
+                      <option value="Commercial Roofing">Commercial Roofing</option>
                     </select>
                   </div>
 
@@ -676,7 +701,7 @@ export default function ContactPage({ onOpenModal }) {
                   </button>
 
                   <p className="contact-bottom-microcopy">
-                    We will never send you unsolicited messages. No obligation. No pressure.
+                    We reply within [[RESPONSE TIME]]. No obligation, no pressure.
                   </p>
                 </form>
               )}
