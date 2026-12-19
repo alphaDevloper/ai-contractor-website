@@ -21,7 +21,7 @@ export default function ServiceAreaDetailPage({ onOpenModal }) {
   const { areaSlug } = useParams();
   
   // Dynamically load service area data
-  const area = getServiceAreaDetail(areaSlug || 'parkville');
+  const area = getServiceAreaDetail(areaSlug || 'calgary-nw');
 
   // Scroll to top on initial load and route changes & set page title
   useEffect(() => {

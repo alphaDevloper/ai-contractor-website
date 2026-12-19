@@ -102,7 +102,7 @@ export const servicesShowcase = [
     includedItems: [
       "Complete tear-off & asphalt shingle roof replacement Calgary with premium architectural shingles",
       "Ice and water shield Calgary installation across eaves, roof valley repair Calgary sections & chimneys",
-      "Engineered roof ventilation Calgary & drip edge installation Calgary for -40°C freeze-thaw protection",
+      "Engineered roof ventilation Calgary & drip edge installation Calgary for freeze-thaw protection",
       "Flashing seal for skylight leak repair Calgary, roof repair around chimney Calgary & magnetic nail sweep"
     ],
     processEyebrow: "OUR PROCESS",
@@ -128,7 +128,7 @@ export const servicesShowcase = [
       {
         step: "04",
         title: "WARRANTY SIGN-OFF & MITIGATION OF LOSS ROOF CALGARY",
-        desc: "Nolan Thrace inspects every flashing and valley before issuing your transferable 10-year workmanship warranty Calgary and insurance documentation for complete mitigation of loss roof Calgary compliance."
+        desc: "Nolan Thrace inspects every flashing and valley before issuing your transferable 10-year workmanship warranty Calgary and insurance documentation to support mitigation of loss roof Calgary steps your policy may require."
       }
     ],
     faqEyebrow: "FREQUENTLY ASKED QUESTIONS",
@@ -136,7 +136,7 @@ export const servicesShowcase = [
     faqs: [
       {
         q: "WHAT IS THE AVERAGE ROOF REPLACEMENT COST CALGARY?",
-        a: "Roof replacement cost Calgary typically ranges between $7,500 and $16,500+ depending on architectural pitch, square footage, and chosen asphalt shingles Calgary. AeroDome provides a transparent, affordable residential roofing Calgary quote with flexible roof replacement financing Calgary so you know exact costs before work starts."
+        a: "Roof replacement cost Calgary varies by project ([[PRICE RANGE]]) depending on architectural pitch, square footage, and chosen asphalt shingles Calgary. AeroDome provides a transparent, affordable residential roofing Calgary quote with flexible roof replacement financing Calgary so you know exact costs before work starts."
       },
       {
         q: "HOW LONG DOES ROOF REPLACEMENT TAKE CALGARY?",
@@ -166,7 +166,7 @@ export const servicesShowcase = [
     bullets: [
       "Free roof repair estimate Calgary with same day emergency roof tarping Calgary",
       "Fast roof leak repair Calgary & missing shingles repair Calgary before water spreads",
-      "Flashing, roof valley repair Calgary & skylight leak repair Calgary guaranteed watertight",
+      "Flashing, roof valley repair Calgary & skylight leak repair Calgary — watertight finish backed by our workmanship warranty",
       "10-year workmanship warranty roof repair Calgary backed by a licensed and insured roofer Calgary"
     ],
     image: "/images/before_hail.jpg",
@@ -214,7 +214,7 @@ export const servicesShowcase = [
       {
         step: "04",
         title: "WATERPROOF WATER TEST & WARRANTY SIGN-OFF",
-        desc: "We conduct a high-pressure water test to verify 100% leak-free integrity, perform a magnetic lawn sweep, and hand you an insurance ready roof inspection Calgary report and signed workmanship warranty."
+        desc: "We conduct a high-pressure water test to verify leak-free integrity, perform a magnetic lawn sweep, and hand you an insurance ready roof inspection Calgary report and signed workmanship warranty."
       }
     ],
     faqEyebrow: "FREQUENTLY ASKED QUESTIONS",
@@ -222,7 +222,7 @@ export const servicesShowcase = [
     faqs: [
       {
         q: "HOW MUCH DOES ROOF REPAIR COST IN CALGARY?",
-        a: "How much does roof repair cost Calgary? Minor fixes like missing shingles repair Calgary or small flashing reseals start between $350 and $850. Complex roof valley repair Calgary, skylight leaks, or roof deck repair Calgary typically range from $950 to $2,500+. AeroDome provides a free roof repair estimate Calgary with flat-rate quotes."
+        a: "How much does roof repair cost Calgary? Minor fixes like missing shingles repair Calgary or small flashing reseals start at [[PRICE RANGE]]. Complex roof valley repair Calgary, skylight leaks, or roof deck repair Calgary vary by scope ([[PRICE RANGE]]). AeroDome provides a free roof repair estimate Calgary with flat-rate quotes."
       },
       {
         q: "HOW DO I KNOW IF MY ROOF NEEDS REPAIR OR REPLACEMENT CALGARY?",
@@ -299,7 +299,7 @@ export const servicesShowcase = [
       {
         step: "02",
         title: "MATERIAL SELECTION & FLAT-RATE QUOTE",
-        desc: "We help you choose the best roofing shingles for Calgary climate — including UL 2218 impact resistant shingles Calgary with Class 4 insurance discounts — and provide flexible roof replacement financing Calgary options."
+        desc: "We help you choose the best roofing shingles for Calgary climate — including UL 2218 impact resistant shingles Calgary with possible Class 4 insurance savings — and provide flexible roof replacement financing Calgary options."
       },
       {
         step: "03",
@@ -317,7 +317,7 @@ export const servicesShowcase = [
     faqs: [
       {
         q: "HOW MUCH DOES ROOF REPLACEMENT COST IN CALGARY?",
-        a: "Roof replacement cost Calgary generally ranges from $7,500 to $18,000+ depending on architectural square footage, pitch, decking condition, and shingle tier. AeroDome provides a guaranteed flat-rate proposal with affordable roof replacement Calgary plans and 0% roof replacement financing Calgary options."
+        a: "Roof replacement cost Calgary varies by project ([[PRICE RANGE]]) depending on architectural square footage, pitch, decking condition, and shingle tier. AeroDome provides a guaranteed flat-rate proposal with affordable roof replacement Calgary plans and 0% roof replacement financing Calgary options."
       },
       {
         q: "HOW LONG DOES A ROOF REPLACEMENT TAKE IN CALGARY?",
@@ -329,7 +329,7 @@ export const servicesShowcase = [
       },
       {
         q: "WHAT IS THE BEST ROOFING MATERIAL FOR CALGARY'S CLIMATE?",
-        a: "Class 4 impact resistant shingles Calgary — such as IKO Dynasty shingles Calgary or Owens Corning Duration shingles Calgary — are the top choice for Calgary's hail alley. They resist 2-inch hail impacts, withstand -40°C Chinook freeze-thaw cycles, and may lower your annual insurance premiums by up to 15%."
+        a: "Class 4 impact resistant shingles Calgary — such as IKO Dynasty shingles Calgary or Owens Corning Duration shingles Calgary — are a common choice in Calgary, which sits in Hail Alley. They are tested to UL 2218 impact standards and may help reduce your annual insurance premiums, depending on your insurer."
       }
     ],
     relatedServices: ["roof-repair", "storm-damage", "gutters"]
@@ -341,12 +341,12 @@ export const servicesShowcase = [
     breadcrumb: "METAL ROOFING",
     eyebrow: "LICENSED METAL ROOFING CONTRACTOR CALGARY",
     title: "METAL ROOFING",
-    heroHeadline: "METAL ROOFING CALGARY — 50 YEARS OF HAIL AND SNOW HANDLED",
+    heroHeadline: "METAL ROOFING CALGARY — BUILT FOR HAIL AND SNOW",
     description:
-      "You have already replaced an asphalt roof once and do not want to do it again. Metal roofing costs more upfront, but a long lasting metal roof can outlast two or three shingle roofs. AeroDome installs Class 4 UL 2218 impact resistant systems built for Calgary hail and snow loads, backed by a 10-year workmanship warranty. Metal roof insurance savings may also apply. Serving NW, NE, SW, SE Calgary, Airdrie, Cochrane, Okotoks, and Chestermere.",
+      "You have already replaced an asphalt roof once and do not want to do it again. Metal roofing costs more upfront, but metal roofs often come with long manufacturer warranties, and lifespan depends on the system and installation [[MANUFACTURER WARRANTY]]. AeroDome installs Class 4 UL 2218 impact resistant systems built for Calgary hail and snow loads, backed by a 10-year workmanship warranty. Metal roof insurance savings may also apply. Serving NW, NE, SW, SE Calgary, Airdrie, Cochrane, Okotoks, and Chestermere.",
     bullets: [
-      "Class 4 UL 2218 impact resistance — built for Calgary's hail corridor",
-      "40–70 year lifespan — 2 to 3 times longer than asphalt shingles",
+      "Class 4 UL 2218 impact resistance — built for Calgary, which sits in Hail Alley",
+      "Long manufacturer warranties often available [[MANUFACTURER WARRANTY]]",
       "Snow sheds cleanly off metal panels, reducing ice dam risk",
       "Insurance premium reduction may be available with Class 4 documentation"
     ],
@@ -362,11 +362,11 @@ export const servicesShowcase = [
     whyItems: [
       {
         icon: "ShieldCheck",
-        text: "Class 4 Hail Resistance and Insurance Savings — Class 4 UL 2218 is the highest impact rating available, and it matters most in Calgary's hail corridor. Class 4 and fire resistant roofing may qualify your home for an insurance premium reduction depending on your insurer and policy. We provide the rating documentation your insurer asks for, and we never promise a specific discount."
+        text: "Class 4 Hail Resistance and Insurance Savings — Class 4 UL 2218 is the highest class in the UL 2218 impact test, and it matters in Calgary, which sits in Hail Alley. Class 4 and fire resistant roofing may qualify your home for an insurance premium reduction depending on your insurer and policy. We provide the rating documentation your insurer asks for, and we never promise a specific discount."
       },
       {
         icon: "Award",
-        text: "Lifecycle Cost Transparency — Metal costs more upfront. A metal roof installed once at \$20,000–\$35,000 compares with two asphalt replacements at \$12,000–\$18,000 each over the same period, and the numbers often favour metal over 40 years. We walk you through your full comparison before you decide, because the numbers make the case better than we can."
+        text: "Lifecycle Cost Transparency — Metal costs more upfront. A metal roof installed once can compare well with repeated asphalt replacements over the long term, depending on the system and your quotes ([[PRICE RANGE]]). We walk you through your full comparison before you decide, because the numbers make the case better than we can."
       },
       {
         icon: "Clock",
@@ -412,15 +412,15 @@ export const servicesShowcase = [
     faqs: [
       {
         q: "HOW MUCH DOES METAL ROOFING COST IN CALGARY?",
-        a: "A metal roof in Calgary typically costs \$20,000–\$35,000 installed, depending on roof size, metal type and complexity. That is more than asphalt upfront. Over 40 years, one metal roof often compares well with two asphalt replacements at \$12,000–\$18,000 each. Book a free consultation — we will show you the full lifecycle cost comparison for your Calgary home."
+        a: "A metal roof in Calgary varies with roof size, metal type and complexity ([[PRICE RANGE]]). That is more than asphalt upfront. Over the long term, a metal roof can compare well with repeated asphalt replacements, depending on the system and your quotes. Book a free consultation — we will show you the full lifecycle cost comparison for your Calgary home."
       },
       {
         q: "HOW LONG DOES METAL ROOFING LAST IN CALGARY?",
-        a: "Metal roofing lasts 40–70 years in Calgary's climate, two to three times longer than asphalt shingles. Lifespan depends on the metal, the installation quality and maintenance. Standing seam systems with concealed fasteners avoid the exposed-screw failures that shorten some metal roofs. Book a free consultation — we will show you the full lifecycle cost comparison for your Calgary home."
+        a: "Metal roofs often come with long manufacturer warranties [[MANUFACTURER WARRANTY]]. Lifespan depends on the metal, the installation quality and maintenance. Standing seam systems with concealed fasteners avoid the exposed-screw failures that shorten some metal roofs. Book a free consultation — we will show you the full lifecycle cost comparison for your Calgary home."
       },
       {
         q: "IS METAL ROOFING WORTH IT COMPARED TO ASPHALT SHINGLES IN CALGARY?",
-        a: "For many homeowners planning to stay long term, yes. Metal costs more upfront but lasts two to three times longer, resists hail at a Class 4 rating, and sheds snow cleanly. If you may move within 10 years, asphalt can make more sense. Book a free consultation — we will compare both honestly for your home."
+        a: "For many homeowners planning to stay long term, yes. Metal costs more upfront but often comes with a long manufacturer warranty, can reach a Class 4 rating, and sheds snow cleanly. If you may move within 10 years, asphalt can make more sense. Book a free consultation — we will compare both honestly for your home."
       },
       {
         q: "DOES METAL ROOFING LOWER HOME INSURANCE PREMIUMS IN CALGARY?",
@@ -466,15 +466,15 @@ export const servicesShowcase = [
   {
     id: "windows",
     breadcrumb: "WINDOW REPLACEMENT",
-    eyebrow: "ENERGY STAR® ZONE 3 WINDOW INSTALLER CALGARY",
+    eyebrow: "ENERGY STAR® [[ENERGY STAR ZONE FOR CALGARY]] WINDOW INSTALLER CALGARY",
     title: "WINDOW REPLACEMENT",
     heroHeadline: "WINDOW REPLACEMENT CALGARY — BUILT FOR -40°C TO +35°C",
     description:
-      "Calgary homes endure an extreme 75°C temperature spread — from -40°C winter wind chills to +35°C summer heatwaves. Aging double or single pane units lose up to 25–30% of your home's heated air, driving up utility bills and fostering interior condensation and seal failure. AeroDome Roofing installs precision-measured, Energy Star® Zone 3 certified triple pane windows engineered for Southern Alberta's severe climate swings. If a recent storm shattered or cracked your glazing, hail-damaged windows may also be claimable under your existing roof insurance claim. Serving NW, NE, SW, and SE Calgary, Airdrie, Cochrane, Okotoks, and Chestermere.",
+      "Calgary homes endure an extreme 75°C temperature spread — from -40°C winter wind chills to +35°C summer heatwaves. Aging double or single pane units can lose heat through windows ([[SOURCE-BACKED STAT]]), driving up utility bills and fostering interior condensation and seal failure. AeroDome Roofing installs precision-measured, Energy Star® [[ENERGY STAR ZONE FOR CALGARY]] certified triple pane windows engineered for Southern Alberta's severe climate swings. If a recent storm shattered or cracked your glazing, hail-damaged windows may also be claimable under your existing roof insurance claim. Serving NW, NE, SW, and SE Calgary, Airdrie, Cochrane, Okotoks, and Chestermere.",
     bullets: [
-      "Energy Star® Zone 3 certified triple pane argon-filled glass — the Calgary winter standard",
+      "Energy Star® [[ENERGY STAR ZONE FOR CALGARY]] certified triple pane argon-filled glass — the Calgary winter standard",
       "Hail and storm damaged window replacement — added to your existing roof insurance claim",
-      "Multi-chamber uPVC vinyl & pultruded fiberglass frames — zero thermal warping or drafts",
+      "Multi-chamber uPVC vinyl & pultruded fiberglass frames — designed to resist warping and drafts",
       "Full exterior envelope package with 10-year workmanship warranty on roofs, siding & windows"
     ],
     image: "/images/service_windows.jpg",
@@ -489,11 +489,11 @@ export const servicesShowcase = [
     whyItems: [
       {
         icon: "ShieldCheck",
-        text: "Calgary Climate Specialists (-40°C to +35°C) — Windows installed with generic national tolerances fail when Calgary temperatures drop 30 degrees in four hours during a winter cold front. We engineer every installation with exact expansion allowances, low-expansion closed-cell insulating foam, and commercial-grade sealants rated to -45°C. Frames stay true, gas seals remain intact, and thermal bridges are eliminated."
+        text: "Calgary Climate Specialists (-40°C to +35°C) — Windows installed without proper expansion allowances can fail as Calgary temperatures swing. We engineer every installation with exact expansion allowances, low-expansion closed-cell insulating foam, and commercial-grade sealants rated for Calgary winters. Proper installation helps frames stay true, gas seals last, and thermal bridging stay low."
       },
       {
         icon: "Award",
-        text: "Energy Star® Zone 3 Certified Installation — Calgary sits firmly within Canada's strict Climate Zone 3, where minimum insulation ratings demand windows with an ultra-low U-factor of 1.22 or lower (ER 34+). We supply and install certified triple pane windows with dual Low-E coatings and argon gas fill as standard practice — ensuring your home complies with municipal energy standards and qualifies for available Alberta efficiency rebates."
+        text: "Energy Star® Certified Installation — ENERGY STAR sets window requirements by climate zone, and Calgary's zone is [[ENERGY STAR ZONE FOR CALGARY]]. We supply and install certified triple pane windows with Low-E coatings and argon gas fill as standard practice — and may help you qualify for efficiency rebates where programs are available."
       },
       {
         icon: "Clock",
@@ -503,7 +503,7 @@ export const servicesShowcase = [
     scopeEyebrow: "SCOPE OF WORK",
     scopeHeading: "WINDOW REPLACEMENT SERVICES WE PROVIDE IN CALGARY",
     includedItems: [
-      "Triple Pane Window Replacement & Double Pane Upgrades — Precision installation of Energy Star® Zone 3 triple pane argon-filled units with dual Low-E glass, warm-edge spacers, and multi-chamber vinyl or pultruded fiberglass frames to halt winter thermal loss",
+      "Triple Pane Window Replacement & Double Pane Upgrades — Precision installation of Energy Star® [[ENERGY STAR ZONE FOR CALGARY]] triple pane argon-filled units with dual Low-E glass, warm-edge spacers, and multi-chamber vinyl or pultruded fiberglass frames to halt winter thermal loss",
       "Hail & Storm Damage Window Replacement — Comprehensive forensic documentation of shattered glass, fractured sashes, and dented exterior capping, submitted directly to support your insurer's claim with zero hassle",
       "Architectural Styles & Custom Openings — Full replacement of casement, awning, double-hung, sliding, picture, and custom architectural windows, plus concrete-cut egress basement window installations meeting Alberta Building Code",
       "Full Thermal Rough-Opening Prep & Aluminum Capping — Clean tear-out of failed frames, moisture inspection of surrounding framing, low-expansion closed-cell perimeter insulation, backer rod sealing, and custom heavy-gauge aluminum exterior trim capping"
@@ -516,7 +516,7 @@ export const servicesShowcase = [
       {
         step: "01",
         title: "FREE IN-HOME AUDIT & LASER MEASUREMENT",
-        desc: "We inspect your existing frames for air leakage, seal failure, and structural moisture. Using laser instruments, our licensed window installer measures each rough opening to the millimeter to ensure a factory-accurate fit for your chosen Energy Star Zone 3 glass package."
+        desc: "We inspect your existing frames for air leakage, seal failure, and structural moisture. Using laser instruments, our licensed window installer measures each rough opening to the millimeter to ensure a factory-accurate fit for your chosen Energy Star [[ENERGY STAR ZONE FOR CALGARY]] glass package."
       },
       {
         step: "02",
@@ -526,12 +526,12 @@ export const servicesShowcase = [
       {
         step: "03",
         title: "PRECISION SHIMMING, INSULATION & EXPANSION GAP",
-        desc: "New triple pane units are shimmed plumb, square, and level with precise expansion allowances calculated for Calgary's 75°C temperature spread. We inject low-expansion climate foam and apply interior air-barrier tapes to eliminate thermal bridging."
+        desc: "New triple pane units are shimmed plumb, square, and level with precise expansion allowances calculated for Calgary's 75°C temperature spread. We inject low-expansion climate foam and apply interior air-barrier tapes to help limit thermal bridging."
       },
       {
         step: "04",
         title: "EXTERIOR CAPPING, HARDWARE CHECK & WARRANTY",
-        desc: "Our installers custom-bend exterior aluminum cladding over brickmoulds, apply commercial polyurethane sealants rated to -45°C, calibrate all multi-point locks, conduct a site cleanup, and hand you our 10-year workmanship warranty."
+        desc: "Our installers custom-bend exterior aluminum cladding over brickmoulds, apply commercial polyurethane sealants rated for Calgary winters, calibrate all multi-point locks, conduct a site cleanup, and hand you our 10-year workmanship warranty."
       }
     ],
     faqEyebrow: "FREQUENTLY ASKED QUESTIONS",
@@ -539,31 +539,31 @@ export const servicesShowcase = [
     faqs: [
       {
         q: "HOW MUCH DOES WINDOW REPLACEMENT COST IN CALGARY?",
-        a: "Window replacement in Calgary typically ranges from $750 to $1,800 per window installed, depending on frame dimensions, architectural style (casement, awning, picture), and glass package. Standard double pane vinyl units sit at the lower end, while high-performance Energy Star Zone 3 triple pane fiberglass units or egress basement cut-outs sit higher. Full-home window packages generally range between $9,500 and $24,000 with volume savings. AeroDome provides detailed, flat-rate written estimates at zero cost."
+        a: "Window replacement in Calgary varies per window installed ([[PRICE RANGE]]), depending on frame dimensions, architectural style (casement, awning, picture), and glass package. Standard double pane vinyl units sit at the lower end, while high-performance Energy Star [[ENERGY STAR ZONE FOR CALGARY]] triple pane fiberglass units or egress basement cut-outs sit higher. Full-home window packages are quoted per project ([[PRICE RANGE]]). AeroDome provides detailed, flat-rate written estimates at zero cost."
       },
       {
         q: "ARE TRIPLE PANE WINDOWS WORTH IT IN CALGARY?",
-        a: "Yes. In Calgary's sub-zero winters, triple pane windows are an essential performance standard rather than a luxury upgrade. The third pane creates two sealed insulating chambers filled with dense argon gas and coated with microscopic Low-E layers. This configuration increases energy efficiency by up to 50% over dual pane units, practically eliminates cold interior glass convection currents, stops winter condensation, and substantially cuts outside traffic noise."
+        a: "Yes. In Calgary's sub-zero winters, triple pane windows are an essential performance standard rather than a luxury upgrade. The third pane creates two sealed insulating chambers filled with dense argon gas and coated with microscopic Low-E layers. This configuration can improve energy efficiency over dual pane units, reduces cold interior glass convection currents, helps limit winter condensation, and can reduce outside noise."
       },
       {
         q: "WHAT IS THE DIFFERENCE BETWEEN DOUBLE PANE AND TRIPLE PANE WINDOWS FOR CALGARY WINTERS?",
-        a: "Double pane units have one insulating air pocket and struggle to maintain interior surface temperatures when Calgary dips below -20°C, frequently creating interior glass frost and drafts. Triple pane windows feature dual argon gas chambers and two Low-E glass coatings, raising the interior glass temperature significantly closer to room temperature. This dramatically reduces heating system load during long Alberta cold snaps and lowers utility costs."
+        a: "Double pane units have one insulating air pocket and struggle to maintain interior surface temperatures when Calgary dips below -20°C, frequently creating interior glass frost and drafts. Triple pane windows feature dual argon gas chambers and two Low-E glass coatings, raising the interior glass temperature significantly closer to room temperature. This can reduce heating system load during long Alberta cold snaps and may lower utility costs."
       },
       {
         q: "DOES ALBERTA HOME INSURANCE COVER HAIL DAMAGED WINDOWS?",
-        a: "In most cases, yes. Hail impact that cracks or shatters glass panes, punctures vinyl sash frames, or dents exterior aluminum cladding is covered under standard Alberta homeowner insurance policies. Coverage depends on your specific policy terms, deductible, and adjuster's assessment. AeroDome provides complete photographic documentation and forensic measurements to help substantiate your claim."
+        a: "In most cases, yes. Hail impact that cracks or shatters glass panes, punctures vinyl sash frames, or dents exterior aluminum cladding may be covered under your Alberta homeowner policy. Coverage depends on your specific policy terms, deductible, and adjuster's assessment. AeroDome provides complete photographic documentation and forensic measurements to help substantiate your claim."
       },
       {
         q: "CAN I CLAIM WINDOW DAMAGE ON THE SAME INSURANCE CLAIM AS MY ROOF IN CALGARY?",
         a: "Yes. When a severe hail storm passes over Calgary, damage to roofs, siding, gutters, and windows originates from the single weather event. Homeowners can include compromised windows on their existing roofing insurance claim without paying a second deductible. AeroDome acts as your single exterior contractor, presenting the adjuster with an itemized, unified scope of work covering all exterior trades."
       },
       {
-        q: "WHAT IS ENERGY STAR® ZONE 3 AND DO I NEED IT IN CALGARY?",
-        a: "Natural Resources Canada classifies the country into climate zones based on heating degree days. Calgary is located in Zone 3 — the coldest mainland classification requiring a maximum U-factor of 1.22 W/m²·K (or minimum Energy Rating ER 34). Installing windows rated for milder coastal zones results in severe heat loss through winter. AeroDome specifies and installs certified Zone 3 units engineered strictly for our regional requirements."
+        q: "WHAT IS ENERGY STAR® [[ENERGY STAR ZONE FOR CALGARY]] AND DO I NEED IT IN CALGARY?",
+        a: "Natural Resources Canada's ENERGY STAR program sets window requirements by climate zone. Calgary's zone is [[ENERGY STAR ZONE FOR CALGARY]] — confirm the label and minimum ratings on the NRCan ENERGY STAR windows zone map. Windows rated for a milder zone may lose more heat in winter. AeroDome specifies certified windows that meet the requirements for your zone."
       },
       {
         q: "ARE THERE REBATES FOR ENERGY EFFICIENT WINDOW REPLACEMENT IN CALGARY OR ALBERTA?",
-        a: "Rebate initiatives and federal or municipal energy-efficiency financing programs (such as CEIP — the Clean Energy Improvement Program in participating Alberta municipalities) periodically offer rebates or low-interest financing for certified Energy Star Zone 3 window upgrades. Availability and eligibility criteria fluctuate with policy updates, so we assist homeowners with the requisite energy documentation to apply for currently active incentive programs."
+        a: "Rebate initiatives and federal or municipal energy-efficiency financing programs (such as CEIP — the Clean Energy Improvement Program in participating Alberta municipalities) periodically offer rebates or low-interest financing for certified Energy Star [[ENERGY STAR ZONE FOR CALGARY]] window upgrades. Programs change and may not be available now [[VERIFY BEFORE PUBLISH]]; availability and eligibility criteria fluctuate with policy updates, so we assist homeowners with the requisite energy documentation to apply for currently active incentive programs."
       },
       {
         q: "HOW LONG DOES WINDOW REPLACEMENT TAKE IN CALGARY?",
@@ -575,7 +575,7 @@ export const servicesShowcase = [
       },
       {
         q: "WHAT WINDOW FRAME MATERIAL IS BEST FOR CALGARY'S EXTREME TEMPERATURES?",
-        a: "High-grade multi-chamber uPVC vinyl and pultruded fiberglass are the two premier choices for Calgary's climate. Multi-chamber vinyl provides exceptional insulation at an economical price point and requires zero painting. Pultruded fiberglass offers the lowest thermal expansion coefficient — expanding and contracting at virtually the same rate as glass — which prevents seal stress during rapid Chinook temperature swings from -25°C to +10°C."
+        a: "High-grade multi-chamber uPVC vinyl and pultruded fiberglass are the two premier choices for Calgary's climate. Multi-chamber vinyl provides exceptional insulation at an economical price point and requires zero painting. Pultruded fiberglass offers a low thermal expansion coefficient, closer to glass than vinyl, which helps limit seal stress during rapid Chinook temperature swings."
       }
     ],
     relatedServices: ["roof-replacement", "siding", "gutters"]
@@ -589,11 +589,11 @@ export const servicesShowcase = [
     title: "STORM DAMAGE RESTORATION",
     heroHeadline: "STORM DAMAGE ROOF REPAIR CALGARY — START WITH A FREE INSPECTION",
     description:
-      "Calgary is Canada's hail capital — and most storm damage isn't visible from the ground. AeroDome Roofing delivers a free storm damage roof inspection Calgary homeowners need to understand the true scope of hail damage, wind damage, or chinook roof damage. We document every impact point in an insurance-ready report, coordinate with your Alberta insurance adjuster on-site, and guide you through every step of your hail damage insurance claim Calgary — from first inspection to final restoration.",
+      "Calgary sits in Hail Alley, the area of Canada that sees the most hail (City of Calgary) — and storm damage often isn't visible from the ground. AeroDome Roofing delivers a free storm damage roof inspection Calgary homeowners need to understand the true scope of hail damage, wind damage, or chinook roof damage. We document every impact point in an insurance-ready report, coordinate with your Alberta insurance adjuster on-site, and guide you through every step of your hail damage insurance claim Calgary — from first inspection to final restoration.",
     bullets: [
       "Free hail damage inspection Calgary — full written insurance-ready report at no cost",
       "Storm damage insurance claim Calgary assistance — adjuster coordination & Xactimate billing",
-      "Class 4 impact resistant shingles Calgary upgrade — may reduce your insurance premium up to 15%",
+      "Class 4 impact resistant shingles Calgary upgrade — may help reduce your insurance premium, depending on your insurer",
       "Full storm damage roof repair & replacement backed by a 10-year workmanship warranty"
     ],
     image: "/images/after_roof.jpg",
@@ -616,7 +616,7 @@ export const servicesShowcase = [
       },
       {
         icon: "Clock",
-        text: "Class 4 upgrade that works for your wallet — when we restore a storm-damaged roof, we recommend upgrading to Class 4 impact resistant shingles Calgary such as IKO Dynasty shingles or Owens Corning Duration shingles. They resist future hail impacts and may reduce your Alberta home insurance premium by up to 15% — often recovering the upgrade cost over time."
+        text: "Class 4 upgrade that works for your wallet — when we restore a storm-damaged roof, we recommend upgrading to Class 4 impact resistant shingles Calgary such as IKO Dynasty shingles or Owens Corning Duration shingles. They are tested to UL 2218 impact standards and may help reduce your Alberta home insurance premium, depending on your insurer — savings vary, so ask your broker."
       }
     ],
     scopeEyebrow: "SCOPE OF WORK",
@@ -666,11 +666,11 @@ export const servicesShowcase = [
       },
       {
         q: "HOW LONG DO I HAVE TO FILE A ROOF INSURANCE CLAIM AFTER A STORM IN CALGARY?",
-        a: "Most Alberta policies require storm damage claims to be filed within 1 to 2 years of the event. However, Alberta's mitigation of loss clause requires homeowners to take reasonable steps to prevent further damage promptly — delaying action can jeopardize your claim. Book your free storm damage roof inspection Calgary now to protect your claim before freeze-thaw cycles cause additional hidden damage."
+        a: "Many policies require prompt reporting, and deadlines vary by insurer, so check your policy. Many policies also include a clause requiring reasonable steps to prevent further damage; wording varies, so check your policy — delaying action may affect your claim. Book your free storm damage roof inspection Calgary now to protect your claim before freeze-thaw cycles cause additional hidden damage."
       },
       {
         q: "SHOULD I REPAIR OR REPLACE MY ROOF AFTER HAIL DAMAGE IN CALGARY?",
-        a: "It depends on your roof's age, the percentage of surface damaged, and your insurer's assessment. AeroDome provides an honest repair vs replacement recommendation based on our inspection findings. If damage affects more than 25–30% of shingle surface, full hail damage roof replacement Calgary is typically the better investment — especially when upgrading to Class 4 impact resistant shingles that may reduce future insurance premiums by up to 15%."
+        a: "It depends on your roof's age, the percentage of surface damaged, and your insurer's assessment. AeroDome provides an honest repair vs replacement recommendation based on our inspection findings. If damage is widespread across the shingle surface, full hail damage roof replacement Calgary may be the better investment — especially when upgrading to Class 4 impact resistant shingles that may help reduce future insurance premiums, depending on your insurer."
       }
     ],
     relatedServices: ["emergency-roofing", "roof-replacement", "residential-roofing"]
@@ -682,7 +682,7 @@ export const servicesShowcase = [
     title: "HAIL DAMAGE ROOF REPAIR",
     heroHeadline: "HAIL DAMAGE ROOF REPAIR CALGARY — FREE INSPECTION & FULL INSURANCE CLAIM SUPPORT",
     description:
-      "Calgary is the hail capital of Canada, sitting directly within Alberta's severe hail corridor where 10 to 15 major storms strike every season. Hail damage to asphalt shingles — such as micro-bruising, fractured fiberglass mats, and protective granule loss — is frequently invisible from the ground. AeroDome Roofing delivers forensic, photo-documented roof evaluations, works alongside your insurance adjuster, and installs Class 4 impact resistant shingles that can reduce your Alberta home insurance premiums by up to 30%.",
+      "Calgary sits in Hail Alley, the area of Canada that sees the most hail (City of Calgary), and hail season runs roughly June to September. Hail damage to asphalt shingles — such as micro-bruising, fractured fiberglass mats, and protective granule loss — is frequently invisible from the ground. AeroDome Roofing delivers forensic, photo-documented roof evaluations, works alongside your insurance adjuster, and installs Class 4 impact resistant shingles that may help reduce your Alberta home insurance premiums — savings vary by insurer, so ask your broker.",
     bullets: [
       "Unconditional free hail damage roof inspection — you own the written report regardless of hire",
       "End-to-end insurance claim support with on-site adjuster coordination & direct billing",
@@ -701,7 +701,7 @@ export const servicesShowcase = [
     whyItems: [
       {
         icon: "ShieldCheck",
-        text: "Permanent Calgary Contractor, Zero Storm Chasers — Out-of-province contractors flood Calgary after every severe hail event, demand upfront deposits, and disappear before winter. AeroDome has served Calgary for 14+ years as a BBB accredited, COR certified company with no upfront deposit."
+        text: "Permanent Calgary Contractor, Zero Storm Chasers — Out-of-town contractors can arrive after severe hail events, ask for upfront deposits, and may be hard to reach later. AeroDome has served Calgary for 14+ years as a BBB accredited, COR certified company with no upfront deposit."
       },
       {
         icon: "Award",
@@ -709,7 +709,7 @@ export const servicesShowcase = [
       },
       {
         icon: "Clock",
-        text: "Class 4 Impact Resistant Upgrade Specialists — We install UL 2218 Class 4 shingles like IKO Dynasty and Owens Corning Duration that withstand two-inch hail impacts, protecting your property against future storms while qualifying you for up to a 30% reduction on Alberta property insurance premiums."
+        text: "Class 4 Impact Resistant Upgrade Specialists — We install UL 2218 Class 4 shingles like IKO Dynasty and Owens Corning Duration that are tested to UL 2218 impact standards and may help reduce your Alberta property insurance premiums, depending on your insurer."
       }
     ],
     scopeEyebrow: "SCOPE OF WORK",
@@ -743,7 +743,7 @@ export const servicesShowcase = [
       {
         step: "04",
         title: "FINAL INSPECTION & WARRANTY CERTIFICATION",
-        desc: "We perform a thorough ground-level magnetic sweep and forensic roof walkthrough, delivering your 10-year workmanship warranty and insurer completion certificate to unlock replacement cost holdbacks."
+        desc: "We perform a thorough ground-level magnetic sweep and forensic roof walkthrough, delivering your 10-year workmanship warranty and insurer completion certificate to help release any replacement cost holdback your policy may include."
       }
     ],
     faqEyebrow: "FREQUENTLY ASKED QUESTIONS",
@@ -759,7 +759,7 @@ export const servicesShowcase = [
       },
       {
         q: "HOW LONG DO I HAVE TO FILE A HAIL DAMAGE INSURANCE CLAIM IN ALBERTA?",
-        a: "Most Alberta property insurers require policyholders to report hail damage within one to two years of the storm event, though policy terms vary. Delaying your claim risks denial due to subsequent weathering or freeze-thaw cycles. Promptly filing protects your eligibility and satisfies policy requirements."
+        a: "Many policies require prompt reporting, and deadlines vary by insurer, so check your policy. Delaying your claim may make it harder to link damage to the storm. Reporting promptly may help protect your eligibility; check with your insurer or broker."
       },
       {
         q: "WHAT IS SHINGLE BRUISING AND WHY DOES IT MATTER FOR MY INSURANCE CLAIM?",
@@ -767,11 +767,11 @@ export const servicesShowcase = [
       },
       {
         q: "SHOULD I REPAIR OR REPLACE MY ROOF AFTER HAIL DAMAGE IN CALGARY?",
-        a: "If hail damage is confined to a localized slope or minor metal vents, targeted repairs may be sufficient. However, if impact counts exceed insurer replacement thresholds — typically 8 to 10 distinct hits per 100 square feet — or if shingles are discontinued, full roof replacement is recommended to restore complete waterproofing integrity."
+        a: "If hail damage is confined to a localized slope or minor metal vents, targeted repairs may be sufficient. However, if impact counts exceed insurer replacement thresholds — which vary by insurer — or if shingles are discontinued, full roof replacement is recommended to restore complete waterproofing integrity."
       },
       {
         q: "DO CLASS 4 IMPACT RESISTANT SHINGLES ACTUALLY LOWER MY HOME INSURANCE PREMIUM IN ALBERTA?",
-        a: "Yes. Major Alberta insurance providers offer annual premium discounts of up to 30% for homes equipped with certified UL 2218 Class 4 impact resistant shingles. Investing in Class 4 roofing like IKO Dynasty or Owens Corning Duration often offsets replacement deductibles over several policy years."
+        a: "It may. Hail-resistant roofing and siding can reduce home insurance premiums by up to 50% in Alberta's highest-risk hail areas, according to a September 2026 IBC/MNP study. Savings vary by insurer, so ask your broker. Many carriers now set hail deductibles of $2,500–$5,000 (as of 2026)."
       },
       {
         q: "WHAT IS THE DIFFERENCE BETWEEN A ROOFING CONTRACTOR INSPECTION AND AN INSURANCE ADJUSTER INSPECTION FOR HAIL DAMAGE?",
@@ -782,12 +782,12 @@ export const servicesShowcase = [
         a: "Avoid out-of-province contractors who knock on doors immediately after storms, drive unmarked vehicles, or demand upfront insurance check endorsements. Verify an Alberta corporate registry, a City of Calgary business license, active WCB/COR safety standing, a physical local office, and a permanent workmanship warranty."
       },
       {
-        q: "WHAT CALGARY NEIGHBOURHOODS GET THE WORST HAIL DAMAGE EVERY YEAR?",
-        a: "Due to regional atmospheric elevation and the convergence of Rocky Mountain cold fronts, NE Calgary communities — including Saddleridge, Martindale, Skyview Ranch, and Redstone — historically record the city's highest frequency of severe hail. NW communities like Panorama Hills and Evanston also encounter persistent annual storm corridors."
+        q: "IS MY AREA MORE AT RISK OF HAIL THAN OTHERS IN CALGARY?",
+        a: "Calgary sits in Hail Alley, the part of Canada that sees the most hail, and every Calgary community is exposed. Damage varies storm by storm, so a free storm damage roof inspection after any hail event is the reliable check — whether you live in NE Calgary, NW Calgary, or anywhere in the city."
       },
       {
         q: "WHAT IS THE MITIGATION OF LOSS CLAUSE AND WHAT DOES IT MEAN FOR MY HAIL DAMAGE CLAIM?",
-        a: "Alberta property insurance contracts contain a statutory 'mitigation of loss' condition requiring homeowners to take reasonable immediate steps to prevent secondary interior water infiltration following storm damage. Scheduling temporary tarping or an immediate professional inspection demonstrates compliance, preventing insurers from denying ensuing interior damage claims."
+        a: "Many policies include a clause requiring reasonable steps to prevent further damage. Wording varies, so check your policy. Scheduling temporary tarping or an immediate professional inspection may help show you took reasonable steps, but your insurer decides how the clause applies."
       }
     ],
     relatedServices: ["storm-damage", "roof-replacement", "residential-roofing"]
@@ -801,12 +801,12 @@ export const servicesShowcase = [
     title: "SIDING",
     heroHeadline: "SIDING CALGARY — HAIL RESISTANT EXTERIORS BUILT FOR THE CLIMATE",
     description:
-      "Calgary hail events damage siding alongside roofs — denting vinyl, cracking stucco, and bruising fiber cement simultaneously. As a James Hardie Preferred Installer, AeroDome replaces hail damaged siding with fiber cement cladding engineered for Alberta's freeze-thaw cycles and UV exposure, backed by a 10-year workmanship warranty and James Hardie's 30-year manufacturer warranty. We handle combined roof and siding insurance claims across NW, NE, SW, and SE Calgary, Airdrie, Okotoks, Chestermere, and Cochrane — one contractor, one claim process.",
+      "Calgary hail events damage siding alongside roofs — denting vinyl, cracking stucco, and bruising fiber cement simultaneously. As a James Hardie Preferred Installer, AeroDome replaces hail damaged siding with fiber cement cladding engineered for Alberta's freeze-thaw cycles and UV exposure, backed by a 10-year workmanship warranty and James Hardie's manufacturer warranty [[MANUFACTURER WARRANTY]]. We handle combined roof and siding insurance claims across NW, NE, SW, and SE Calgary, Airdrie, Okotoks, Chestermere, and Cochrane — one contractor, one claim process.",
     bullets: [
-      "James Hardie Preferred Installer Calgary — fiber cement siding built for -40°C and direct hail impact",
+      "James Hardie Preferred Installer Calgary — fiber cement siding for Calgary's cold and hail exposure",
       "Combined roof and siding hail insurance claims — one contractor, one process, one sign-off",
       "Full exterior installation: lap, board-and-batten, and shake profiles with ColorPlus factory finishes",
-      "10-year workmanship warranty plus 30-year James Hardie manufacturer warranty"
+      "10-year workmanship warranty plus James Hardie manufacturer warranty [[MANUFACTURER WARRANTY]]"
     ],
     image: "/images/services_siding_living.jpg",
     imageAlt: "James Hardie fiber cement siding installation Calgary — AeroDome Roofing hail damage replacement",
@@ -820,7 +820,7 @@ export const servicesShowcase = [
     whyItems: [
       {
         icon: "Award",
-        text: "James Hardie Preferred Installer Standards — We install James Hardie fiber cement siding to manufacturer specifications, protecting your full 30-year product warranty. Generic installers who skip expansion gaps or use incorrect fasteners void that warranty before the first Calgary winter."
+        text: "James Hardie Preferred Installer Standards — We install James Hardie fiber cement siding to manufacturer specifications, protecting your product warranty [[MANUFACTURER WARRANTY]]. Generic installers who skip expansion gaps or use incorrect fasteners void that warranty before the first Calgary winter."
       },
       {
         icon: "ShieldCheck",
@@ -870,11 +870,11 @@ export const servicesShowcase = [
     faqs: [
       {
         q: "HOW MUCH DOES SIDING REPLACEMENT COST IN CALGARY?",
-        a: "Siding replacement cost in Calgary varies by home size, existing siding removal complexity, and selected material. James Hardie fiber cement siding typically ranges from $12,000 to $35,000+ for a full residential exterior. If hail damage is confirmed, your Alberta home insurance policy may cover a significant portion — book a free assessment to get an accurate project scope and claim estimate."
+        a: "Siding replacement cost in Calgary varies by home size, existing siding removal complexity, and selected material. James Hardie fiber cement siding varies by project ([[PRICE RANGE]]) for a full residential exterior. If hail damage is confirmed, your Alberta home insurance policy may cover part of the cost, depending on your policy — book a free assessment to get an accurate project scope and claim estimate."
       },
       {
         q: "IS JAMES HARDIE SIDING WORTH IT IN CALGARY?",
-        a: "Yes. James Hardie fiber cement is non-combustible, dimensionally stable at -40°C, rated to withstand direct hail impact, and carries a 30-year non-prorated manufacturer warranty. Vinyl siding becomes brittle in Calgary's extreme cold and cracks under hail impact. For Calgary's climate, fiber cement is not a premium upgrade — it is the informed standard for long-term exterior performance."
+        a: "Yes. James Hardie fiber cement is non-combustible, carries a manufacturer warranty [[MANUFACTURER WARRANTY]]; check the manufacturer's current specifications for impact ratings. Vinyl siding becomes brittle in Calgary's extreme cold and cracks under hail impact. For Calgary's climate, fiber cement is not a premium upgrade — it is the informed standard for long-term exterior performance."
       },
       {
         q: "DOES INSURANCE COVER HAIL DAMAGED SIDING IN CALGARY?",
@@ -886,7 +886,7 @@ export const servicesShowcase = [
       },
       {
         q: "WHAT IS THE BEST SIDING MATERIAL FOR CALGARY'S CLIMATE?",
-        a: "James Hardie fiber cement is the top-performing siding material for Calgary's climate. It resists hail impact, does not crack in extreme cold, withstands UV exposure without fading, and requires no repainting for decades. Vinyl siding is cheaper upfront but becomes brittle below -20°C and cracks under hail. Steel siding performs well in hail resistance but conducts cold at fastener points."
+        a: "James Hardie fiber cement is a strong siding choice for Calgary's climate. It resists cracking in extreme cold and withstands UV exposure, and its factory finish is designed to last; check the manufacturer's current specifications for impact ratings. Vinyl siding is cheaper upfront but becomes brittle in extreme cold and can crack under hail. Steel siding performs well in hail resistance but conducts cold at fastener points."
       },
       {
         q: "HOW LONG DOES SIDING INSTALLATION TAKE IN CALGARY?",
@@ -894,11 +894,11 @@ export const servicesShowcase = [
       },
       {
         q: "WHY IS VINYL SIDING A PROBLEM IN CALGARY WINTERS?",
-        a: "Vinyl siding contains PVC which becomes rigid and brittle below -15°C to -20°C — well within Calgary's normal winter temperature range. At these temperatures, vinyl siding cracks under impact, cannot absorb normal thermal expansion and contraction, and gaps at joints. Hail strikes in cold weather cause shattering that is not repairable with matching panels. James Hardie fiber cement does not have this limitation."
+        a: "Vinyl siding contains PVC which becomes rigid and brittle in cold temperatures that Calgary regularly sees in winter. At these temperatures, vinyl siding cracks under impact, cannot absorb normal thermal expansion and contraction, and gaps at joints. Hail strikes in cold weather cause shattering that is not repairable with matching panels. James Hardie fiber cement does not have this limitation."
       },
       {
         q: "DOES NEW SIDING INCREASE HOME VALUE IN CALGARY?",
-        a: "Yes. James Hardie siding consistently ranks among the highest return-on-investment exterior renovations in Canadian real estate. Calgary home buyers recognize fiber cement as a premium, low-maintenance exterior that signals structural integrity and weather resilience. A documented James Hardie installation with active warranty is a tangible selling point in Calgary's competitive housing market."
+        a: "Yes. Fiber cement siding may add resale appeal, though returns vary by home and market. Calgary home buyers recognize fiber cement as a premium, low-maintenance exterior that signals structural integrity and weather resilience. A documented James Hardie installation with active warranty is a tangible selling point in Calgary's competitive housing market."
       }
     ],
     relatedServices: ["hail-damage", "roof-replacement", "windows"]
@@ -1046,11 +1046,11 @@ export const servicesShowcase = [
     whyItems: [
       {
         icon: "ShieldCheck",
-        text: "Seamless On-Site Fabrication — Our mobile extrusion truck rolls single-piece eavestrough runs to your exact roofline length on your driveway. Zero seam joints along the entire run means zero places for Calgary's freeze-thaw cycles to force a split, drip, or joint failure. After 14+ years, we have never called back for a seam leak on a seamless installation."
+        text: "Seamless On-Site Fabrication — Our mobile extrusion truck rolls single-piece eavestrough runs to your exact roofline length on your driveway. Zero seam joints along the entire run means zero places for Calgary's freeze-thaw cycles to force a split, drip, or joint failure."
       },
       {
         icon: "Award",
-        text: "Hail Damage Added to Your Existing Claim — If your roof is already in an active insurance claim after a hail event, your gutters, downspouts, and fascia cap may be claimable on the same file. AeroDome documents and photographs all eavestrough hail impacts to support your adjuster's assessment. Most Calgary homeowners don't know this is possible — we make sure you don't leave money on the table."
+        text: "Hail Damage Added to Your Existing Claim — If your roof is already in an active insurance claim after a hail event, your gutters, downspouts, and fascia cap may be claimable on the same file. AeroDome documents and photographs all eavestrough hail impacts to support your adjuster's assessment. Many homeowners don't realize this may be possible — we make sure it is documented."
       },
       {
         icon: "Clock",
@@ -1096,7 +1096,7 @@ export const servicesShowcase = [
     faqs: [
       {
         q: "HOW MUCH DO NEW GUTTERS COST IN CALGARY?",
-        a: "Seamless aluminum gutter installation in Calgary typically ranges from $8 to $18 per linear foot installed, depending on eavestrough width (5\" vs 6\"), gutter guard addition, and fascia conditions found on removal. Most single-family homes in Calgary fall in the $1,200–$3,500 range for a complete perimeter replacement. We provide a written, itemized quote at no charge before any work begins."
+        a: "Seamless aluminum gutter installation in Calgary varies per linear foot installed ([[PRICE RANGE]]), depending on eavestrough width (5\" vs 6\"), gutter guard addition, and fascia conditions found on removal. Complete perimeter replacement is quoted per home. We provide a written, itemized quote at no charge before any work begins."
       },
       {
         q: "WHY ARE SEAMLESS GUTTERS BETTER THAN SECTIONAL EAVESTROUGHS?",
@@ -1104,7 +1104,7 @@ export const servicesShowcase = [
       },
       {
         q: "CAN HAIL-DAMAGED GUTTERS BE ADDED TO MY EXISTING INSURANCE CLAIM?",
-        a: "In most cases, yes. If your roof is already in an active hail damage claim, your gutters, downspouts, and fascia cap are exterior components typically covered under the same policy event. AeroDome documents all eavestrough hail impacts with photographs and measurements and coordinates directly with your adjuster. Most Calgary homeowners don't know their gutters qualify — we make sure the full claim is submitted. Coverage always depends on your specific policy, so we cannot guarantee outcomes."
+        a: "In most cases, yes. If your roof is already in an active hail damage claim, your gutters, downspouts, and fascia cap are exterior components that may be covered under the same policy event. AeroDome documents all eavestrough hail impacts with photographs and measurements and coordinates directly with your adjuster. Many homeowners don't realize gutters can be part of the claim — we make sure the full claim is submitted. Coverage always depends on your specific policy, so we cannot guarantee outcomes."
       },
       {
         q: "WHAT ARE THE SIGNS THAT MY GUTTERS NEED REPLACEMENT?",
@@ -1124,7 +1124,7 @@ export const servicesShowcase = [
       },
       {
         q: "HOW OFTEN DO SEAMLESS GUTTERS NEED TO BE CLEANED IN CALGARY?",
-        a: "Without gutter guards: twice per year — once in late spring after cottonwood and tree seed season, and once in late fall after leaf drop. With Alu-Rex T-Rex guards: annual inspection only, with cleaning rarely needed. We always recommend guards in Calgary neighbourhoods with mature trees, especially in NW and SW Calgary communities near Nose Hill and Fish Creek where pine needle and cottonwood volumes are high. Your 10-year workmanship warranty covers the full system including guards."
+        a: "Without gutter guards: twice per year — once in late spring after cottonwood and tree seed season, and once in late fall after leaf drop. With Alu-Rex T-Rex guards: annual inspection only, with cleaning rarely needed. We always recommend guards for homes near mature trees, in NW Calgary, SW Calgary, and across the city. Your 10-year workmanship warranty covers the full system including guards."
       }
     ],
     relatedServices: ["hail-damage", "siding", "roof-replacement"]
@@ -1207,7 +1207,7 @@ export const servicesShowcase = [
     faqs: [
       {
         q: "HOW MUCH DOES A NEW ROOF INSTALLATION COST IN CALGARY?",
-        a: "New roof installation cost Calgary typically ranges from $8,000 to $20,000+ depending on square footage, roof pitch, decking condition, and chosen shingle tier. Class 4 impact resistant shingles carry a higher material cost but can reduce your Alberta insurance premium by up to 15%. AeroDome provides a guaranteed flat-rate roof installation quote Calgary — you know the full cost before we start. Roof installation financing Calgary is also available."
+        a: "New roof installation cost Calgary varies by project ([[PRICE RANGE]]) depending on square footage, roof pitch, decking condition, and chosen shingle tier. Class 4 impact resistant shingles carry a higher material cost but may help reduce your Alberta insurance premium, depending on your insurer. AeroDome provides a guaranteed flat-rate roof installation quote Calgary — you know the full cost before we start. Roof installation financing Calgary is also available."
       },
       {
         q: "HOW LONG DOES A NEW ROOF INSTALLATION TAKE IN CALGARY?",
@@ -1215,7 +1215,7 @@ export const servicesShowcase = [
       },
       {
         q: "WHAT IS THE BEST ROOFING MATERIAL FOR A NEW HOME IN CALGARY?",
-        a: "Class 4 impact resistant shingles Calgary — specifically IKO Dynasty shingles Calgary or Owens Corning Duration shingles Calgary — are the smart standard for new home construction in Calgary's hail alley. They meet UL 2218 impact resistance testing, withstand -40°C Chinook freeze-thaw cycles, and may lower your annual insurance premium. Book a free roofing consultation and we will walk you through every option."
+        a: "Class 4 impact resistant shingles Calgary — specifically IKO Dynasty shingles Calgary or Owens Corning Duration shingles Calgary — are a smart choice for new home construction in Calgary, which sits in Hail Alley. They meet UL 2218 impact resistance testing and may lower your annual insurance premium. Book a free roofing consultation and we will walk you through every option."
       },
       {
         q: "CAN YOU WORK WITH MY BUILDER OR GENERAL CONTRACTOR IN CALGARY?",
@@ -1355,7 +1355,7 @@ export const servicesShowcase = [
       },
       {
         icon: "Clock",
-        text: "Insurance-Ready Documentation & Pre-Purchase Protection — Our inspection reports are formatted to meet Alberta insurer requirements for policy renewal and hail damage claims. We have protected Calgary home buyers from inheriting roofs requiring immediate replacement — know before you sign."
+        text: "Insurance-Ready Documentation & Pre-Purchase Protection — Our inspection reports are formatted to meet Alberta insurer requirements for policy renewal and hail damage claims. We help Calgary home buyers avoid inheriting a roof that needs immediate replacement — know before you sign."
       }
     ],
     scopeEyebrow: "INSPECTION TYPES",
@@ -1364,7 +1364,7 @@ export const servicesShowcase = [
       "Post-Hail & Post-Storm Inspection — After any hail event affecting your Calgary neighbourhood, we map every impact strike, bruise, and granule loss zone across your full roof surface and prepare an insurance-ready photo-documented scope report.",
       "Pre-Purchase & Pre-Sale Inspection — Before buying or listing a Calgary home, our written inspection report tells you the roof's true condition and estimated remaining lifespan — one of the most expensive components of any Calgary property.",
       "Annual, Seasonal & Age-Triggered Inspection — Calgary's freeze-thaw cycles and hail season demand yearly professional checks for any roof 10 years or older. Post-winter spring inspections reveal ice dam damage; pre-winter inspections confirm sealed entry points before first snowfall.",
-      "Insurance Renewal & Insurance Claim Inspection — Alberta insurers increasingly require roof inspections before renewing policies on older roofs. Our reports meet carrier documentation standards and can be submitted directly to support hail damage claims or policy renewal requests."
+      "Insurance Renewal & Insurance Claim Inspection — Some insurers may ask about roof age or condition at renewal, depending on your policy. Our reports meet carrier documentation standards and can be submitted directly to support hail damage claims or policy renewal requests."
     ],
     processEyebrow: "OUR PROCESS",
     processHeading: "HOW A PROFESSIONAL ROOF INSPECTION WORKS IN 4 STEPS",
@@ -1413,7 +1413,7 @@ export const servicesShowcase = [
       },
       {
         q: "DO I NEED A ROOF INSPECTION AFTER A HAIL STORM IN CALGARY?",
-        a: "Yes — immediately. Hail damage including shingle bruising, granule loss, and broken adhesive seals is rarely visible from the ground. Alberta insurance policies have filing windows and mitigation of loss requirements that reward prompt professional documentation. Book a post-storm roof inspection Calgary before the damage compounds."
+        a: "Yes — immediately. Hail damage including shingle bruising, granule loss, and broken adhesive seals is rarely visible from the ground. Many policies require prompt reporting and include a clause requiring reasonable steps to prevent further damage — wording varies, so check your policy. Prompt professional documentation helps. Book a post-storm roof inspection Calgary before the damage compounds."
       },
       {
         q: "WHAT IS THE DIFFERENCE BETWEEN A HOME INSPECTION AND A PROFESSIONAL ROOF INSPECTION?",
@@ -1425,11 +1425,11 @@ export const servicesShowcase = [
       },
       {
         q: "DO I NEED A ROOF INSPECTION BEFORE BUYING A HOME IN CALGARY?",
-        a: "Every Calgary home purchase should include a dedicated pre-purchase roof inspection by a licensed roofing contractor. A roof replacement can cost $10,000–$30,000+ depending on home size and materials. A written inspection report before signing tells you the roof's true age, condition, and remaining life — negotiating leverage or a fully informed purchase decision."
+        a: "Every Calgary home purchase should include a dedicated pre-purchase roof inspection by a licensed roofing contractor. A roof replacement is one of the most expensive components of a home. A written inspection report before signing tells you the roof's true age, condition, and remaining life — negotiating leverage or a fully informed purchase decision."
       },
       {
         q: "MY INSURANCE COMPANY IS ASKING FOR A ROOF INSPECTION — WHAT DOES THAT MEAN?",
-        a: "Alberta insurers increasingly require roof inspections before renewing policies on homes with roofs 15 years or older, or in higher-risk hail corridors. This is an underwriting review — not a denial. Our inspection reports are formatted to meet carrier documentation requirements and can be submitted directly to your insurer to satisfy the renewal request."
+        a: "Some insurers may ask about roof age or condition at renewal, depending on your policy. This is an underwriting review — not a denial. Our inspection reports are formatted to meet carrier documentation requirements and can be submitted directly to your insurer to satisfy the renewal request."
       },
       {
         q: "HOW DO I KNOW IF MY ROOF NEEDS REPAIR OR REPLACEMENT AFTER AN INSPECTION?",

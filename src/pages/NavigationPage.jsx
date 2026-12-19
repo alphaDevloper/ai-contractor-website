@@ -53,10 +53,7 @@ export default function NavigationPage({ onOpenModal }) {
     { name: "Cochrane", path: "/service-areas/cochrane", region: "Bow Valley Corridor" },
     { name: "Chestermere", path: "/service-areas/chestermere", region: "East Calgary" },
     { name: "Okotoks", path: "/service-areas/okotoks", region: "Foothills County" },
-    { name: "Strathmore", path: "/service-areas/strathmore", region: "Wheatland County" },
-    { name: "Parkville, MO", path: "/service-areas/parkville", region: "Clay & Platte County" },
-    { name: "Overland Park, KS", path: "/service-areas/overland-park", region: "Johnson County, KS" },
-    { name: "Liberty, MO", path: "/service-areas/liberty", region: "Clay & Platte County" }
+    { name: "Strathmore", path: "/service-areas/strathmore", region: "Wheatland County" }
   ];
 
   const directSections = [
