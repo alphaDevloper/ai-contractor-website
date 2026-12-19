@@ -3,7 +3,13 @@ import { Phone, ChevronRight, CheckCircle, ShieldCheck } from 'lucide-react';
 import Logo from "../assets/logo.png";
 import { finalCtaContent } from '../data/homepageData';
 
-export default function FinalCTA({ onOpenModal }) {
+export default function FinalCTA({
+  onOpenModal,
+  customEyebrow,
+  customHeading,
+  customDesc,
+  customButtonText
+}) {
   const { eyebrow, heading, desc, phoneLabel, phone, phoneHref, formCard } = finalCtaContent;
   const [formData, setFormData] = useState({
     firstName: '',
@@ -37,15 +43,15 @@ export default function FinalCTA({ onOpenModal }) {
             </div>
 
             <div className="eyebrow-red">
-              {eyebrow}
+              {customEyebrow || eyebrow}
             </div>
 
             <h2 className="final-cta-heading">
-              {heading}
+              {customHeading || heading}
             </h2>
 
             <p className="final-cta-desc">
-              {desc}
+              {customDesc || desc}
             </p>
 
             <a href={phoneHref || "tel:+1333456789"} className="final-phone-link-box">
@@ -143,7 +149,7 @@ export default function FinalCTA({ onOpenModal }) {
                   </div>
 
                   <button type="submit" className="btn-orange" style={{ width: '100%', marginTop: '8px' }}>
-                    <span>{formCard.submitLabel}</span>
+                    <span>{customButtonText || formCard.submitLabel}</span>
                     <ChevronRight size={20} />
                   </button>
 

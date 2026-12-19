@@ -8,7 +8,7 @@ import heroBg from '../assets/about_residential_home.jpg';
 const POSTS_PER_PAGE = 6;
 
 export default function BlogPage({ onOpenModal }) {
-  const [selectedCategory, setSelectedCategory] = useState('ALL');
+  const [selectedCategory, setSelectedCategory] = useState('All Posts');
   const [currentPage, setCurrentPage] = useState(1);
   const gridTopRef = useRef(null);
 
@@ -22,7 +22,7 @@ export default function BlogPage({ onOpenModal }) {
   // Filter posts (excluding featured post in the standard grid when on ALL, or filtering properly)
   const nonFeaturedPosts = blogPosts.filter((post) => !post.isFeatured);
 
-  const filteredPosts = selectedCategory === 'ALL'
+  const filteredPosts = selectedCategory === 'All Posts'
     ? nonFeaturedPosts
     : blogPosts.filter((post) => post.category === selectedCategory);
 
@@ -54,7 +54,7 @@ export default function BlogPage({ onOpenModal }) {
       <section className="blog-hero">
         <img 
           src={heroBg} 
-          alt="Roofing Knowledge & Advice background" 
+          alt="Residential shingle roof in Calgary, Alberta" 
           className="blog-hero-bg" 
         />
         <div className="blog-hero-overlay"></div>
@@ -66,10 +66,10 @@ export default function BlogPage({ onOpenModal }) {
             <span className="blog-breadcrumb-current">BLOG</span>
           </nav>
 
-          <span className="blog-hero-eyebrow">KNOWLEDGE &amp; ADVICE</span>
-          <h1 className="blog-hero-title">ROOFING KNOWLEDGE &amp; ADVICE</h1>
+          <span className="blog-hero-eyebrow">ROOFING BLOG CALGARY</span>
+          <h1 className="blog-hero-title">CALGARY ROOFING TIPS &amp; GUIDES</h1>
           <p className="blog-hero-desc">
-            Practical advice from the Capstone team on everything roofing. In-depth information to help you make smart decisions about your home.
+            Plain-English advice on hail damage, insurance claims, roof costs, and winter roof problems for Calgary homeowners.
           </p>
         </div>
       </section>
@@ -80,7 +80,7 @@ export default function BlogPage({ onOpenModal }) {
       {featuredPost && (
         <section className="blog-featured-section">
           <div className="container">
-            <div className="featured-eyebrow">FEATURED POST</div>
+            <div className="featured-eyebrow">FEATURED GUIDE</div>
             <Link 
               to={`/blog/${featuredPost.slug}`} 
               className="featured-card"
@@ -111,7 +111,7 @@ export default function BlogPage({ onOpenModal }) {
                 <div className="featured-footer">
                   <span className="featured-date">{featuredPost.publishDate}</span>
                   <span className="featured-read-more">
-                    Read more &gt;
+                    {featuredPost.ctaLabel || 'Read the guide'} &gt;
                   </span>
                 </div>
               </div>
@@ -182,7 +182,7 @@ export default function BlogPage({ onOpenModal }) {
                       <div className="blog-card-footer">
                         <span className="blog-card-date">{post.publishDate}</span>
                         <span className="blog-card-read-more">
-                          Read more &gt;
+                          {post.ctaLabel || 'Read more'} &gt;
                         </span>
                       </div>
                     </div>
@@ -192,14 +192,14 @@ export default function BlogPage({ onOpenModal }) {
             </div>
           ) : (
             <div className="blog-empty-state">
-              <h3>No Articles Found in this Category</h3>
-              <p>Check back soon or browse all articles across our categories.</p>
+              <h3>No posts in this category yet</h3>
+              <p>Browse all Calgary roofing guides across our topics.</p>
               <button 
                 type="button" 
                 className="category-tab-btn active"
-                onClick={() => handleCategorySelect('ALL')}
+                onClick={() => handleCategorySelect('All Posts')}
               >
-                VIEW ALL ARTICLES
+                ALL POSTS
               </button>
             </div>
           )}
@@ -249,7 +249,13 @@ export default function BlogPage({ onOpenModal }) {
       {/* ========================================================================= */}
       {/* 6. BOTTOM ESTIMATE SECTION & TICKER (SHARED REUSABLE COMPONENTS)           */}
       {/* ========================================================================= */}
-      <FinalCTA onOpenModal={onOpenModal} />
+      <FinalCTA
+        onOpenModal={onOpenModal}
+        customEyebrow="FREE ROOF INSPECTION"
+        customHeading="NOT SURE WHAT YOUR ROOF NEEDS?"
+        customDesc="Book a free roof inspection in Calgary and get a written report."
+        customButtonText="BOOK MY FREE INSPECTION"
+      />
       <TickerRibbon dark={true} />
 
     </div>

@@ -57,7 +57,7 @@ export default function ScrollToTop() {
         document.title = "Service Area | AeroDome Roofing Calgary";
       }
     } else if (pathname === '/blog' || pathname === '/blogs') {
-      document.title = "Roofing Blog & Insights | AeroDome Roofing Calgary";
+      document.title = "Calgary Roofing Tips & Guides | AeroDome Roofing Blog";
     } else if (pathname.startsWith('/blog/') || pathname.startsWith('/blogs/')) {
       const slug = pathname.replace(/^\/blogs?\//, '');
       const post = getBlogBySlug(slug);

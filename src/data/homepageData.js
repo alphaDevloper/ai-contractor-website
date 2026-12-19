@@ -260,13 +260,13 @@ export const resourcesContent = {
     {
       tag: "COST & PLANNING",
       title: "HOW MUCH DOES A ROOF REPLACEMENT COST IN CALGARY?",
-      slug: "roof-replacement-cost-in-kansas-city-what-drives-the-price",
+      slug: "roof-replacement-cost-calgary-what-drives-price",
       desc: "An unvarnished breakdown of architectural shingle costs: square footage, pitch multipliers, tear-off fees, and Alberta ice barrier requirements."
     },
     {
       tag: "HAIL & STORM",
       title: "HOW TO SPOT HIDDEN HAIL DAMAGE BEFORE WINTER",
-      slug: "storm-chaser-roofers-in-overland-park-6-red-flags-homeowners-miss",
+      slug: "storm-chaser-roofers-calgary-6-red-flags",
       desc: "Why golf-ball hail causes invisible fractures beneath the fiberglass matting that only leak months later during Calgary's freeze-thaw cycles."
     },
     {

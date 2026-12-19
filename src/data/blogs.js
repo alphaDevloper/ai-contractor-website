@@ -5,31 +5,30 @@ import residentialHomeImg from '../assets/about_residential_home.jpg';
 import afterRoofImg from '../assets/after_roof.jpg';
 import crewImg from '../assets/service_crew.jpg';
 import windowsImg from '../assets/service_windows.jpg';
-import concreteImg from '../assets/services_concrete_patio.jpg';
 import sidingImg from '../assets/services_siding_living.jpg';
 
 export const BLOG_CATEGORIES = [
-  'ALL',
-  'ROOF HEALTH',
-  'STORM DAMAGE',
-  'MATERIALS',
-  'INSURANCE',
-  'GUTTERS',
-  'MAINTENANCE'
+  'All Posts',
+  'Hail, Storms & Claims',
+  'Roof Costs & Decisions',
+  'Winter & Gutter Care',
+  'Roofing Materials'
 ];
 
 export const blogPosts = [
   {
     id: 1,
-    slug: 'clogged-gutters-in-parkville-warning-sign',
-    title: "CLOGGED GUTTERS IN PARKVILLE: THE WARNING SIGN YOU'RE IGNORING",
-    category: 'GUTTERS',
+    slug: 'clogged-gutters-calgary-roof-warning-signs',
+    legacySlug: 'clogged-gutters-in-parkville-warning-sign',
+    title: 'CLOGGED GUTTERS IN CALGARY: ROOF WARNING SIGNS TO WATCH',
+    category: 'Winter & Gutter Care',
     readingTime: '5 min read',
     publishDate: 'October 10, 2026',
     isFeatured: true,
     image: guttersImg,
-    imageAlt: 'Roof technician inspecting and clearing clogged leaf debris from gutter line on ladder',
-    excerpt: "Clogged gutters in Parkville could mean roof damage on your roof. Learn what to check before water starts leaking into your home.",
+    imageAlt: 'Seamless aluminum eavestrough and roof edge inspection in Calgary',
+    ctaLabel: 'Read the guide',
+    excerpt: 'Overflowing eavestroughs trap meltwater against fascia boards and soffits across Calgary. See the early warning signs of siding and gutters Calgary damage before freeze-thaw cycles push water under your shingles.',
     fullArticle: {
       heroSubtitle: "Overflowing gutters are not just an aesthetic headache—they are the number one cause of concealed fascia rot, foundation soil erosion, and winter roof ice damming.",
       keyTakeaways: [
@@ -84,15 +83,17 @@ export const blogPosts = [
   },
   {
     id: 2,
-    slug: 'roof-replacement-cost-in-kansas-city-what-drives-the-price',
-    title: 'ROOF REPLACEMENT COST IN KANSAS CITY: WHAT DRIVES THE PRICE',
-    category: 'ROOF HEALTH',
+    slug: 'roof-replacement-cost-calgary-what-drives-price',
+    legacySlug: 'roof-replacement-cost-in-kansas-city-what-drives-the-price',
+    title: 'ROOF REPLACEMENT COST IN CALGARY: WHAT DRIVES THE PRICE',
+    category: 'Roof Costs & Decisions',
     readingTime: '7 min read',
     publishDate: 'October 14, 2026',
     isFeatured: false,
     image: aerialRoofImg,
-    imageAlt: 'Aerial drone shot of new architectural shingle roof installation on modern family home',
-    excerpt: "Roof replacement costs in Kansas City vary by square footage, pitch, decking condition, and material choices. This guide covers what drives the price, how that translates to financing, and what they mean for your roof.",
+    imageAlt: 'Aerial view of architectural shingle roof replacement in Calgary',
+    ctaLabel: 'Check cost drivers',
+    excerpt: 'Square footage, roof pitch, decking condition, and shingle grade all shape roof replacement cost Calgary quotes. Understand how contractors measure your roof before comparing written estimates.',
     fullArticle: {
       heroSubtitle: "Navigating roof replacement estimates can feel overwhelming. Here is a clear, transparent breakdown of real contractor costs, labor rates, and material factors.",
       keyTakeaways: [
@@ -138,15 +139,17 @@ export const blogPosts = [
   },
   {
     id: 3,
-    slug: 'storm-chaser-roofers-in-overland-park-6-red-flags-homeowners-miss',
-    title: 'STORM CHASER ROOFERS IN OVERLAND PARK: 6 RED FLAGS HOMEOWNERS MISS',
-    category: 'STORM DAMAGE',
+    slug: 'storm-chaser-roofers-calgary-6-red-flags',
+    legacySlug: 'storm-chaser-roofers-in-overland-park-6-red-flags-homeowners-miss',
+    title: 'STORM CHASER ROOFERS IN CALGARY: 6 RED FLAGS TO WATCH FOR',
+    category: 'Hail, Storms & Claims',
     readingTime: '6 min read',
     publishDate: 'October 12, 2026',
     isFeatured: false,
     image: hailBeforeImg,
-    imageAlt: 'Roof shingles with severe hail impact damage and loose granules',
-    excerpt: "Don't fall for high-pressure storm chasers with vague signs. Compare smarts and flags and how to verify a legitimate local roofer.",
+    imageAlt: 'Hail damaged asphalt roof shingles with granule loss in Calgary',
+    ctaLabel: 'Spot red flags',
+    excerpt: 'High-pressure door knockers often appear after hail hits Calgary. Learn six practical roofing contractor tips Calgary homeowners can use to verify licenses, local warranties, and credentials.',
     fullArticle: {
       heroSubtitle: "After severe hail or wind storms, out-of-town contractors flood neighborhoods with high-pressure door-to-door pitches. Here is how to protect your property and finances.",
       keyTakeaways: [
@@ -187,15 +190,17 @@ export const blogPosts = [
   },
   {
     id: 4,
-    slug: 'how-to-file-a-roof-insurance-claim-in-lees-summit-before-winter',
-    title: "HOW TO FILE A ROOF INSURANCE CLAIM IN LEE'S SUMMIT BEFORE WINTER",
-    category: 'INSURANCE',
+    slug: 'how-to-file-roof-insurance-claim-calgary-before-winter',
+    legacySlug: 'how-to-file-a-roof-insurance-claim-in-lees-summit-before-winter',
+    title: 'HOW TO FILE A ROOF INSURANCE CLAIM IN CALGARY BEFORE SNOW',
+    category: 'Hail, Storms & Claims',
     readingTime: '8 min read',
     publishDate: 'October 7, 2026',
     isFeatured: false,
     image: residentialHomeImg,
-    imageAlt: 'Roofing estimator conducting digital photo inspection of residential home shingles and gutters',
-    excerpt: "Learn how to file an insurance claim for your roof correctly, including deductibles, documentation, and timing from Capstone Contracting.",
+    imageAlt: 'Residential home roof inspection for hail insurance claim in Calgary',
+    ctaLabel: 'See claim steps',
+    excerpt: 'Preparing a hail damage insurance claim Calgary starts with clear photo documentation. Review how inspections and adjuster meetings work — check with your insurer on coverage.',
     fullArticle: {
       heroSubtitle: "Filing a storm damage claim before freezing weather sets in ensures your home is watertight and prevents disputes over winter freeze-thaw exclusions.",
       keyTakeaways: [
@@ -236,15 +241,17 @@ export const blogPosts = [
   },
   {
     id: 5,
-    slug: 'grain-valley-roof-inspection-checklist-what-to-check-before-winter',
-    title: 'GRAIN VALLEY ROOF INSPECTION CHECKLIST: WHAT TO CHECK BEFORE WINTER',
-    category: 'MAINTENANCE',
+    slug: 'calgary-roof-inspection-checklist-before-winter',
+    legacySlug: 'grain-valley-roof-inspection-checklist-what-to-check-before-winter',
+    title: 'CALGARY ROOF INSPECTION CHECKLIST: WHAT TO CHECK IN FALL',
+    category: 'Winter & Gutter Care',
     readingTime: '5 min read',
     publishDate: 'October 4, 2026',
     isFeatured: false,
     image: afterRoofImg,
-    imageAlt: 'Roofing crew finishing high-pitch architectural shingle ridge caps on modern residential house',
-    excerpt: "A 6-step winter roof inspection checklist to identify loose flashing and sealants before winter freezing weather causes pressure separations.",
+    imageAlt: 'Completed architectural shingle roof and ridge vents in Calgary',
+    ctaLabel: 'View the checklist',
+    excerpt: 'Before snow settles on your eaves, a ground-level check and professional roof inspection Calgary visit can catch cracked pipe boots, loose flashing, and blocked attic vents.',
     fullArticle: {
       heroSubtitle: "Winter snow loads and freezing moisture punish minor roof defects. Performing this 6-step inspection before the first frost protects your ceilings and budget.",
       keyTakeaways: [
@@ -279,15 +286,17 @@ export const blogPosts = [
   },
   {
     id: 6,
-    slug: '7-smart-key-tips-for-fall-roof-maintenance-in-independence-homes',
-    title: '7 SMART KEY TIPS FOR FALL ROOF MAINTENANCE IN INDEPENDENCE HOMES',
-    category: 'MAINTENANCE',
+    slug: '7-fall-roof-maintenance-tips-calgary-homeowners',
+    legacySlug: '7-smart-key-tips-for-fall-roof-maintenance-in-independence-homes',
+    title: '7 FALL ROOF MAINTENANCE TIPS FOR CALGARY HOMEOWNERS',
+    category: 'Winter & Gutter Care',
     readingTime: '6 min read',
     publishDate: 'September 29, 2026',
     isFeatured: false,
     image: crewImg,
-    imageAlt: 'Roofing technicians with safety harnesses inspecting residential roof eaves and valleys',
-    excerpt: "Keep gutter lines clear and avoid moisture buildup under snow. Check attic ventilation and remove autumn debris to protect your roof.",
+    imageAlt: 'Roofing crew checking eaves and flashing on Calgary home',
+    ctaLabel: 'Read fall tips',
+    excerpt: 'Clearing leaves from valleys, trimming overhanging branches, and checking downspout extensions in autumn helps protect your shingles and fascia when temperatures drop across Alberta.',
     fullArticle: {
       heroSubtitle: "Autumn in the Midwest brings crisp air, colorful foliage—and heavy organic debris that threatens your roof system's integrity.",
       keyTakeaways: [
@@ -322,15 +331,17 @@ export const blogPosts = [
   },
   {
     id: 7,
-    slug: 'busting-metal-roofing-myths-in-lees-summit-for-homeowners',
-    title: 'BUSTING METAL ROOFING MYTHS IN LEE\'S SUMMIT FOR HOMEOWNERS',
-    category: 'MATERIALS',
+    slug: 'metal-roofing-calgary-5-common-myths-explained',
+    legacySlug: 'busting-metal-roofing-myths-in-lees-summit-for-homeowners',
+    title: 'METAL ROOFING IN CALGARY: 5 COMMON MYTHS EXPLAINED',
+    category: 'Roofing Materials',
     readingTime: '7 min read',
     publishDate: 'September 24, 2026',
     isFeatured: false,
-    image: concreteImg,
-    imageAlt: 'Sleek dark standing seam metal roofing installed on modern architectural structure',
-    excerpt: "Dispel 5 metal roofing misconceptions: noise in heavy rain, lightning attraction, rust risk, and cost before you decide.",
+    image: aerialRoofImg,
+    imageAlt: 'Residential roof installation for Calgary winter and hail weather',
+    ctaLabel: 'Compare the facts',
+    excerpt: 'Noise in rain, lightning risk, winter snow shedding, and upfront cost stop many homeowners from considering metal roofing Calgary options. Here is how modern residential panels actually perform.',
     fullArticle: {
       heroSubtitle: "Modern standing seam metal roofing is engineered for 50+ year lifespans, but outdated myths prevent homeowners from considering this premium solution.",
       keyTakeaways: [
@@ -368,14 +379,15 @@ export const blogPosts = [
   {
     id: 8,
     slug: 'class-4-impact-resistant-shingles-worth-the-upgrade',
-    title: 'CLASS 4 IMPACT RESISTANT SHINGLES: ARE THEY WORTH THE UPGRADE?',
-    category: 'MATERIALS',
+    title: 'CLASS 4 IMPACT RESISTANT SHINGLES: ARE THEY WORTH IT HERE?',
+    category: 'Roofing Materials',
     readingTime: '6 min read',
     publishDate: 'September 18, 2026',
     isFeatured: false,
     image: windowsImg,
-    imageAlt: 'Roofing specialist inspecting impact resistant shingle sample against standard architectural profile',
-    excerpt: "Evaluating UL 2218 Class 4 impact testing, insurance premium discounts, and how SBS modified bitumen resists golf-ball hail.",
+    imageAlt: 'Home exterior and Class 4 impact resistant shingles in Calgary',
+    ctaLabel: 'Compare shingle options',
+    excerpt: 'Wondering how Class 4 impact resistant shingles differ from standard asphalt shingles? Explore how impact testing works and why hail ratings may matter when you ask your broker.',
     fullArticle: {
       heroSubtitle: "In severe hail territory, standard shingles suffer fracture damage that leads to premature replacement. Here is how Class 4 shingles change the equation.",
       keyTakeaways: [
@@ -407,14 +419,15 @@ export const blogPosts = [
   {
     id: 9,
     slug: 'emergency-roof-tarping-how-to-prevent-ceiling-collapse',
-    title: 'EMERGENCY ROOF TARPING: HOW TO PREVENT CEILING COLLAPSE AFTER A STORM',
-    category: 'STORM DAMAGE',
+    title: 'EMERGENCY ROOF TARPING: PREVENTING WATER DAMAGE AFTER STORMS',
+    category: 'Hail, Storms & Claims',
     readingTime: '5 min read',
     publishDate: 'September 12, 2026',
     isFeatured: false,
     image: hailBeforeImg,
-    imageAlt: 'Emergency waterproof heavy-duty roof tarp secured with 2x4 wooden furring strips after tree branch damage',
-    excerpt: "Immediate triage steps homeowners must take when wind tears off ridge caps or branches puncture the roof deck during heavy rains.",
+    imageAlt: 'Storm damaged roof surface requiring emergency roof tarping in Calgary',
+    ctaLabel: 'See emergency steps',
+    excerpt: 'When wind or fallen branches open your roof deck during a storm, safe indoor steps and professional tarping help limit water intrusion until permanent repairs begin.',
     fullArticle: {
       heroSubtitle: "When severe storms puncture your roof deck, every minute counts to prevent structural framing rot and soaked drywall ceiling collapse.",
       keyTakeaways: [
@@ -446,14 +459,15 @@ export const blogPosts = [
   {
     id: 10,
     slug: 'attic-ventilation-101-how-ridge-vents-prevent-roof-failure',
-    title: 'ATTIC VENTILATION 101: HOW RIDGE VENTS PREVENT PREMATURE ROOF FAILURE',
-    category: 'ROOF HEALTH',
+    title: 'ATTIC VENTILATION 101: HOW AIRFLOW PREVENTS ROOF FAILURE',
+    category: 'Roof Costs & Decisions',
     readingTime: '8 min read',
     publishDate: 'September 5, 2026',
     isFeatured: false,
     image: sidingImg,
-    imageAlt: 'Continuous intake soffit ventilation vents and exhaust ridge line on newly finished home',
-    excerpt: "Why trapped attic heat cooks asphalt shingles from the inside out and creates winter ice dams. The 1/300 balanced ventilation ratio explained.",
+    imageAlt: 'Soffit intake and roofline ventilation on residential exterior in Calgary',
+    ctaLabel: 'Learn about airflow',
+    excerpt: 'Trapped attic heat and indoor moisture wear out roof sheathing from underneath. Discover how balanced soffit intake and ridge exhaust airflow help prevent premature shingle curling.',
     fullArticle: {
       heroSubtitle: "A roof system is only as durable as its ventilation. Without continuous airflow, summer heat and winter moisture destroy roof sheathing from beneath.",
       keyTakeaways: [
@@ -488,14 +502,15 @@ export const blogPosts = [
   {
     id: 11,
     slug: 'coping-with-ice-dams-what-to-do-when-gutters-turn-to-ice',
-    title: 'COPING WITH ICE DAMS: WHAT TO DO WHEN GUTTERS TURN TO SOLID ICE',
-    category: 'GUTTERS',
+    title: 'ICE DAMS IN CALGARY: WHAT TO DO WHEN GUTTERS TURN TO ICE',
+    category: 'Winter & Gutter Care',
     readingTime: '6 min read',
     publishDate: 'August 28, 2026',
     isFeatured: false,
     image: guttersImg,
-    imageAlt: 'Solid ice hanging from gutters and eaves demonstrating ice damming conditions in winter',
-    excerpt: "The physics behind thermal air leaks, snow melt cycles, and why ice-and-water shield along eaves is your home's last line of defense.",
+    imageAlt: 'Residential eavestrough and roof edge built to prevent ice dams in Calgary',
+    ctaLabel: 'Prevent winter leaks',
+    excerpt: 'Thick icicles along your eaves often signal attic heat loss. Find out what causes ice dams Calgary winters bring and how to prevent winter roof leaks.',
     fullArticle: {
       heroSubtitle: "Giant icicles hanging from gutters look picturesque, but they signal heavy ice damming that can force gallons of meltwater into your walls.",
       keyTakeaways: [
@@ -528,14 +543,15 @@ export const blogPosts = [
   {
     id: 12,
     slug: 'roof-repair-vs-full-replacement-decision-matrix',
-    title: 'ROOF REPAIR VS. FULL REPLACEMENT: A DECISION MATRIX FOR HOMEOWNERS',
-    category: 'ROOF HEALTH',
+    title: 'ROOF REPAIR VS. REPLACEMENT: HOW TO MAKE THE RIGHT CALL',
+    category: 'Roof Costs & Decisions',
     readingTime: '7 min read',
     publishDate: 'August 20, 2026',
     isFeatured: false,
     image: aerialRoofImg,
-    imageAlt: 'Roof technician inspecting flashing around chimney and comparing localized repair vs total replacement scope',
-    excerpt: "How to objectively weigh the 50% repair cost rule, shingle age, brittle test results, and insurance claim thresholds.",
+    imageAlt: 'Residential roof surface evaluated for roof repair vs replacement in Calgary',
+    ctaLabel: 'Weigh your options',
+    excerpt: 'Deciding on roof repair vs replacement Calgary comes down to shingle flexibility, roof age, and whether leaks are isolated to one flashing detail or spread across slopes.',
     fullArticle: {
       heroSubtitle: "Is patching a leak throwing good money after bad, or can a targeted repair buy you another 5 to 7 years of dependable service?",
       keyTakeaways: [
@@ -567,14 +583,15 @@ export const blogPosts = [
   {
     id: 13,
     slug: 'how-roof-depreciation-works-in-property-insurance-settlements',
-    title: 'HOW ROOF DEPRECIATION WORKS IN PROPERTY INSURANCE SETTLEMENTS',
-    category: 'INSURANCE',
+    title: 'HOW ROOF DEPRECIATION WORKS IN ALBERTA INSURANCE CLAIMS',
+    category: 'Hail, Storms & Claims',
     readingTime: '7 min read',
     publishDate: 'August 14, 2026',
     isFeatured: false,
     image: residentialHomeImg,
-    imageAlt: 'Contractor and homeowner reviewing insurance adjusters Xactimate statement of loss depreciation breakdown',
-    excerpt: "Demystifying ACV versus RCV payouts, recoverable depreciation time limits, and certificate of completion paperwork.",
+    imageAlt: 'Calgary home inspected for hail damage roof claim and depreciation review',
+    ctaLabel: 'Understand claim payouts',
+    excerpt: 'Actual cash value and recoverable depreciation affect how payouts are structured on hail damage roof Calgary claims. Review the basics and confirm terms with your insurer.',
     fullArticle: {
       heroSubtitle: "Understanding how insurance adjusters calculate depreciation prevents thousands of dollars from being left on the table during storm restoration.",
       keyTakeaways: [
@@ -615,7 +632,9 @@ export function getFeaturedBlog() {
 }
 
 export function getBlogBySlug(slug) {
-  return blogPosts.find((p) => p.slug === slug || String(p.id) === slug);
+  return blogPosts.find(
+    (p) => p.slug === slug || p.legacySlug === slug || String(p.id) === slug
+  );
 }
 
 export function getRelatedBlogs(currentSlug, category, limit = 3) {
