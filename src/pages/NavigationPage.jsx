@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import TickerRibbon from '../components/TickerRibbon';
 
-export default function NavigationPage({ onOpenModal }) {
+export default function NavigationPage() {
   const mainPages = [
     { title: "Home Page", path: "/", icon: <Home size={20} />, desc: "Landing page with hail damage specials, reviews, before/after proof, and estimate form." },
     { title: "About Us", path: "/about", alias: "/about-us", icon: <Info size={20} />, desc: "Our 14-year history in Calgary, in-house team, COR™ safety, and GAF Master Elite credentials." },
@@ -205,14 +205,13 @@ export default function NavigationPage({ onOpenModal }) {
             <h3 className="nav-cta-title">Need a Custom Proposal for Your Roof?</h3>
             <p className="nav-cta-sub">Free 21-point on-site inspection, AI photo damage report, and guaranteed flat-rate quote.</p>
           </div>
-          <button 
-            type="button" 
-            onClick={() => onOpenModal('Navigation Page CTA')}
+          <Link 
+            to="/contact" 
             className="btn-orange"
           >
             <span>REQUEST FREE ESTIMATE</span>
             <ChevronRight size={18} />
-          </button>
+          </Link>
         </div>
 
       </div>

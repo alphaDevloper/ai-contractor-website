@@ -1,8 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { MapPin, ChevronRight } from 'lucide-react';
 import { serviceAreaContent } from '../data/homepageData';
 
-export default function ServiceArea({ onOpenModal }) {
+export default function ServiceArea() {
   const { eyebrow, heading, intro, ctaLabel, mapCaption, cities } = serviceAreaContent;
 
   return (
@@ -36,14 +37,13 @@ export default function ServiceArea({ onOpenModal }) {
             </div>
 
             <div className="serving-cta-wrap">
-              <button 
-                type="button" 
-                onClick={() => onOpenModal('Service Area CTA')} 
+              <Link 
+                to="/contact" 
                 className="btn-orange"
               >
                 <span>{ctaLabel}</span>
                 <ChevronRight size={20} />
-              </button>
+              </Link>
             </div>
           </div>
 

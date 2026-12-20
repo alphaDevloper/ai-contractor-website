@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 // Layout & Global Components
@@ -6,7 +6,6 @@ import TopBar from './components/TopBar';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import MobileStickyBar from './components/MobileStickyBar';
-import LeadModal from './components/LeadModal';
 import ScrollToTop from './components/ScrollToTop';
 import ScrollToTopButton from './components/ScrollToTopButton';
 
@@ -24,18 +23,6 @@ import BlogDetailPage from './pages/BlogDetailPage';
 import ContactPage from './pages/ContactPage';
 
 export default function App() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalTrigger, setModalTrigger] = useState('Global CTA');
-
-  const handleOpenModal = (triggerSource = 'Global CTA') => {
-    setModalTrigger(triggerSource);
-    setModalOpen(true);
-  };
-
-  const handleCloseModal = () => {
-    setModalOpen(false);
-  };
-
   return (
     <BrowserRouter>
       <div className="app-layout">
@@ -43,49 +30,47 @@ export default function App() {
         <ScrollToTop />
 
         {/* Top Announcement Bar */}
-        <TopBar onOpenModal={handleOpenModal} />
+        <TopBar />
 
         {/* Main Navbar */}
-        <Header onOpenModal={handleOpenModal} />
+        <Header />
 
         {/* Central Application Routes */}
         <main>
           <Routes>
             {/* Home */}
-            <Route path="/" element={<HomePage onOpenModal={handleOpenModal} />} />
+            <Route path="/" element={<HomePage />} />
 
             {/* About */}
-            <Route path="/about" element={<AboutPage onOpenModal={handleOpenModal} />} />
-            <Route path="/about-us" element={<AboutPage onOpenModal={handleOpenModal} />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/about-us" element={<AboutPage />} />
 
             {/* Services Hub & Detail Pages */}
-            <Route path="/services" element={<ServicesPage onOpenModal={handleOpenModal} />} />
-            <Route path="/services/:serviceId" element={<ServiceDetailPage onOpenModal={handleOpenModal} />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
 
             {/* Gallery & Portfolio */}
-            <Route path="/gallery" element={<GalleryPage onOpenModal={handleOpenModal} />} />
-            <Route path="/our-work" element={<GalleryPage onOpenModal={handleOpenModal} />} />
-            <Route path="/portfolio" element={<GalleryPage onOpenModal={handleOpenModal} />} />
-            <Route path="/case-studies" element={<GalleryPage onOpenModal={handleOpenModal} />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/our-work" element={<GalleryPage />} />
+            <Route path="/portfolio" element={<GalleryPage />} />
+            <Route path="/case-studies" element={<GalleryPage />} />
 
             {/* Service Areas */}
-            <Route path="/service-areas" element={<ServiceAreasPage onOpenModal={handleOpenModal} />} />
-            <Route path="/service-areas/:areaSlug" element={<ServiceAreaDetailPage onOpenModal={handleOpenModal} />} />
+            <Route path="/service-areas" element={<ServiceAreasPage />} />
+            <Route path="/service-areas/:areaSlug" element={<ServiceAreaDetailPage />} />
 
             {/* Blog & Articles */}
-            <Route path="/blog" element={<BlogPage onOpenModal={handleOpenModal} />} />
-            <Route path="/blogs" element={<BlogPage onOpenModal={handleOpenModal} />} />
-            <Route path="/blog/:slug" element={<BlogDetailPage onOpenModal={handleOpenModal} />} />
-            <Route path="/blogs/:slug" element={<BlogDetailPage onOpenModal={handleOpenModal} />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogDetailPage />} />
 
             {/* Contact */}
-            <Route path="/contact" element={<ContactPage onOpenModal={handleOpenModal} />} />
-            <Route path="/contact-us" element={<ContactPage onOpenModal={handleOpenModal} />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/contact-us" element={<ContactPage />} />
 
             {/* Sitemap & Navigation Directory */}
-            <Route path="/navigation" element={<NavigationPage onOpenModal={handleOpenModal} />} />
-            <Route path="/nav" element={<NavigationPage onOpenModal={handleOpenModal} />} />
-            <Route path="/sitemap" element={<NavigationPage onOpenModal={handleOpenModal} />} />
+            <Route path="/navigation" element={<NavigationPage />} />
+            <Route path="/nav" element={<NavigationPage />} />
+            <Route path="/sitemap" element={<NavigationPage />} />
 
             {/* Redirects */}
             <Route path="/financing" element={<Navigate to="/#financing" replace />} />
@@ -97,20 +82,13 @@ export default function App() {
         </main>
 
         {/* Footer */}
-        <Footer onOpenModal={handleOpenModal} />
+        <Footer />
 
         {/* Mobile Sticky Bar */}
-        <MobileStickyBar onOpenModal={handleOpenModal} />
+        <MobileStickyBar />
 
         {/* Floating Scroll to Top */}
         <ScrollToTopButton />
-
-        {/* Quick Estimate Modal */}
-        <LeadModal 
-          isOpen={modalOpen} 
-          onClose={handleCloseModal} 
-          triggerSource={modalTrigger}
-        />
       </div>
     </BrowserRouter>
   );

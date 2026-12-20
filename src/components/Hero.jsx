@@ -3,7 +3,7 @@ import { Star, CheckCircle, ChevronRight, ShieldCheck, Zap } from 'lucide-react'
 import Herobg from "../assets/hero-bg.webp";
 import { heroContent } from '../data/homepageData';
 
-export default function Hero({ onOpenModal }) {
+export default function Hero() {
   const { eyebrow, headline, ratingText, ratingCount, checks, formCard } = heroContent;
   const [formData, setFormData] = useState({
     firstName: '',

@@ -5,7 +5,7 @@ import { servicesShowcase } from '../data/servicesData';
 import { serviceAreaDropdownList } from '../data/serviceAreasData';
 import logo from '../assets/logo.png';
 
-export default function Header({ onOpenModal }) {
+export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -275,14 +275,14 @@ export default function Header({ onOpenModal }) {
             <span>+1 333 456789</span>
           </a>
 
-          <button 
-            type="button" 
-            onClick={() => onOpenModal('Header Estimate CTA')} 
+          <Link 
+            to="/contact" 
+            onClick={closeMenu} 
             className="btn-orange header-cta-btn"
           >
             <span>GET AN ESTIMATE</span>
             <ChevronRight size={18} />
-          </button>
+          </Link>
 
           <button 
             type="button" 
@@ -433,15 +433,15 @@ export default function Header({ onOpenModal }) {
               <Phone size={18} />
               <span>Call +1 333 456789</span>
             </a>
-            <button 
-              type="button" 
-              onClick={() => { closeMenu(); onOpenModal('Mobile Drawer CTA'); }} 
+            <Link 
+              to="/contact" 
+              onClick={closeMenu} 
               className="btn-orange"
               style={{ width: '100%' }}
             >
               <span>GET AN ESTIMATE</span>
               <ChevronRight size={18} />
-            </button>
+            </Link>
           </div>
         </div>
       )}

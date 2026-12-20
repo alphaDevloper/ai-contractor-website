@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Home, Hammer, Zap, Droplets, Layers, Building2, Sun, Search, FileText, ShieldCheck, ChevronRight } from 'lucide-react';
 import ServiceBg from "../assets/after_roof.jpg";
 import Logo from "../assets/logo.png";
@@ -17,7 +18,7 @@ const ICON_MAP = {
   ShieldCheck: <ShieldCheck size={20} />
 };
 
-export default function Services({ onOpenModal }) {
+export default function Services() {
   const { eyebrow, heading, intro, photoBadge, photoAlt, buttons } = servicesContent;
   const serviceButtons = buttons.map(btn => ({
     ...btn,
@@ -71,17 +72,16 @@ export default function Services({ onOpenModal }) {
             {/* The 2-Column Buttons Grid (Exactly as requested from reference) */}
             <div className="services-button-grid">
               {serviceButtons.map((btn, idx) => (
-                <button
+                <Link
                   key={idx}
-                  type="button"
-                  onClick={() => onOpenModal(`Service: ${btn.name}`)}
+                  to="/contact"
                   className="service-btn"
                   title={`Request free estimate for ${btn.name}`}
                 >
                   <span className="service-btn-icon">{btn.icon}</span>
                   <span className="service-btn-text">{btn.name}</span>
                   <ChevronRight size={16} className="service-btn-arrow" />
-                </button>
+                </Link>
               ))}
             </div>
 

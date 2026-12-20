@@ -29,7 +29,7 @@ import {
 } from '../data/servicesData';
 import logoImg from '../assets/logo.png';
 
-export default function ServicesPage({ onOpenModal }) {
+export default function ServicesPage() {
   const location = useLocation();
 
   // Handle Hash Anchoring on mount or location change
@@ -257,13 +257,12 @@ export default function ServicesPage({ onOpenModal }) {
                         <ChevronRight size={16} />
                       </Link>
 
-                      <button 
-                        type="button" 
+                      <Link 
+                        to="/contact"
                         className="btn-outline-orange showcase-btn-outline"
-                        onClick={() => onOpenModal(`Estimate: ${service.title}`)}
                       >
                         <span>{service.secondaryCtaText}</span>
-                      </button>
+                      </Link>
                     </div>
                   </div>
 

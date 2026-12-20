@@ -1,7 +1,7 @@
 import React from 'react';
 import { Phone, ShieldCheck, Zap, AlertCircle } from 'lucide-react';
 
-export default function TopBar({ onOpenModal }) {
+export default function TopBar() {
   return (
     <div className="top-bar">
       <div className="container-wide top-bar-inner">

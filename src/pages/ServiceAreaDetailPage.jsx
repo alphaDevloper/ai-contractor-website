@@ -17,7 +17,7 @@ import { servicesShowcase } from '../data/servicesData';
 import TickerRibbon from '../components/TickerRibbon';
 import logoImg from '../assets/logo.png';
 
-export default function ServiceAreaDetailPage({ onOpenModal }) {
+export default function ServiceAreaDetailPage() {
   const { areaSlug } = useParams();
   
   // Dynamically load service area data
@@ -96,14 +96,13 @@ export default function ServiceAreaDetailPage({ onOpenModal }) {
           </p>
 
           <div className="area-detail-hero-actions">
-            <button 
-              type="button" 
+            <Link 
+              to="/contact" 
               className="btn-orange area-hero-btn-primary"
-              onClick={() => onOpenModal(`Service Area: ${area.fullName} Hero Free Inspection`)}
             >
               <span>GET FREE INSPECTION</span>
               <ArrowRight size={18} />
-            </button>
+            </Link>
 
             <a href="tel:4039184444" className="btn-hero-phone">
               <Phone size={17} className="hero-phone-icon" />

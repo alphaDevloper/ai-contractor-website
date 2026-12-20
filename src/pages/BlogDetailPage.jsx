@@ -14,7 +14,7 @@ import FinalCTA from '../components/FinalCTA';
 import TickerRibbon from '../components/TickerRibbon';
 import heroBg from '../assets/about_residential_home.jpg';
 
-export default function BlogDetailPage({ onOpenModal }) {
+export default function BlogDetailPage() {
   const { slug } = useParams();
   const [copied, setCopied] = useState(false);
 
@@ -209,15 +209,14 @@ export default function BlogDetailPage({ onOpenModal }) {
                 <p>
                   Schedule an unhurried, comprehensive photo inspection and transparent quote with our certified in-house crew.
                 </p>
-                <button 
-                  type="button" 
-                  onClick={() => onOpenModal(`Blog Sidebar Estimate: ${post.title}`)} 
+                <Link 
+                  to="/contact" 
                   className="btn-orange"
                   style={{ width: '100%' }}
                 >
                   <span>GET FREE ESTIMATE</span>
                   <ChevronRight size={18} />
-                </button>
+                </Link>
               </div>
 
               {/* Card 2: Call Us Directly Card */}
@@ -308,7 +307,7 @@ export default function BlogDetailPage({ onOpenModal }) {
       {/* ========================================================================= */}
       {/* 5. BOTTOM ESTIMATE SECTION & TICKER (SHARED REUSABLE COMPONENTS)           */}
       {/* ========================================================================= */}
-      <FinalCTA onOpenModal={onOpenModal} />
+      <FinalCTA />
       <TickerRibbon dark={true} />
 
     </div>

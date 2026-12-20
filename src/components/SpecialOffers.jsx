@@ -1,8 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Gift, Percent, ShieldCheck, ChevronRight } from 'lucide-react';
 import { specialOffersContent } from '../data/homepageData';
 
-export default function SpecialOffers({ onOpenModal }) {
+export default function SpecialOffers() {
   const { eyebrow, heading, subtitle, offerCard } = specialOffersContent;
   return (
     <section className="section-padding offers-clean-section" id="special-offers">
@@ -36,14 +37,13 @@ export default function SpecialOffers({ onOpenModal }) {
           </p>
 
           <div className="center-offer-btn-wrap">
-            <button 
-              type="button" 
-              onClick={() => onOpenModal('Special Offers Center CTA')} 
+            <Link 
+              to="/contact" 
               className="btn-orange"
             >
               <span>{offerCard.ctaLabel}</span>
               <ChevronRight size={20} />
-            </button>
+            </Link>
           </div>
         </div>
 

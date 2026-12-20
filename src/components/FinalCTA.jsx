@@ -4,7 +4,6 @@ import Logo from "../assets/logo.png";
 import { finalCtaContent } from '../data/homepageData';
 
 export default function FinalCTA({
-  onOpenModal,
   customEyebrow,
   customHeading,
   customDesc,

@@ -18,7 +18,7 @@ import {
 import { getServiceDetail, servicesShowcase } from '../data/servicesData';
 import logoImg from '../assets/logo.png';
 
-export default function ServiceDetailPage({ onOpenModal }) {
+export default function ServiceDetailPage() {
   const { serviceId } = useParams();
   const navigate = useNavigate();
 
@@ -156,14 +156,13 @@ export default function ServiceDetailPage({ onOpenModal }) {
 
           {/* Dual Action CTAs */}
           <div className="detail-hero-actions">
-            <button 
-              type="button" 
+            <Link 
+              to="/contact" 
               className="btn-orange detail-hero-btn-primary"
-              onClick={() => onOpenModal(`Service Detail: ${service.title}`)}
             >
               <span>GET FREE INSPECTION</span>
               <ArrowRight size={18} />
-            </button>
+            </Link>
 
             <a href="tel:4039184444" className="btn-hero-phone">
               <Phone size={17} className="btn-phone-icon" />

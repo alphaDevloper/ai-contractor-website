@@ -1,8 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Star, ChevronRight } from 'lucide-react';
 import { socialProofContent } from '../data/homepageData';
 
-export default function SocialProof({ onOpenModal }) {
+export default function SocialProof() {
   const { eyebrow, heading, subtitle, ctaLabel, reviews } = socialProofContent;
 
   return (
@@ -69,14 +70,13 @@ export default function SocialProof({ onOpenModal }) {
 
         {/* Action Button Below */}
         <div className="reviews-bottom-action">
-          <button 
-            type="button" 
-            onClick={() => onOpenModal('Reviews Section CTA')} 
+          <Link 
+            to="/contact" 
             className="btn-orange-outline"
           >
             <span>{ctaLabel}</span>
             <ChevronRight size={18} />
-          </button>
+          </Link>
         </div>
 
       </div>

@@ -5,7 +5,7 @@ import Roof from "../assets/after_roof.jpg";
 import Gutter from "../assets/service_gutters.jpg";
 import { projectProofContent } from '../data/homepageData';
 
-export default function ProjectProof({ onOpenModal }) {
+export default function ProjectProof() {
   const [sliderPos, setSliderPos] = useState(50);
   const [activeProject, setActiveProject] = useState(0);
 

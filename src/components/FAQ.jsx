@@ -3,7 +3,7 @@ import { Plus, X } from 'lucide-react';
 import Logo from '../assets/logo.png';
 import { faqContent } from '../data/homepageData';
 
-export default function FAQ({ onOpenModal }) {
+export default function FAQ() {
   const [openIdx, setOpenIdx] = useState(0);
   const { eyebrow, heading, faqs } = faqContent;
 

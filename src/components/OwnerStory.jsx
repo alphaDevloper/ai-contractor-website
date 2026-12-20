@@ -1,9 +1,10 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Award, ShieldCheck, ChevronRight } from 'lucide-react';
 import OwnerImg from "../assets/owner.webp";
 import { ownerStoryContent } from '../data/homepageData';
 
-export default function OwnerStory({ onOpenModal }) {
+export default function OwnerStory() {
   const { eyebrow, heading, leadText, bodyText, ctaLabel, floatingBadge, metrics } = ownerStoryContent;
   return (
     <section className="section-padding owner-section" id="owner">
@@ -35,14 +36,13 @@ export default function OwnerStory({ onOpenModal }) {
               {bodyText}
             </p>
 
-            <button 
-              type="button" 
-              onClick={() => onOpenModal('Owner Story CTA')} 
+            <Link 
+              to="/contact" 
               className="btn-orange-outline owner-story-btn"
             >
               <span>{ctaLabel}</span>
               <ChevronRight size={18} />
-            </button>
+            </Link>
           </div>
 
           {/* Right: Nolan Photo with Floating Dark Badge */}

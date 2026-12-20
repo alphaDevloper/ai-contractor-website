@@ -5,7 +5,7 @@ import { galleryHero, galleryCategories, galleryProjects, galleryCta } from '../
 import TickerRibbon from '../components/TickerRibbon';
 import logoImg from '../assets/logo.png';
 
-export default function GalleryPage({ onOpenModal }) {
+export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState(galleryCategories[0] || 'All Projects');
 
   useEffect(() => {

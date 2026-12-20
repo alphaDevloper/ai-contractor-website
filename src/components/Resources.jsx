@@ -8,7 +8,7 @@ import { resourcesContent } from '../data/homepageData';
 
 const TIP_IMAGES = [Hero, HailBefore, Roof];
 
-export default function Resources({ onOpenModal }) {
+export default function Resources() {
   const { eyebrow, heading, subtitle, viewAllLabel, tips } = resourcesContent;
   const tipsWithImages = tips.map((t, i) => ({ ...t, img: TIP_IMAGES[i] }));
 

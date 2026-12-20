@@ -7,7 +7,7 @@ import heroBg from '../assets/about_residential_home.jpg';
 
 const POSTS_PER_PAGE = 6;
 
-export default function BlogPage({ onOpenModal }) {
+export default function BlogPage() {
   const [selectedCategory, setSelectedCategory] = useState('All Posts');
   const [currentPage, setCurrentPage] = useState(1);
   const gridTopRef = useRef(null);
@@ -250,7 +250,6 @@ export default function BlogPage({ onOpenModal }) {
       {/* 6. BOTTOM ESTIMATE SECTION & TICKER (SHARED REUSABLE COMPONENTS)           */}
       {/* ========================================================================= */}
       <FinalCTA
-        onOpenModal={onOpenModal}
         customEyebrow="FREE ROOF INSPECTION"
         customHeading="NOT SURE WHAT YOUR ROOF NEEDS?"
         customDesc="Book a free roof inspection in Calgary and get a written report."

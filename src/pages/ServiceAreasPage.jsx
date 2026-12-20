@@ -23,7 +23,7 @@ import { servicesShowcase } from '../data/servicesData';
 import TickerRibbon from '../components/TickerRibbon';
 import logoImg from '../assets/logo.png';
 
-export default function ServiceAreasPage({ onOpenModal }) {
+export default function ServiceAreasPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -230,13 +230,12 @@ export default function ServiceAreasPage({ onOpenModal }) {
             </p>
 
             <div className="mid-banner-actions">
-              <button 
-                type="button" 
+              <Link 
+                to="/contact" 
                 className="btn-orange mid-banner-btn-primary"
-                onClick={() => onOpenModal('Service Areas Banner CTA')}
               >
                 <span>{serviceAreaMidBanner.primaryCtaText}</span>
-              </button>
+              </Link>
 
               <a href={`tel:${serviceAreaMidBanner.phone.replace(/[^0-9]/g, '')}`} className="btn-banner-phone">
                 <Phone size={17} className="banner-phone-icon" />

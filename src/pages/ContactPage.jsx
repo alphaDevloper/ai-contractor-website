@@ -50,7 +50,7 @@ function ContactMarquee() {
 /* ==========================================================================
    CONTACT PAGE COMPONENT
    ========================================================================== */
-export default function ContactPage({ onOpenModal }) {
+export default function ContactPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
     document.title = "Contact Calgary Roofing Contractor | AeroDome Roofing";

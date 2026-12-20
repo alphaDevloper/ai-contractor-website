@@ -3,7 +3,7 @@ import { Phone, Mail, MapPin, ChevronRight, Compass } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '../assets/logo.png';
 
-export default function Footer({ onOpenModal }) {
+export default function Footer() {
   const location = useLocation();
 
   const handleSectionClick = (sectionId) => {
@@ -107,14 +107,13 @@ export default function Footer({ onOpenModal }) {
               </div>
             </div>
 
-            <button 
-              type="button" 
-              onClick={() => onOpenModal('Footer CTA')} 
+            <Link 
+              to="/contact" 
               className="btn-orange footer-cta-btn"
             >
               <span>GET AN ESTIMATE</span>
               <ChevronRight size={18} />
-            </button>
+            </Link>
           </div>
 
         </div>

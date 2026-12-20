@@ -12,7 +12,7 @@ const ICON_MAP = {
   CheckCircle2: <CheckCircle2 size={20} />
 };
 
-export default function WhyChooseUs({ onOpenModal }) {
+export default function WhyChooseUs() {
   const { eyebrow, heading, intro, photoAlt, photoTag, points } = whyChooseUsContent;
   const mappedPoints = points.map(p => ({
     ...p,

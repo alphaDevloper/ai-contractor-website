@@ -109,7 +109,7 @@ function AeroDomeMarquee() {
    MAIN ABOUT PAGE COMPONENT
    ========================================================================== */
 
-export default function AboutPage({ onOpenModal }) {
+export default function AboutPage() {
   // Lead form state for the bottom CTA card
   const [formData, setFormData] = useState({
     firstName: '',
@@ -250,13 +250,12 @@ export default function AboutPage({ onOpenModal }) {
               </p>
 
               <div className="about-origin-btns">
-                <button 
-                  type="button" 
-                  onClick={() => onOpenModal('About Page: Origin Estimate')}
+                <Link 
+                  to="/contact" 
                   className="about-btn-orange"
                 >
                   {aboutOrigin.primaryBtn}
-                </button>
+                </Link>
                 <Link to="/gallery" className="about-btn-outline">
                   {aboutOrigin.secondaryBtn}
                 </Link>
@@ -326,14 +325,13 @@ export default function AboutPage({ onOpenModal }) {
                 {aboutFounder.paragraphTwo}
               </p>
 
-              <button 
-                type="button" 
-                onClick={() => onOpenModal('About Page: Founder Inquiry')}
+              <Link 
+                to="/contact" 
                 className="about-founder-btn"
               >
                 <span>{aboutFounder.ctaBtn}</span>
                 <ArrowRight size={16} />
-              </button>
+              </Link>
             </div>
 
           </div>

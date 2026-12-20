@@ -1,9 +1,10 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import Roof from "../assets/after_roof.jpg";
 import { processContent } from '../data/homepageData';
 
-export default function Process({ onOpenModal }) {
+export default function Process() {
   const { eyebrow, heading, intro, photoBadge, photoAlt, ctaLabel, steps } = processContent;
 
   return (
@@ -57,14 +58,13 @@ export default function Process({ onOpenModal }) {
 
             {/* Orange Action Button */}
             <div className="process-btn-row">
-              <button 
-                type="button" 
-                onClick={() => onOpenModal('Process CTA')} 
+              <Link 
+                to="/contact" 
                 className="btn-orange"
               >
                 <span>{ctaLabel}</span>
                 <ChevronRight size={20} />
-              </button>
+              </Link>
             </div>
 
           </div>
