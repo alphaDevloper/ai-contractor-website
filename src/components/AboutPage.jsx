@@ -109,6 +109,56 @@ function AeroDomeMarquee() {
    MAIN ABOUT PAGE COMPONENT
    ========================================================================== */
 
+const ABOUT_PAGE_TITLE = "About Us | Calgary Roofing Contractor | AeroDome";
+const ABOUT_PAGE_DESCRIPTION =
+  "Meet AeroDome Roofing, a licensed Calgary roofing company founded in 2011. COR certified, BBB accredited, 10-yr warranty. Book a free roof inspection.";
+const ABOUT_OG_TITLE = "About AeroDome Roofing | Calgary Roofing Team Since 2011";
+const ABOUT_CANONICAL_URL = "https://aerodome-roofing.vercel.app/about";
+const ABOUT_OG_IMAGE_URL = "https://aerodome-roofing.vercel.app/about_residential_home.jpg";
+const ABOUT_OG_IMAGE_ALT =
+  "Residential home with completed architectural shingle roof in Calgary, Alberta";
+
+const aboutPageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://aerodome-roofing.vercel.app/about#webpage",
+      url: ABOUT_CANONICAL_URL,
+      name: ABOUT_PAGE_TITLE,
+      description: ABOUT_PAGE_DESCRIPTION,
+      about: {
+        "@id": "https://aerodome-roofing.vercel.app/#business"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://aerodome-roofing.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "About",
+          item: ABOUT_CANONICAL_URL
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      name: "Nolan Thrace",
+      jobTitle: "Founder",
+      worksFor: {
+        "@id": "https://aerodome-roofing.vercel.app/#business"
+      }
+    }
+  ]
+};
+
 export default function AboutPage() {
   // Lead form state for the bottom CTA card
   const [formData, setFormData] = useState({
@@ -123,6 +173,20 @@ export default function AboutPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    // Temporarily detach static Home <head> tags so React 19 native meta tags produce zero duplicates
+    const staticHomeNodes = Array.from(
+      document.head.querySelectorAll('[data-static-home="true"]')
+    );
+    staticHomeNodes.forEach((node) => node.remove());
+
+    return () => {
+      staticHomeNodes.forEach((node) => {
+        if (!document.head.contains(node)) {
+          document.head.appendChild(node);
+        }
+      });
+    };
   }, []);
 
   const handleFormSubmit = (e) => {
@@ -133,6 +197,35 @@ export default function AboutPage() {
 
   return (
     <div className="about-exact-page">
+      {/* Native React 19 Document Metadata */}
+      <title>{ABOUT_PAGE_TITLE}</title>
+      <meta name="description" content={ABOUT_PAGE_DESCRIPTION} />
+      <link rel="canonical" href={ABOUT_CANONICAL_URL} />
+      <meta name="robots" content="index, follow" />
+
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="AeroDome Roofing" />
+      <meta property="og:locale" content="en_CA" />
+      <meta property="og:url" content={ABOUT_CANONICAL_URL} />
+      <meta property="og:title" content={ABOUT_OG_TITLE} />
+      <meta property="og:description" content={ABOUT_PAGE_DESCRIPTION} />
+      <meta property="og:image" content={ABOUT_OG_IMAGE_URL} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={ABOUT_OG_IMAGE_ALT} />
+
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={ABOUT_OG_TITLE} />
+      <meta name="twitter:description" content={ABOUT_PAGE_DESCRIPTION} />
+      <meta name="twitter:image" content={ABOUT_OG_IMAGE_URL} />
+      <meta name="twitter:image:alt" content={ABOUT_OG_IMAGE_ALT} />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(aboutPageSchema).replace(/</g, '\\u003c')
+        }}
+      />
 
       {/* =================================================================== */}
       {/* 1. HERO SECTION                                                     */}
