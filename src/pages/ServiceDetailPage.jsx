@@ -15,7 +15,7 @@ import {
   CheckCircle2,
   AlertCircle
 } from 'lucide-react';
-import { getServiceDetail, servicesShowcase } from '../data/servicesData';
+import { getServiceDetail, servicesShowcase, SITE_DOMAIN } from '../data/servicesData';
 import logoImg from '../assets/logo.png';
 
 export default function ServiceDetailPage() {
@@ -25,14 +25,32 @@ export default function ServiceDetailPage() {
   // Load dynamic service data safely memoized
   const service = useMemo(() => getServiceDetail(serviceId), [serviceId]);
 
+  // Detach static Home <head> tags while ServiceDetailPage is mounted to prevent duplicates
+  useEffect(() => {
+    const staticHomeNodes = Array.from(
+      document.head.querySelectorAll('[data-static-home="true"]')
+    );
+    staticHomeNodes.forEach((node) => node.remove());
+
+    return () => {
+      staticHomeNodes.forEach((node) => {
+        if (!document.head.contains(node)) {
+          document.head.appendChild(node);
+        }
+      });
+    };
+  }, []);
+
   // Scroll to top and set page title when serviceId changes
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
 
-    if (service && service.title) {
-      document.title = `${service.title} | AeroDome Roofing Calgary`;
+    if (service && service.seo?.title) {
+      document.title = service.seo.title;
+    } else if (!service) {
+      document.title = 'Service Not Found | AeroDome Roofing';
     }
   }, [serviceId, service]);
 
@@ -82,10 +100,12 @@ export default function ServiceDetailPage() {
     }
   };
 
-  // If service not found, provide graceful fallback
+  // If service not found, provide graceful fallback with noindex
   if (!service) {
     return (
       <div className="service-not-found-page">
+        <title>Service Not Found | AeroDome Roofing</title>
+        <meta name="robots" content="noindex, follow" />
         <div className="container text-center">
           <AlertCircle size={56} className="not-found-icon" />
           <h1 className="not-found-title">SERVICE NOT FOUND</h1>
@@ -107,6 +127,93 @@ export default function ServiceDetailPage() {
     );
   }
 
+  // Enforce per-slug SEO metadata with no silent default fallback
+  const seo = service.seo;
+  const requiredSeoFields = [
+    'slug',
+    'serviceName',
+    'serviceType',
+    'primaryKeyword',
+    'title',
+    'description',
+    'ogTitle',
+    'ogDescription',
+    'ogImage',
+    'ogImageAlt',
+    'areaServed',
+    'lastModified'
+  ];
+  if (!seo || requiredSeoFields.some((field) => !seo[field] || (Array.isArray(seo[field]) && seo[field].length === 0))) {
+    throw new Error(`Missing required SEO metadata for service slug "${service.id}".`);
+  }
+
+  const canonicalUrl = `${SITE_DOMAIN}/services/${seo.slug}`;
+  const ogImageUrl = seo.ogImage.startsWith('http')
+    ? seo.ogImage
+    : `${SITE_DOMAIN}${seo.ogImage}`;
+
+  const schemaGraph = [
+    {
+      "@type": "Service",
+      "@id": `${canonicalUrl}#service`,
+      name: seo.serviceName,
+      serviceType: seo.serviceType,
+      description: seo.description,
+      url: canonicalUrl,
+      image: ogImageUrl,
+      provider: {
+        "@id": `${SITE_DOMAIN}/#business`
+      },
+      areaServed: seo.areaServed.map((place) => ({
+        "@type": "City",
+        name: place
+      }))
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE_DOMAIN}/`
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Services",
+          item: `${SITE_DOMAIN}/services`
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: seo.serviceName,
+          item: canonicalUrl
+        }
+      ]
+    }
+  ];
+
+  if (service.faqs && service.faqs.length > 0) {
+    schemaGraph.push({
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      mainEntity: service.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.a
+        }
+      }))
+    });
+  }
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@graph": schemaGraph
+  };
+
   // Get related service objects
   const relatedServiceObjects = (service.relatedServices || [])
     .map(relId => servicesShowcase.find(s => s.id === relId))
@@ -114,6 +221,37 @@ export default function ServiceDetailPage() {
 
   return (
     <div className="service-detail-wrapper">
+      <title>{seo.title}</title>
+      <meta name="description" content={seo.description} />
+      <link rel="canonical" href={canonicalUrl} />
+      <meta name="robots" content="index, follow" />
+
+      {/* Open Graph */}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="AeroDome Roofing" />
+      <meta property="og:locale" content="en_CA" />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:title" content={seo.ogTitle} />
+      <meta property="og:description" content={seo.ogDescription} />
+      <meta property="og:image" content={ogImageUrl} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={seo.ogImageAlt} />
+
+      {/* Twitter Card */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={seo.ogTitle} />
+      <meta name="twitter:description" content={seo.ogDescription} />
+      <meta name="twitter:image" content={ogImageUrl} />
+      <meta name="twitter:image:alt" content={seo.ogImageAlt} />
+
+      {/* Structured Data (JSON-LD) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c')
+        }}
+      />
       
       {/* ========================================================================= */}
       {/* 1. HERO SECTION WITH BREADCRUMBS, HEADLINE & DUAL CTAS                   */}

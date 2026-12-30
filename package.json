@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "validate:seo": "node scripts/validate-seo.mjs",
+    "prebuild": "node scripts/validate-seo.mjs",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"

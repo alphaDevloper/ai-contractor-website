@@ -34,10 +34,10 @@ export default function ScrollToTop() {
     } else if (pathname.startsWith('/services/')) {
       const serviceId = pathname.replace('/services/', '');
       const service = getServiceDetail(serviceId);
-      if (service && service.title) {
-        document.title = `${service.title} | AeroDome Roofing Calgary`;
+      if (service && service.seo?.title) {
+        document.title = service.seo.title;
       } else {
-        document.title = "Roofing Services | AeroDome Roofing Calgary";
+        document.title = "Service Not Found | AeroDome Roofing";
       }
     } else if (
       pathname === '/gallery' ||

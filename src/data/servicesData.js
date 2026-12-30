@@ -24,6 +24,26 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // 1. HERO SECTION
 // ─────────────────────────────────────────────────────────────────────────────
+export const SITE_DOMAIN = "https://aerodome-roofing.vercel.app";
+
+export const CONFIRMED_SERVICE_AREAS = [
+  "Calgary",
+  "NW Calgary",
+  "NE Calgary",
+  "SW Calgary",
+  "SE Calgary",
+  "Airdrie",
+  "Cochrane",
+  "Chestermere",
+  "Okotoks",
+  "Strathmore",
+  "High River",
+  "Crossfield",
+  "Carstairs",
+  "Didsbury",
+  "Nanton"
+];
+
 export const servicesHero = {
   breadcrumb: "HOME > SERVICES",
   eyebrow: "CALGARY'S LICENSED ROOFING CONTRACTOR",
@@ -71,6 +91,22 @@ export const servicesShowcase = [
   // ─── RESIDENTIAL ROOFING ───────────────────────────────────────────────────
   {
     id: "residential-roofing",
+    seo: {
+      slug: "residential-roofing",
+      serviceName: "Residential Roofing",
+      serviceType: "Residential roofing",
+      primaryKeyword: "residential roofing calgary",
+      title: "Residential Roofing Calgary | In-House Crew | AeroDome",
+      description:
+        "Residential roofing in Calgary for home roof repair, replacement, and new installation. Licensed in-house crew, 10-yr warranty. Book a free inspection.",
+      ogTitle: "Residential Roofing Calgary — Local In-House Roofers | AeroDome",
+      ogDescription:
+        "Residential roofing in Calgary for home roof repair, replacement, and new installation. Licensed in-house crew, 10-yr warranty. Book a free inspection.",
+      ogImage: "/about_residential_home.jpg",
+      ogImageAlt: "Completed architectural shingle roof on a residential Calgary home",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "RESIDENTIAL ROOFING",
     eyebrow: "LICENSED ROOFING CONTRACTOR CALGARY",
     title: "RESIDENTIAL ROOFING",
@@ -157,6 +193,22 @@ export const servicesShowcase = [
   // ─── ROOF REPAIR ───────────────────────────────────────────────────────────
   {
     id: "roof-repair",
+    seo: {
+      slug: "roof-repair",
+      serviceName: "Roof Repair",
+      serviceType: "Roof repair",
+      primaryKeyword: "roof repair calgary",
+      title: "Roof Repair Calgary | Leaks & Shingle Fixes | AeroDome",
+      description:
+        "Targeted roof repair in Calgary for active leaks, missing shingles, damaged flashing, and roof valleys. Honest diagnostics and written estimates.",
+      ogTitle: "Roof Repair Calgary — Leak & Flashing Diagnostics | AeroDome",
+      ogDescription:
+        "Targeted roof repair in Calgary for active leaks, missing shingles, damaged flashing, and roof valleys. Honest diagnostics and written estimates.",
+      ogImage: "/images/before_hail.jpg",
+      ogImageAlt: "Damaged asphalt roof shingles inspected for roof repair in Calgary",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "ROOF REPAIR",
     eyebrow: "EMERGENCY & SAME DAY ROOF REPAIR CALGARY",
     title: "ROOF REPAIR",
@@ -243,6 +295,22 @@ export const servicesShowcase = [
   // ─── ROOF REPLACEMENT ──────────────────────────────────────────────────────
   {
     id: "roof-replacement",
+    seo: {
+      slug: "roof-replacement",
+      serviceName: "Roof Replacement",
+      serviceType: "Roof replacement",
+      primaryKeyword: "roof replacement calgary",
+      title: "Roof Replacement Calgary | Full Tear-Off & Quote | AeroDome",
+      description:
+        "Full roof replacement in Calgary with complete tear-off, deck check, ice and water shield, and Class 4 shingle options. Request a free quote today.",
+      ogTitle: "Roof Replacement Calgary — Complete Tear-Off Systems | AeroDome",
+      ogDescription:
+        "Full roof replacement in Calgary with complete tear-off, deck check, ice and water shield, and Class 4 shingle options. Request a free quote today.",
+      ogImage: "/images/after_roof.jpg",
+      ogImageAlt: "Newly completed architectural asphalt shingle roof replacement in Calgary",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "ROOF REPLACEMENT",
     eyebrow: "LICENSED ROOF REPLACEMENT CONTRACTOR CALGARY",
     title: "ROOF REPLACEMENT",
@@ -338,6 +406,22 @@ export const servicesShowcase = [
   // ─── METAL ROOFING ─────────────────────────────────────────────────────────
   {
     id: "metal-roofing",
+    seo: {
+      slug: "metal-roofing",
+      serviceName: "Metal Roofing",
+      serviceType: "Metal roofing",
+      primaryKeyword: "metal roofing calgary",
+      title: "Metal Roofing Calgary | Standing Seam & Steel | AeroDome",
+      description:
+        "Standing seam and steel shingle metal roofing in Calgary with concealed fasteners and snow-shedding panels. Request a free roof consultation today.",
+      ogTitle: "Metal Roofing Calgary — Standing Seam & Steel Panels | AeroDome",
+      ogDescription:
+        "Standing seam and steel shingle metal roofing in Calgary with concealed fasteners and snow-shedding panels. Request a free roof consultation today.",
+      ogImage: "/images/services_aerial_roof.jpg",
+      ogImageAlt: "Aerial view of residential roof installation in Calgary, Alberta",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "METAL ROOFING",
     eyebrow: "LICENSED METAL ROOFING CONTRACTOR CALGARY",
     title: "METAL ROOFING",
@@ -465,6 +549,22 @@ export const servicesShowcase = [
   // ─── WINDOW REPLACEMENT ────────────────────────────────────────────────────
   {
     id: "windows",
+    seo: {
+      slug: "windows",
+      serviceName: "Window Replacement",
+      serviceType: "Window replacement",
+      primaryKeyword: "window replacement calgary",
+      title: "Window Replacement Calgary | Triple-Pane Glass | AeroDome",
+      description:
+        "Window replacement in Calgary with triple-pane argon Low-E glass and vinyl or fiberglass frames. Hail claim documentation available. Free estimate.",
+      ogTitle: "Window Replacement Calgary — Triple-Pane Installations | AeroDome",
+      ogDescription:
+        "Window replacement in Calgary with triple-pane argon Low-E glass and vinyl or fiberglass frames. Hail claim documentation available. Free estimate.",
+      ogImage: "/images/service_windows.jpg",
+      ogImageAlt: "Energy-efficient exterior residential window replacement in Calgary",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "WINDOW REPLACEMENT",
     eyebrow: "ENERGY STAR® [[ENERGY STAR ZONE FOR CALGARY]] WINDOW INSTALLER CALGARY",
     title: "WINDOW REPLACEMENT",
@@ -584,6 +684,22 @@ export const servicesShowcase = [
   // ─── STORM DAMAGE RESTORATION ──────────────────────────────────────────────
   {
     id: "storm-damage",
+    seo: {
+      slug: "storm-damage",
+      serviceName: "Storm Damage Restoration",
+      serviceType: "Storm damage roof repair",
+      primaryKeyword: "storm damage roof repair calgary",
+      title: "Storm Damage Roof Repair Calgary | Wind & Ice | AeroDome",
+      description:
+        "Storm damage roof repair in Calgary for chinook wind lift, snow load, and ice dam damage. Free inspection and written scope report. Call AeroDome.",
+      ogTitle: "Storm Damage Roof Repair Calgary — Wind, Snow & Ice | AeroDome",
+      ogDescription:
+        "Storm damage roof repair in Calgary for chinook wind lift, snow load, and ice dam damage. Free inspection and written scope report. Call AeroDome.",
+      ogImage: "/images/after_roof.jpg",
+      ogImageAlt: "Restored residential roof following storm damage repair in Calgary",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "STORM DAMAGE",
     eyebrow: "FREE STORM DAMAGE ROOF INSPECTION CALGARY",
     title: "STORM DAMAGE RESTORATION",
@@ -677,6 +793,22 @@ export const servicesShowcase = [
   },
   {
     id: "hail-damage",
+    seo: {
+      slug: "hail-damage",
+      serviceName: "Hail Damage Roof Repair",
+      serviceType: "Hail damage roof repair",
+      primaryKeyword: "hail damage roof repair calgary",
+      title: "Hail Damage Roof Repair Calgary | Claim Support | AeroDome",
+      description:
+        "Hail damage roof repair in Calgary for hidden shingle bruising and granule loss. We help document damage for your claim. Book a free hail inspection.",
+      ogTitle: "Hail Damage Roof Repair Calgary — Free Inspection | AeroDome",
+      ogDescription:
+        "Hail damage roof repair in Calgary for hidden shingle bruising and granule loss. We help document damage for your claim. Book a free hail inspection.",
+      ogImage: "/images/before_hail.jpg",
+      ogImageAlt: "Hail-bruised asphalt shingles documented for roof repair in Calgary",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "HAIL DAMAGE ROOF REPAIR",
     eyebrow: "HAIL DAMAGE ROOF REPAIR CALGARY",
     title: "HAIL DAMAGE ROOF REPAIR",
@@ -796,6 +928,22 @@ export const servicesShowcase = [
   // ─── SIDING ───────────────────────────────────────────────────────────────
   {
     id: "siding",
+    seo: {
+      slug: "siding",
+      serviceName: "Siding Installation",
+      serviceType: "Siding installation",
+      primaryKeyword: "siding calgary",
+      title: "Siding Calgary | James Hardie & Exteriors | AeroDome",
+      description:
+        "Siding installation and replacement in Calgary with James Hardie fiber cement, vinyl, and steel cladding. Hail claim documentation. Free estimates.",
+      ogTitle: "Siding Installation Calgary — James Hardie Cladding | AeroDome",
+      ogDescription:
+        "Siding installation and replacement in Calgary with James Hardie fiber cement, vinyl, and steel cladding. Hail claim documentation. Free estimates.",
+      ogImage: "/images/services_siding_living.jpg",
+      ogImageAlt: "Residential James Hardie fiber cement siding installation in Calgary",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "JAMES HARDIE SIDING",
     eyebrow: "JAMES HARDIE SIDING CALGARY",
     title: "SIDING",
@@ -907,6 +1055,22 @@ export const servicesShowcase = [
   // ─── COMMERCIAL ROOFING ───────────────────────────────────────────────────
   {
     id: "commercial-roofing",
+    seo: {
+      slug: "commercial-roofing",
+      serviceName: "Commercial Roofing",
+      serviceType: "Commercial roofing",
+      primaryKeyword: "commercial roofing calgary",
+      title: "Commercial Roofing Calgary | Flat Roof Systems | AeroDome",
+      description:
+        "Commercial roofing in Calgary for TPO, EPDM, and SBS modified bitumen flat roofs. Infrared moisture scans, COR safety certified. Request a survey.",
+      ogTitle: "Commercial Roofing Calgary — TPO, EPDM & Flat Roofs | AeroDome",
+      ogDescription:
+        "Commercial roofing in Calgary for TPO, EPDM, and SBS modified bitumen flat roofs. Infrared moisture scans, COR safety certified. Request a survey.",
+      ogImage: "/images/service_crew.jpg",
+      ogImageAlt: "Commercial roofing crew inspecting flat roof installation in Calgary",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "COMMERCIAL ROOFING",
     eyebrow: "LICENSED COMMERCIAL ROOFING CONTRACTOR CALGARY",
     title: "COMMERCIAL ROOFING",
@@ -1022,6 +1186,22 @@ export const servicesShowcase = [
   // ─── GUTTERS & DOWNSPOUTS ─────────────────────────────────────────────────
   {
     id: "gutters",
+    seo: {
+      slug: "gutters",
+      serviceName: "Gutters & Eavestroughs",
+      serviceType: "Gutter installation",
+      primaryKeyword: "gutter installation calgary",
+      title: "Gutter Installation Calgary | Seamless Guards | AeroDome",
+      description:
+        "Seamless aluminum gutter installation in Calgary with on-site fabrication, oversized downspouts, and Alu-Rex guards. Book your free gutter estimate.",
+      ogTitle: "Seamless Gutter Installation Calgary — Eavestroughs | AeroDome",
+      ogDescription:
+        "Seamless aluminum gutter installation in Calgary with on-site fabrication, oversized downspouts, and Alu-Rex guards. Book your free gutter estimate.",
+      ogImage: "/images/service_gutters.jpg",
+      ogImageAlt: "Seamless aluminum eavestrough and downspout installation in Calgary",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "GUTTERS & EAVESTROUGHS",
     eyebrow: "SEAMLESS GUTTER INSTALLATION CALGARY",
     title: "GUTTERS & EAVESTROUGHS",
@@ -1133,6 +1313,22 @@ export const servicesShowcase = [
   // ─── NEW ROOF INSTALLATION ─────────────────────────────────────────────────
   {
     id: "new-roof-installation",
+    seo: {
+      slug: "new-roof-installation",
+      serviceName: "New Roof Installation",
+      serviceType: "New roof installation",
+      primaryKeyword: "new roof installation calgary",
+      title: "New Roof Installation Calgary | Custom Builds | AeroDome",
+      description:
+        "New roof installation in Calgary for custom homes and additions. Full underlayment, flashing, and ventilation systems with 10-yr warranty. Call us.",
+      ogTitle: "New Roof Installation Calgary — New Homes & Additions | AeroDome",
+      ogDescription:
+        "New roof installation in Calgary for custom homes and additions. Full underlayment, flashing, and ventilation systems with 10-yr warranty. Call us.",
+      ogImage: "/images/after_roof.jpg",
+      ogImageAlt: "Newly installed residential shingle roofing system in Calgary",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "NEW ROOF INSTALLATION",
     eyebrow: "LICENSED NEW ROOF INSTALLATION CONTRACTOR CALGARY",
     title: "NEW ROOF INSTALLATION",
@@ -1228,6 +1424,23 @@ export const servicesShowcase = [
   // ─── EMERGENCY ROOFING ────────────────────────────────────────────────────
   {
     id: "emergency-roofing",
+    seo: {
+      slug: "emergency-roofing",
+      serviceName: "Emergency Roofing",
+      serviceType: "Emergency roof repair",
+      primaryKeyword: "emergency roofing calgary",
+      title: "Emergency Roofing Calgary | 24/7 Leak Tarping | AeroDome",
+      description:
+        "24/7 emergency roofing in Calgary for active roof leaks, blown-off shingles, and urgent tarping. Live answer day or night. Call +1 333 456789 now.",
+      ogTitle: "Emergency Roofing Calgary — 24/7 Urgent Leak Tarping | AeroDome",
+      ogDescription:
+        "24/7 emergency roofing in Calgary for active roof leaks, blown-off shingles, and urgent tarping. Live answer day or night. Call +1 333 456789 now.",
+      ogImage: "/images/before_hail.jpg",
+      ogImageAlt: "Storm-damaged roof shingles assessed for emergency tarping in Calgary",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      confirmedClaims: ["24/7"],
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "EMERGENCY ROOFING",
     eyebrow: "24/7 EMERGENCY ROOFING CONTRACTOR CALGARY",
     title: "EMERGENCY ROOFING",
@@ -1323,6 +1536,22 @@ export const servicesShowcase = [
   // ─── ROOF INSPECTION ─────────────────────────────────────────────────────
   {
     id: "roof-inspection",
+    seo: {
+      slug: "roof-inspection",
+      serviceName: "Roof Inspections",
+      serviceType: "Roof inspection",
+      primaryKeyword: "roof inspection calgary",
+      title: "Roof Inspection Calgary | 21-Point Photo Report | AeroDome",
+      description:
+        "Free roof inspection in Calgary for post-hail checks, pre-purchase reviews, and annual maintenance. Get a written photo report with no sales pressure.",
+      ogTitle: "Roof Inspection Calgary — Written 21-Point Report | AeroDome",
+      ogDescription:
+        "Free roof inspection in Calgary for post-hail checks, pre-purchase reviews, and annual maintenance. Get a written photo report with no sales pressure.",
+      ogImage: "/images/services_aerial_roof.jpg",
+      ogImageAlt: "Aerial inspection view of residential roof slopes and flashing in Calgary",
+      areaServed: CONFIRMED_SERVICE_AREAS,
+      lastModified: "2026-12-30"
+    },
     breadcrumb: "ROOF INSPECTIONS",
     eyebrow: "PROFESSIONAL ROOF INSPECTION CALGARY",
     title: "ROOF INSPECTIONS",

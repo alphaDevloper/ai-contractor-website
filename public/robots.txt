@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aerodome-roofing.vercel.app/sitemap.xml
