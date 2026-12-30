@@ -30,7 +30,7 @@ export default function ScrollToTop() {
     } else if (pathname === '/about' || pathname === '/about-us') {
       document.title = "About AeroDome | Calgary Roofing Company Since 2011";
     } else if (pathname === '/services') {
-      document.title = "Roofing & Exterior Services Calgary | AeroDome Roofing";
+      document.title = "Roofing Services Calgary | Repair & Replacement | AeroDome";
     } else if (pathname.startsWith('/services/')) {
       const serviceId = pathname.replace('/services/', '');
       const service = getServiceDetail(serviceId);
