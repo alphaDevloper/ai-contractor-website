@@ -26,7 +26,7 @@ export default function ScrollToTop() {
 
     // 2. Dynamic Document Title Handler for all routes
     if (pathname === '/') {
-      document.title = "Calgary Roofing Contractor | Free Inspection | AeroDome";
+      document.title = "Calgary Roofing Contractor | Roof Replacement | AeroDome";
     } else if (pathname === '/about' || pathname === '/about-us') {
       document.title = "About Us | Calgary Roofing Contractor | AeroDome";
     } else if (pathname === '/services') {
