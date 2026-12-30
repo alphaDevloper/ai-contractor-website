@@ -109,10 +109,13 @@ function AeroDomeMarquee() {
    MAIN ABOUT PAGE COMPONENT
    ========================================================================== */
 
-const ABOUT_PAGE_TITLE = "About Us | Calgary Roofing Contractor | AeroDome";
+const ABOUT_PAGE_TITLE = "About AeroDome | Calgary Roofing Company Since 2011";
 const ABOUT_PAGE_DESCRIPTION =
-  "Meet AeroDome Roofing, a licensed Calgary roofing company founded in 2011. COR certified, BBB accredited, 10-yr warranty. Book a free roof inspection.";
-const ABOUT_OG_TITLE = "About AeroDome Roofing | Calgary Roofing Team Since 2011";
+  "Licensed Calgary roofers since 2011. COR certified, BBB accredited, Owens Corning Platinum & 10-yr warranty for residential roofing. Free inspection.";
+const ABOUT_OG_TITLE =
+  "About AeroDome Roofing — Licensed Calgary Roofers & In-House Crew";
+const ABOUT_OG_DESCRIPTION =
+  "Meet Calgary's local in-house roofing crew since 2011. Residential roof replacement, hail repair & exteriors backed by a 10-yr warranty. Free estimate.";
 const ABOUT_CANONICAL_URL = "https://aerodome-roofing.vercel.app/about";
 const ABOUT_OG_IMAGE_URL = "https://aerodome-roofing.vercel.app/about_residential_home.jpg";
 const ABOUT_OG_IMAGE_ALT =
@@ -208,7 +211,7 @@ export default function AboutPage() {
       <meta property="og:locale" content="en_CA" />
       <meta property="og:url" content={ABOUT_CANONICAL_URL} />
       <meta property="og:title" content={ABOUT_OG_TITLE} />
-      <meta property="og:description" content={ABOUT_PAGE_DESCRIPTION} />
+      <meta property="og:description" content={ABOUT_OG_DESCRIPTION} />
       <meta property="og:image" content={ABOUT_OG_IMAGE_URL} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
@@ -216,7 +219,7 @@ export default function AboutPage() {
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={ABOUT_OG_TITLE} />
-      <meta name="twitter:description" content={ABOUT_PAGE_DESCRIPTION} />
+      <meta name="twitter:description" content={ABOUT_OG_DESCRIPTION} />
       <meta name="twitter:image" content={ABOUT_OG_IMAGE_URL} />
       <meta name="twitter:image:alt" content={ABOUT_OG_IMAGE_ALT} />
 

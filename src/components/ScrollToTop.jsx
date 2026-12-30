@@ -28,7 +28,7 @@ export default function ScrollToTop() {
     if (pathname === '/') {
       document.title = "Calgary Roofing Contractor | Roof Replacement | AeroDome";
     } else if (pathname === '/about' || pathname === '/about-us') {
-      document.title = "About Us | Calgary Roofing Contractor | AeroDome";
+      document.title = "About AeroDome | Calgary Roofing Company Since 2011";
     } else if (pathname === '/services') {
       document.title = "Roofing & Exterior Services Calgary | AeroDome Roofing";
     } else if (pathname.startsWith('/services/')) {
