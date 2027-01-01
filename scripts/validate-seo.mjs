@@ -2,6 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { servicesShowcase, SITE_DOMAIN } from '../src/data/servicesData.js';
+import {
+  serviceAreaDetails,
+  serviceAreaSeoBySlug,
+  serviceAreasHubSeo
+} from '../src/data/serviceAreasData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,6 +33,17 @@ const CORE_PAGES = [
     title: 'Roofing Services Calgary | Repair & Replacement | AeroDome',
     description:
       'Calgary roofing services: roof repair, roof replacement, hail damage, metal roofs, siding & gutters. Free roof inspection & written quote. Call today.'
+  },
+  {
+    name: 'Gallery',
+    title: 'Roofing Projects Calgary | Photo Gallery | AeroDome',
+    description:
+      'Browse completed Calgary roofing projects: roof replacements, hail repairs, asphalt shingles, siding, gutters & windows. Request a free estimate today.'
+  },
+  {
+    name: 'Service Areas Hub',
+    title: serviceAreasHubSeo.title,
+    description: serviceAreasHubSeo.description
   }
 ];
 
@@ -251,6 +267,142 @@ for (const row of tableRows) {
 }
 
 console.log(`\nValidated ${servicesShowcase.length} service detail pages.`);
+
+// ── SERVICE AREA DETAIL PAGES VALIDATION ──
+const AREA_REQUIRED_FIELDS = [
+  'slug',
+  'locationName',
+  'primaryKeyword',
+  'title',
+  'description',
+  'ogTitle',
+  'ogDescription',
+  'twitterTitle',
+  'twitterDescription',
+  'ogImage',
+  'ogImageAlt'
+];
+
+const areaSlugs = Object.keys(serviceAreaDetails);
+const areaRows = [];
+
+for (const slug of areaSlugs) {
+  const seo = serviceAreaSeoBySlug[slug];
+  if (!seo) {
+    errors.push(`[area:${slug}] Missing entry in serviceAreaSeoBySlug.`);
+    continue;
+  }
+
+  for (const field of AREA_REQUIRED_FIELDS) {
+    if (!seo[field] || typeof seo[field] !== 'string' || seo[field].trim() === '') {
+      errors.push(`[area:${slug}] Missing required seo.${field}.`);
+    }
+  }
+
+  if (seo.slug !== slug) {
+    errors.push(`[area:${slug}] seo.slug ("${seo.slug}") does not match key ("${slug}").`);
+  }
+
+  const tKey = (seo.title || '').toLowerCase();
+  if (seenTitles.has(tKey)) {
+    errors.push(`[area:${slug}] Duplicate title with ${seenTitles.get(tKey)}: "${seo.title}".`);
+  } else {
+    seenTitles.set(tKey, `area:${slug}`);
+  }
+
+  const dKey = (seo.description || '').toLowerCase();
+  if (seenDescriptions.has(dKey)) {
+    errors.push(`[area:${slug}] Duplicate description with ${seenDescriptions.get(dKey)}: "${seo.description}".`);
+  } else {
+    seenDescriptions.set(dKey, `area:${slug}`);
+  }
+
+  const ogKey = (seo.ogTitle || '').toLowerCase();
+  if (seenOgTitles.has(ogKey)) {
+    errors.push(`[area:${slug}] Duplicate ogTitle with ${seenOgTitles.get(ogKey)}: "${seo.ogTitle}".`);
+  } else {
+    seenOgTitles.set(ogKey, `area:${slug}`);
+  }
+
+  if (seo.title && seo.title.length > 60) {
+    errors.push(`[area:${slug}] title exceeds 60 chars (${seo.title.length}): "${seo.title}".`);
+  }
+  if (seo.description && seo.description.length > 160) {
+    errors.push(`[area:${slug}] description exceeds 160 chars (${seo.description.length}): "${seo.description}".`);
+  }
+  if (seo.ogTitle && seo.ogTitle.length > 70) {
+    errors.push(`[area:${slug}] ogTitle exceeds 70 chars (${seo.ogTitle.length}): "${seo.ogTitle}".`);
+  }
+  if (seo.ogImageAlt && seo.ogImageAlt.length > 125) {
+    errors.push(`[area:${slug}] ogImageAlt exceeds 125 chars (${seo.ogImageAlt.length}): "${seo.ogImageAlt}".`);
+  }
+
+  const confirmed = new Set((seo.confirmedClaims || []).map((c) => c.toLowerCase()));
+  const textFields = [
+    ['title', seo.title],
+    ['description', seo.description],
+    ['ogTitle', seo.ogTitle],
+    ['ogDescription', seo.ogDescription],
+    ['twitterTitle', seo.twitterTitle],
+    ['twitterDescription', seo.twitterDescription]
+  ];
+  for (const [fieldName, value] of textFields) {
+    if (!value) continue;
+    for (const pat of PLACEHOLDER_PATTERNS) {
+      if (pat.regex.test(value)) {
+        errors.push(`[area:${slug}] Placeholder "${pat.label}" found in seo.${fieldName}.`);
+      }
+    }
+    for (const banned of BANNED_CLAIMS) {
+      if (banned.regex.test(value) && !confirmed.has(banned.token.toLowerCase())) {
+        errors.push(`[area:${slug}] Banned/unconfirmed claim "${banned.token}" in seo.${fieldName}: "${value}".`);
+      }
+    }
+  }
+
+  const canonicalUrl = `${SITE_DOMAIN}/service-areas/${seo.slug}`;
+  if (!canonicalUrl.startsWith('https://')) {
+    errors.push(`[area:${slug}] Canonical URL must start with https://.`);
+  }
+
+  if (seo.ogImage) {
+    const relPath = seo.ogImage.replace(/^\//, '');
+    const absPath = path.join(PUBLIC_DIR, relPath);
+    if (!fs.existsSync(absPath)) {
+      errors.push(`[area:${slug}] OG image file not found on disk: public/${relPath}`);
+    }
+  }
+
+  if (sitemapContent) {
+    const locTag = `<loc>${canonicalUrl}</loc>`;
+    const matches = sitemapContent.split(locTag).length - 1;
+    if (matches === 0) {
+      errors.push(`[area:${slug}] Missing from public/sitemap.xml: ${canonicalUrl}`);
+    } else if (matches > 1) {
+      errors.push(`[area:${slug}] Appears ${matches} times in public/sitemap.xml: ${canonicalUrl}`);
+    }
+  }
+
+  areaRows.push({
+    slug: seo.slug,
+    location: seo.locationName,
+    title: seo.title,
+    titleLen: seo.title.length,
+    descLen: seo.description.length,
+    primaryKeyword: seo.primaryKeyword,
+    ogImage: seo.ogImage
+  });
+}
+
+console.log('\n=== SERVICE AREA DETAIL SEO VALIDATION TABLE ===\n');
+console.log('| Slug | Location | Title | Len | Desc Len | Primary Keyword | OG Image |');
+console.log('| --- | --- | --- | --- | --- | --- | --- |');
+for (const row of areaRows) {
+  console.log(
+    `| ${row.slug} | ${row.location} | ${row.title} | ${row.titleLen} | ${row.descLen} | ${row.primaryKeyword} | ${row.ogImage} |`
+  );
+}
+console.log(`\nValidated ${areaSlugs.length} curated service area detail pages.`);
 
 if (warnings.length > 0) {
   console.log(`\nWarnings (${warnings.length}):`);

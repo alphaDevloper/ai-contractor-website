@@ -13,6 +13,263 @@ export const serviceAreasHubSeo = {
     "Aerial view of residential shingle roofs served by AeroDome Roofing across Greater Calgary"
 };
 
+export const serviceAreaSeoBySlug = {
+  "calgary-nw": {
+    slug: "calgary-nw",
+    locationName: "NW Calgary",
+    primaryKeyword: "roofing contractor nw calgary",
+    title: "NW Calgary Roof Repair & Replacement | AeroDome Roofing",
+    description:
+      "Need roof repair or replacement in NW Calgary? AeroDome Roofing offers free inspections, hail damage reports & a 10-year workmanship warranty. Call today.",
+    ogTitle: "NW Calgary Residential Roofers — Free Inspection | AeroDome",
+    ogDescription:
+      "Residential roof replacement, leak repair & hail inspections across NW Calgary communities. Licensed in-house crew with written quotes. Book yours now.",
+    twitterTitle: "NW Calgary Roof Replacement & Repair | AeroDome Roofing",
+    twitterDescription:
+      "Residential roof replacement, leak repair & hail inspections across NW Calgary communities. Licensed in-house crew with written quotes. Book yours now.",
+    ogImage: "/about_residential_home.jpg",
+    ogImageWidth: "1376",
+    ogImageHeight: "768",
+    ogImageAlt: "Completed architectural shingle roof replacement on a home in NW Calgary"
+  },
+  "calgary-ne": {
+    slug: "calgary-ne",
+    locationName: "NE Calgary",
+    primaryKeyword: "roofing company ne calgary",
+    title: "Roofing Company in NE Calgary | Hail & Repairs | AeroDome",
+    description:
+      "AeroDome Roofing serves NE Calgary homeowners with hail damage inspections, roof repairs, full replacements & commercial flat roofs. Get a free quote now.",
+    ogTitle: "NE Calgary Roofing & Hail Damage Inspections | AeroDome",
+    ogDescription:
+      "In-house NE Calgary roofers for shingle replacements, storm repairs & documented hail reports. Backed by a 10-year workmanship warranty. Free quotes.",
+    twitterTitle: "NE Calgary Roofing & Hail Repair | AeroDome Roofing",
+    twitterDescription:
+      "In-house NE Calgary roofers for shingle replacements, storm repairs & documented hail reports. Backed by a 10-year workmanship warranty. Free quotes.",
+    ogImage: "/images/before_hail.jpg",
+    ogImageWidth: "1200",
+    ogImageHeight: "896",
+    ogImageAlt: "Hail damage roof inspection and repair service in NE Calgary, Alberta"
+  },
+  "calgary-sw": {
+    slug: "calgary-sw",
+    locationName: "SW Calgary",
+    primaryKeyword: "residential roofing sw calgary",
+    title: "Residential Roofing in SW Calgary | AeroDome Roofing",
+    description:
+      "Upgrade or repair your SW Calgary roof with AeroDome Roofing. Architectural shingles, metal roofs, siding, gutters & free written estimates. Book today.",
+    ogTitle: "SW Calgary Residential Roofing & Exteriors | AeroDome",
+    ogDescription:
+      "Full-service SW Calgary roof replacements, leak repairs, James Hardie siding & seamless gutters by our certified in-house crew. Request a free estimate.",
+    twitterTitle: "SW Calgary Residential Roofers | AeroDome Roofing",
+    twitterDescription:
+      "Full-service SW Calgary roof replacements, leak repairs, James Hardie siding & seamless gutters by our certified in-house crew. Request a free estimate.",
+    ogImage: "/images/services_aerial_roof.jpg",
+    ogImageWidth: "1200",
+    ogImageHeight: "896",
+    ogImageAlt: "Aerial view of a residential shingle roof replacement in SW Calgary"
+  },
+  "calgary-se": {
+    slug: "calgary-se",
+    locationName: "SE Calgary",
+    primaryKeyword: "roof replacement se calgary",
+    title: "SE Calgary Roof Replacement & Repair | AeroDome Roofing",
+    description:
+      "Protecting SE Calgary homes with roof replacements, new builds, hail claim documentation & 24/7 emergency repairs. Request your free roof inspection today.",
+    ogTitle: "SE Calgary Roof Replacement & Storm Repairs | AeroDome",
+    ogDescription:
+      "Licensed SE Calgary roofers for architectural shingles, Class 4 upgrades, emergency tarping & exterior renovations. Free on-site quotes, no travel fee.",
+    twitterTitle: "SE Calgary Roofing Contractor | AeroDome Roofing",
+    twitterDescription:
+      "Licensed SE Calgary roofers for architectural shingles, Class 4 upgrades, emergency tarping & exterior renovations. Free on-site quotes, no travel fee.",
+    ogImage: "/images/after_roof.jpg",
+    ogImageWidth: "1200",
+    ogImageHeight: "896",
+    ogImageAlt: "Newly installed architectural shingle roof on a home in SE Calgary",
+    confirmedClaims: ["24/7"]
+  },
+  "airdrie": {
+    slug: "airdrie",
+    locationName: "Airdrie",
+    primaryKeyword: "roofing company airdrie",
+    title: "Roofing Company in Airdrie | Hail & Roofs | AeroDome",
+    description:
+      "Hiring a roofer in Airdrie, AB? AeroDome Roofing delivers roof replacements, leak repairs, hail inspections & Class 4 shingles with no travel fees. Call.",
+    ogTitle: "Airdrie Residential Roofing & Hail Inspections | AeroDome",
+    ogDescription:
+      "Airdrie roof replacements, hail damage documentation, siding & gutters by Calgary's certified in-house crew. Zero extra travel fees. Book a free quote.",
+    twitterTitle: "Airdrie Roofers — Free Roof Inspection | AeroDome Roofing",
+    twitterDescription:
+      "Airdrie roof replacements, hail damage documentation, siding & gutters by Calgary's certified in-house crew. Zero extra travel fees. Book a free quote.",
+    ogImage: "/images/service_gutters.jpg",
+    ogImageWidth: "1200",
+    ogImageHeight: "896",
+    ogImageAlt: "Residential roofing and seamless gutter exterior project in Airdrie, AB"
+  },
+  "cochrane": {
+    slug: "cochrane",
+    locationName: "Cochrane",
+    primaryKeyword: "roofing contractor cochrane",
+    title: "Roofing Contractor Cochrane, AB | AeroDome Roofing",
+    description:
+      "Built for Cochrane winds and foothill snow loads: AeroDome Roofing installs asphalt & metal roofs, repairs leaks & documents hail claims. Free inspection.",
+    ogTitle: "Cochrane Roof Replacement, Metal Roofs & Siding | AeroDome",
+    ogDescription:
+      "Serving Cochrane homes and foothill acreages with impact-resistant shingles, standing seam metal roofs & James Hardie siding. Request a free quote today.",
+    twitterTitle: "Cochrane Residential Roofing Contractor | AeroDome Roofing",
+    twitterDescription:
+      "Serving Cochrane homes and foothill acreages with impact-resistant shingles, standing seam metal roofs & James Hardie siding. Request a free quote today.",
+    ogImage: "/images/services_siding_living.jpg",
+    ogImageWidth: "1200",
+    ogImageHeight: "896",
+    ogImageAlt: "Residential roof and James Hardie exterior siding work in Cochrane, AB"
+  },
+  "chestermere": {
+    slug: "chestermere",
+    locationName: "Chestermere",
+    primaryKeyword: "roof replacement chestermere",
+    title: "Roof Replacement & Repair Chestermere | AeroDome Roofing",
+    description:
+      "AeroDome Roofing serves Chestermere homes with full roof replacements, wind and hail repairs, gutters & free written inspections. No travel fee. Call us.",
+    ogTitle: "Chestermere Roofing & Storm Restoration | AeroDome Roofing",
+    ogDescription:
+      "Keep your Chestermere home weather-tight with certified shingle installations, hail claim photo reports & exterior upgrades. Book your free inspection.",
+    twitterTitle: "Chestermere Roof Replacement & Repairs | AeroDome Roofing",
+    twitterDescription:
+      "Keep your Chestermere home weather-tight with certified shingle installations, hail claim photo reports & exterior upgrades. Book your free inspection.",
+    ogImage: "/images/after_roof.jpg",
+    ogImageWidth: "1200",
+    ogImageHeight: "896",
+    ogImageAlt: "Completed residential shingle roof replacement in Chestermere, Alberta"
+  },
+  "okotoks": {
+    slug: "okotoks",
+    locationName: "Okotoks",
+    primaryKeyword: "roof repair okotoks",
+    title: "Roof Repair & Replacement Okotoks, AB | AeroDome Roofing",
+    description:
+      "Looking for residential roofers in Okotoks? Get leak repairs, Class 4 shingle replacements, windows & hail inspections backed by a 10-year warranty. Call.",
+    ogTitle: "Okotoks Residential Roofers & Hail Claims | AeroDome",
+    ogDescription:
+      "Okotoks town and Foothills acreage roofing: architectural shingles, metal roofs, triple-pane windows & storm repair reports. Request a free quote today.",
+    twitterTitle: "Okotoks Roof Repair & Replacement | AeroDome Roofing",
+    twitterDescription:
+      "Okotoks town and Foothills acreage roofing: architectural shingles, metal roofs, triple-pane windows & storm repair reports. Request a free quote today.",
+    ogImage: "/images/service_windows.jpg",
+    ogImageWidth: "1376",
+    ogImageHeight: "768",
+    ogImageAlt: "Residential roofing and window exterior upgrade in Okotoks, Alberta"
+  },
+  "high-river": {
+    slug: "high-river",
+    locationName: "High River",
+    primaryKeyword: "roofing services high river",
+    title: "Roofing Services in High River, AB | AeroDome Roofing",
+    description:
+      "High River homeowners and rural acreages count on AeroDome Roofing for roof replacements, hail inspections, metal roofing & leak repairs. Book an estimate.",
+    ogTitle: "High River Roofing & Acreage Exterior Crew | AeroDome",
+    ogDescription:
+      "Direct dispatch to High River for residential roof replacements, storm repairs & written hail inspection reports — backed by our 10-year workmanship.",
+    twitterTitle: "High River Roofing Contractor | AeroDome Roofing",
+    twitterDescription:
+      "Direct dispatch to High River for residential roof replacements, storm repairs & written hail inspection reports — backed by our 10-year workmanship.",
+    ogImage: "/images/services_aerial_roof.jpg",
+    ogImageWidth: "1200",
+    ogImageHeight: "896",
+    ogImageAlt: "Residential shingle roof installed by AeroDome crew serving High River, AB"
+  },
+  "strathmore": {
+    slug: "strathmore",
+    locationName: "Strathmore",
+    primaryKeyword: "roofing contractor strathmore",
+    title: "Strathmore Roofing Contractor | Repairs | AeroDome Roofing",
+    description:
+      "AeroDome Roofing brings licensed in-house crews to Strathmore for shingle replacements, storm leak repairs, siding & hail reports. Request a free quote.",
+    ogTitle: "Strathmore Residential Roofing & Exteriors | AeroDome",
+    ogDescription:
+      "Serving Strathmore and Wheatland County homes with Class 4 shingles, metal roofs, seamless gutters & 24/7 emergency leak tarping. Book a free inspection.",
+    twitterTitle: "Strathmore Roof Replacement & Repair | AeroDome Roofing",
+    twitterDescription:
+      "Serving Strathmore and Wheatland County homes with Class 4 shingles, metal roofs, seamless gutters & 24/7 emergency leak tarping. Book a free inspection.",
+    ogImage: "/images/service_crew.jpg",
+    ogImageWidth: "1200",
+    ogImageHeight: "896",
+    ogImageAlt: "In-house roofing crew inspecting a residential roof serving Strathmore, AB",
+    confirmedClaims: ["24/7"]
+  },
+  "crossfield": {
+    slug: "crossfield",
+    locationName: "Crossfield",
+    primaryKeyword: "residential roofing crossfield",
+    title: "Residential Roofing Crossfield, AB | AeroDome Roofing",
+    description:
+      "Need roof repair or replacement in Crossfield? Our certified crew handles town homes and Rocky View acreages with written quotes & hail reports. Call now.",
+    ogTitle: "Crossfield Roof Replacement & Leak Repair | AeroDome",
+    ogDescription:
+      "Asphalt shingles, standing seam metal roofs & storm damage inspections for Crossfield homes and nearby acreages. 10-year workmanship warranty included.",
+    twitterTitle: "Crossfield Residential Roofing | AeroDome Roofing",
+    twitterDescription:
+      "Asphalt shingles, standing seam metal roofs & storm damage inspections for Crossfield homes and nearby acreages. 10-year workmanship warranty included.",
+    ogImage: "/about_residential_home.jpg",
+    ogImageWidth: "1376",
+    ogImageHeight: "768",
+    ogImageAlt: "Residential shingle roof replacement service for Crossfield, Alberta homes"
+  },
+  "carstairs": {
+    slug: "carstairs",
+    locationName: "Carstairs",
+    primaryKeyword: "roofing company carstairs",
+    title: "Roofing Company in Carstairs, AB | AeroDome Roofing",
+    description:
+      "Serving Carstairs and Mountain View County with residential roof replacements, metal roofs, hail inspections & emergency repairs. Book your free estimate.",
+    ogTitle: "Carstairs Roofers — Town & Acreage Roofing | AeroDome",
+    ogDescription:
+      "Dependable shingle replacements, storm repairs & documented hail reports for Carstairs homeowners and rural properties. Free on-site quotes, no pressure.",
+    twitterTitle: "Carstairs Roof Repair & Replacement | AeroDome Roofing",
+    twitterDescription:
+      "Dependable shingle replacements, storm repairs & documented hail reports for Carstairs homeowners and rural properties. Free on-site quotes, no pressure.",
+    ogImage: "/images/after_roof.jpg",
+    ogImageWidth: "1200",
+    ogImageHeight: "896",
+    ogImageAlt: "Architectural shingle roof installation serving Carstairs, Alberta"
+  },
+  "didsbury": {
+    slug: "didsbury",
+    locationName: "Didsbury",
+    primaryKeyword: "roof repair didsbury",
+    title: "Didsbury Roof Repair & Replacement | AeroDome Roofing",
+    description:
+      "Protect your Didsbury home or rural property with AeroDome Roofing. Free hail inspections, Class 4 shingles, metal roofs & leak repairs. Request a quote.",
+    ogTitle: "Didsbury Residential Roofing & Hail Claims | AeroDome",
+    ogDescription:
+      "Certified in-house roofing crew serving Didsbury for roof replacements, flashing repairs, siding & seamless gutters. Backed by our 10-year warranty.",
+    twitterTitle: "Didsbury Roofing Contractor | AeroDome Roofing",
+    twitterDescription:
+      "Certified in-house roofing crew serving Didsbury for roof replacements, flashing repairs, siding & seamless gutters. Backed by our 10-year warranty.",
+    ogImage: "/images/before_hail.jpg",
+    ogImageWidth: "1200",
+    ogImageHeight: "896",
+    ogImageAlt: "Storm and hail damage roof inspection service for Didsbury, Alberta"
+  },
+  "nanton": {
+    slug: "nanton",
+    locationName: "Nanton",
+    primaryKeyword: "roofing contractor nanton",
+    title: "Nanton Roofing Contractor | Shingles & Metal | AeroDome",
+    description:
+      "AeroDome Roofing serves Nanton homes, farms & acreages with durable shingle and metal roofs, storm repairs & free inspection reports. Get a written quote.",
+    ogTitle: "Nanton Residential & Acreage Roofing | AeroDome Roofing",
+    ogDescription:
+      "Wind-resistant architectural shingles, standing seam metal roofs & hail damage inspections for Nanton and Willow Creek properties. Book a free quote.",
+    twitterTitle: "Nanton Roof Replacement & Metal Roofs | AeroDome Roofing",
+    twitterDescription:
+      "Wind-resistant architectural shingles, standing seam metal roofs & hail damage inspections for Nanton and Willow Creek properties. Book a free quote.",
+    ogImage: "/images/services_aerial_roof.jpg",
+    ogImageWidth: "1200",
+    ogImageHeight: "896",
+    ogImageAlt: "Residential and acreage roofing installation serving Nanton, Alberta"
+  }
+};
+
 export const serviceAreasHero = {
   breadcrumb: "HOME > SERVICE AREAS",
   eyebrow: "CALGARY & SURROUNDING AREAS",
@@ -1371,9 +1628,13 @@ export function getServiceAreaDetail(slug) {
   
   const cleanSlug = slug.toLowerCase().trim();
   
-  // Return direct match if available
+  // Return direct match if available (curated indexable location page)
   if (serviceAreaDetails[cleanSlug]) {
-    return serviceAreaDetails[cleanSlug];
+    return {
+      ...serviceAreaDetails[cleanSlug],
+      isCurated: true,
+      seo: serviceAreaSeoBySlug[cleanSlug] || null
+    };
   }
 
   // Generate dynamic profile for any Calgary quadrant or surrounding Alberta community

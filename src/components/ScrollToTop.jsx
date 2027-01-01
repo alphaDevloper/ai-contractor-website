@@ -56,10 +56,12 @@ export default function ScrollToTop() {
     } else if (pathname.startsWith('/service-areas/')) {
       const areaSlug = pathname.replace('/service-areas/', '');
       const area = getServiceAreaDetail(areaSlug);
-      if (area) {
-        document.title = `Roofing Contractor in ${area.city || area.fullName} | AeroDome Roofing Calgary`;
+      if (area && area.seo?.title) {
+        document.title = area.seo.title;
+      } else if (area) {
+        document.title = `${area.city || area.fullName} Roofing Services | AeroDome Roofing`;
       } else {
-        document.title = "Service Area | AeroDome Roofing Calgary";
+        document.title = "Service Area | AeroDome Roofing";
       }
     } else if (pathname === '/blog' || pathname === '/blogs') {
       document.title = "Calgary Roofing Tips & Guides | AeroDome Roofing Blog";

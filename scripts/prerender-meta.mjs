@@ -3,7 +3,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { servicesShowcase, SITE_DOMAIN } from '../src/data/servicesData.js';
 import { galleryProjects } from '../src/data/galleryData.js';
-import { serviceAreasHubSeo, serviceAreaRegions } from '../src/data/serviceAreasData.js';
+import {
+  serviceAreasHubSeo,
+  serviceAreaRegions,
+  serviceAreaDetails,
+  serviceAreaSeoBySlug
+} from '../src/data/serviceAreasData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,8 +49,8 @@ function buildHeadTags(page) {
     `    <meta data-static-route="true" property="og:image:height" content="${escapeAttr(page.ogImageHeight || '630')}" />`,
     `    <meta data-static-route="true" property="og:image:alt" content="${escapeAttr(page.ogImageAlt)}" />`,
     `    <meta data-static-route="true" name="twitter:card" content="summary_large_image" />`,
-    `    <meta data-static-route="true" name="twitter:title" content="${escapeAttr(page.ogTitle)}" />`,
-    `    <meta data-static-route="true" name="twitter:description" content="${escapeAttr(page.ogDescription)}" />`,
+    `    <meta data-static-route="true" name="twitter:title" content="${escapeAttr(page.twitterTitle || page.ogTitle)}" />`,
+    `    <meta data-static-route="true" name="twitter:description" content="${escapeAttr(page.twitterDescription || page.ogDescription)}" />`,
     `    <meta data-static-route="true" name="twitter:image" content="${escapeAttr(page.ogImage)}" />`,
     `    <meta data-static-route="true" name="twitter:image:alt" content="${escapeAttr(page.ogImageAlt)}" />`,
     `    <script data-static-route="true" type="application/ld+json">${jsonLd}</script>`
@@ -312,6 +317,65 @@ function buildRouteList() {
       ]
     }
   });
+
+  // 6. All 14 Curated Service Area Detail Pages
+  for (const [slug, area] of Object.entries(serviceAreaDetails)) {
+    const seo = serviceAreaSeoBySlug[slug];
+    if (!seo) continue;
+    const canonical = `${SITE_DOMAIN}/service-areas/${seo.slug}`;
+    const ogImage = seo.ogImage.startsWith('http') ? seo.ogImage : `${SITE_DOMAIN}${seo.ogImage}`;
+    const graph = [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: seo.title,
+        description: seo.description,
+        isPartOf: {
+          '@type': 'WebSite',
+          '@id': `${SITE_DOMAIN}/#website`,
+          url: `${SITE_DOMAIN}/`,
+          name: 'AeroDome Roofing'
+        },
+        about: { '@id': `${SITE_DOMAIN}/#business` }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_DOMAIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Service Areas', item: `${SITE_DOMAIN}/service-areas` },
+          { '@type': 'ListItem', position: 3, name: seo.locationName, item: canonical }
+        ]
+      }
+    ];
+    if (area.faqs && area.faqs.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': `${canonical}#faq`,
+        mainEntity: area.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+        }))
+      });
+    }
+
+    routes.push({
+      outPath: path.join('service-areas', `${seo.slug}.html`),
+      title: seo.title,
+      description: seo.description,
+      ogTitle: seo.ogTitle,
+      ogDescription: seo.ogDescription,
+      twitterTitle: seo.twitterTitle,
+      twitterDescription: seo.twitterDescription,
+      canonical,
+      ogImage,
+      ogImageWidth: seo.ogImageWidth || '1200',
+      ogImageHeight: seo.ogImageHeight || '630',
+      ogImageAlt: seo.ogImageAlt,
+      schema: { '@context': 'https://schema.org', '@graph': graph }
+    });
+  }
 
   return routes;
 }

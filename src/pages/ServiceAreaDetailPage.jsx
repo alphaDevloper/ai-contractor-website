@@ -13,7 +13,7 @@ import {
   serviceMenuItems, 
   serviceAreaLeadSection 
 } from '../data/serviceAreasData';
-import { servicesShowcase } from '../data/servicesData';
+import { servicesShowcase, SITE_DOMAIN } from '../data/servicesData';
 import TickerRibbon from '../components/TickerRibbon';
 import logoImg from '../assets/logo.png';
 
@@ -22,6 +22,23 @@ export default function ServiceAreaDetailPage() {
   
   // Dynamically load service area data
   const area = getServiceAreaDetail(areaSlug || 'calgary-nw');
+  const seo = area?.seo || null;
+
+  // Detach static Home <head> tags while ServiceAreaDetailPage is mounted to prevent duplicates
+  useEffect(() => {
+    const staticHomeNodes = Array.from(
+      document.head.querySelectorAll('[data-static-home="true"]')
+    );
+    staticHomeNodes.forEach((node) => node.remove());
+
+    return () => {
+      staticHomeNodes.forEach((node) => {
+        if (!document.head.contains(node)) {
+          document.head.appendChild(node);
+        }
+      });
+    };
+  }, []);
 
   // Scroll to top on initial load and route changes & set page title
   useEffect(() => {
@@ -29,10 +46,12 @@ export default function ServiceAreaDetailPage() {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
 
-    if (area) {
-      document.title = `Roofing Contractor in ${area.city || area.fullName} | AeroDome Roofing Calgary`;
+    if (seo?.title) {
+      document.title = seo.title;
+    } else if (area) {
+      document.title = `${area.city || area.fullName} Roofing Services | AeroDome Roofing`;
     }
-  }, [areaSlug, area]);
+  }, [areaSlug, area, seo]);
 
   // FAQ Accordion State (first item open by default)
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
@@ -58,8 +77,116 @@ export default function ServiceAreaDetailPage() {
     setSubmitted(true);
   };
 
+  const canonicalUrl = seo ? `${SITE_DOMAIN}/service-areas/${seo.slug}` : null;
+  const ogImageUrl = seo
+    ? (seo.ogImage.startsWith('http') ? seo.ogImage : `${SITE_DOMAIN}${seo.ogImage}`)
+    : null;
+
+  const areaSchema = seo
+    ? {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": `${canonicalUrl}#webpage`,
+            url: canonicalUrl,
+            name: seo.title,
+            description: seo.description,
+            isPartOf: {
+              "@type": "WebSite",
+              "@id": `${SITE_DOMAIN}/#website`,
+              url: `${SITE_DOMAIN}/`,
+              name: "AeroDome Roofing"
+            },
+            about: {
+              "@id": `${SITE_DOMAIN}/#business`
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: `${SITE_DOMAIN}/`
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Service Areas",
+                item: `${SITE_DOMAIN}/service-areas`
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: seo.locationName,
+                item: canonicalUrl
+              }
+            ]
+          },
+          ...(area.faqs && area.faqs.length > 0
+            ? [
+                {
+                  "@type": "FAQPage",
+                  "@id": `${canonicalUrl}#faq`,
+                  mainEntity: area.faqs.map((faq) => ({
+                    "@type": "Question",
+                    name: faq.question,
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: faq.answer
+                    }
+                  }))
+                }
+              ]
+            : [])
+        ]
+      }
+    : null;
+
   return (
     <div className="area-detail-page-wrapper">
+      {seo ? (
+        <>
+          <title>{seo.title}</title>
+          <meta name="description" content={seo.description} />
+          <link rel="canonical" href={canonicalUrl} />
+          <meta name="robots" content="index, follow" />
+
+          {/* Open Graph */}
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="AeroDome Roofing" />
+          <meta property="og:locale" content="en_CA" />
+          <meta property="og:url" content={canonicalUrl} />
+          <meta property="og:title" content={seo.ogTitle} />
+          <meta property="og:description" content={seo.ogDescription} />
+          <meta property="og:image" content={ogImageUrl} />
+          <meta property="og:image:width" content={seo.ogImageWidth || "1200"} />
+          <meta property="og:image:height" content={seo.ogImageHeight || "630"} />
+          <meta property="og:image:alt" content={seo.ogImageAlt} />
+
+          {/* Twitter Card */}
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={seo.twitterTitle || seo.ogTitle} />
+          <meta name="twitter:description" content={seo.twitterDescription || seo.ogDescription} />
+          <meta name="twitter:image" content={ogImageUrl} />
+          <meta name="twitter:image:alt" content={seo.ogImageAlt} />
+
+          {/* Structured Data (JSON-LD) */}
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(areaSchema).replace(/</g, '\\u003c')
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <title>{`${area.city || area.fullName} Roofing Services | AeroDome Roofing`}</title>
+          <meta name="robots" content="noindex, follow" />
+        </>
+      )}
 
       {/* ========================================================================= */}
       {/* 1. HERO SECTION WITH BREADCRUMB & CTA BUTTONS                            */}
