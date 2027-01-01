@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { servicesShowcase, SITE_DOMAIN } from '../src/data/servicesData.js';
 import { galleryProjects } from '../src/data/galleryData.js';
+import { serviceAreasHubSeo, serviceAreaRegions } from '../src/data/serviceAreasData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -249,6 +250,68 @@ function buildRouteList() {
   routes.push({ outPath: 'our-work.html', ...galleryPage });
   routes.push({ outPath: 'portfolio.html', ...galleryPage });
   routes.push({ outPath: 'case-studies.html', ...galleryPage });
+
+  // 5. Service Areas Hub Page
+  const hubLocations = serviceAreaRegions.flatMap((region) =>
+    region.locations.map((loc) => {
+      const slug = loc
+        .toLowerCase()
+        .replace(/,\s*(mo|ks|ab)$/i, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+      return {
+        name: loc,
+        url: `${SITE_DOMAIN}/service-areas/${slug}`
+      };
+    })
+  );
+  routes.push({
+    outPath: 'service-areas.html',
+    title: serviceAreasHubSeo.title,
+    description: serviceAreasHubSeo.description,
+    ogTitle: serviceAreasHubSeo.ogTitle,
+    ogDescription: serviceAreasHubSeo.ogDescription,
+    canonical: serviceAreasHubSeo.canonical,
+    ogImage: serviceAreasHubSeo.ogImage,
+    ogImageWidth: serviceAreasHubSeo.ogImageWidth,
+    ogImageHeight: serviceAreasHubSeo.ogImageHeight,
+    ogImageAlt: serviceAreasHubSeo.ogImageAlt,
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          '@id': `${serviceAreasHubSeo.canonical}#webpage`,
+          url: serviceAreasHubSeo.canonical,
+          name: serviceAreasHubSeo.title,
+          description: serviceAreasHubSeo.description,
+          isPartOf: {
+            '@type': 'WebSite',
+            '@id': `${SITE_DOMAIN}/#website`,
+            url: `${SITE_DOMAIN}/`,
+            name: 'AeroDome Roofing'
+          },
+          about: { '@id': `${SITE_DOMAIN}/#business` },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: hubLocations.map((item, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: item.name,
+              url: item.url
+            }))
+          }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_DOMAIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Service Areas', item: serviceAreasHubSeo.canonical }
+          ]
+        }
+      ]
+    }
+  });
 
   return routes;
 }

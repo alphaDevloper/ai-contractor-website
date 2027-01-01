@@ -1,3 +1,18 @@
+export const serviceAreasHubSeo = {
+  title: "Roofing Service Areas in Calgary, AB | AeroDome Roofing",
+  description:
+    "Explore AeroDome Roofing service areas across Calgary, Airdrie, Cochrane, Okotoks, Chestermere & Strathmore for roof replacement & repair. Get a free quote.",
+  ogTitle: "Calgary & Surrounding Roofing Service Areas | AeroDome Roofing",
+  ogDescription:
+    "Residential roof replacement, roof repair, hail inspections & exteriors across Calgary, Airdrie, Cochrane, Okotoks, Chestermere & Strathmore. Free estimates.",
+  canonical: "https://aerodome-roofing.vercel.app/service-areas",
+  ogImage: "https://aerodome-roofing.vercel.app/images/services_aerial_roof.jpg",
+  ogImageWidth: "1200",
+  ogImageHeight: "896",
+  ogImageAlt:
+    "Aerial view of residential shingle roofs served by AeroDome Roofing across Greater Calgary"
+};
+
 export const serviceAreasHero = {
   breadcrumb: "HOME > SERVICE AREAS",
   eyebrow: "CALGARY & SURROUNDING AREAS",

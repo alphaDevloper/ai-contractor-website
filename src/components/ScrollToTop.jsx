@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getServiceDetail } from '../data/servicesData';
-import { getServiceAreaDetail } from '../data/serviceAreasData';
+import { getServiceAreaDetail, serviceAreasHubSeo } from '../data/serviceAreasData';
 import { getBlogBySlug } from '../data/blogs';
 
 export default function ScrollToTop() {
@@ -52,7 +52,7 @@ export default function ScrollToTop() {
     ) {
       document.title = "Roofing Projects Calgary | Photo Gallery | AeroDome";
     } else if (pathname === '/service-areas') {
-      document.title = "Service Areas | AeroDome Roofing Calgary";
+      document.title = serviceAreasHubSeo.title;
     } else if (pathname.startsWith('/service-areas/')) {
       const areaSlug = pathname.replace('/service-areas/', '');
       const area = getServiceAreaDetail(areaSlug);

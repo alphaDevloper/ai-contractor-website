@@ -12,6 +12,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { 
+  serviceAreasHubSeo,
   serviceAreasHero, 
   serviceAreaHighlights, 
   serviceAreaRegions, 
@@ -19,13 +20,92 @@ import {
   serviceAreaMidBanner,
   serviceAreaLeadSection
 } from '../data/serviceAreasData';
-import { servicesShowcase } from '../data/servicesData';
+import { servicesShowcase, SITE_DOMAIN } from '../data/servicesData';
 import TickerRibbon from '../components/TickerRibbon';
 import logoImg from '../assets/logo.png';
 
+const hubLocationItems = serviceAreaRegions.flatMap((region) =>
+  region.locations.map((loc) => {
+    const slug = loc
+      .toLowerCase()
+      .replace(/,\s*(mo|ks|ab)$/i, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
+    return {
+      name: loc,
+      url: `${SITE_DOMAIN}/service-areas/${slug}`
+    };
+  })
+);
+
+const serviceAreasHubSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${serviceAreasHubSeo.canonical}#webpage`,
+      url: serviceAreasHubSeo.canonical,
+      name: serviceAreasHubSeo.title,
+      description: serviceAreasHubSeo.description,
+      isPartOf: {
+        "@type": "WebSite",
+        "@id": `${SITE_DOMAIN}/#website`,
+        url: `${SITE_DOMAIN}/`,
+        name: "AeroDome Roofing"
+      },
+      about: {
+        "@id": `${SITE_DOMAIN}/#business`
+      },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: hubLocationItems.map((item, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: item.name,
+          url: item.url
+        }))
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE_DOMAIN}/`
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Service Areas",
+          item: serviceAreasHubSeo.canonical
+        }
+      ]
+    }
+  ]
+};
+
 export default function ServiceAreasPage() {
+  // Detach static Home <head> tags while ServiceAreasPage is mounted to prevent duplicates
+  useEffect(() => {
+    const staticHomeNodes = Array.from(
+      document.head.querySelectorAll('[data-static-home="true"]')
+    );
+    staticHomeNodes.forEach((node) => node.remove());
+
+    return () => {
+      staticHomeNodes.forEach((node) => {
+        if (!document.head.contains(node)) {
+          document.head.appendChild(node);
+        }
+      });
+    };
+  }, []);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.title = serviceAreasHubSeo.title;
   }, []);
 
   // Lead Form State
@@ -56,6 +136,37 @@ export default function ServiceAreasPage() {
 
   return (
     <div className="service-areas-page-wrapper">
+      <title>{serviceAreasHubSeo.title}</title>
+      <meta name="description" content={serviceAreasHubSeo.description} />
+      <link rel="canonical" href={serviceAreasHubSeo.canonical} />
+      <meta name="robots" content="index, follow" />
+
+      {/* Open Graph */}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="AeroDome Roofing" />
+      <meta property="og:locale" content="en_CA" />
+      <meta property="og:url" content={serviceAreasHubSeo.canonical} />
+      <meta property="og:title" content={serviceAreasHubSeo.ogTitle} />
+      <meta property="og:description" content={serviceAreasHubSeo.ogDescription} />
+      <meta property="og:image" content={serviceAreasHubSeo.ogImage} />
+      <meta property="og:image:width" content={serviceAreasHubSeo.ogImageWidth} />
+      <meta property="og:image:height" content={serviceAreasHubSeo.ogImageHeight} />
+      <meta property="og:image:alt" content={serviceAreasHubSeo.ogImageAlt} />
+
+      {/* Twitter Card */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={serviceAreasHubSeo.ogTitle} />
+      <meta name="twitter:description" content={serviceAreasHubSeo.ogDescription} />
+      <meta name="twitter:image" content={serviceAreasHubSeo.ogImage} />
+      <meta name="twitter:image:alt" content={serviceAreasHubSeo.ogImageAlt} />
+
+      {/* Structured Data (JSON-LD) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(serviceAreasHubSchema).replace(/</g, '\\u003c')
+        }}
+      />
 
       {/* ========================================================================= */}
       {/* 1. HERO SECTION WITH BREADCRUMB & DARK OVERLAY                            */}
