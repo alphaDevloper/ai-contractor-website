@@ -2,14 +2,82 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { galleryHero, galleryCategories, galleryProjects, galleryCta } from '../data/galleryData';
+import { SITE_DOMAIN } from '../data/servicesData';
 import TickerRibbon from '../components/TickerRibbon';
 import logoImg from '../assets/logo.png';
+
+const GALLERY_PAGE_TITLE =
+  'Roofing Projects Calgary | Photo Gallery | AeroDome';
+const GALLERY_PAGE_DESCRIPTION =
+  'Browse completed Calgary roofing projects: roof replacements, hail repairs, asphalt shingles, siding, gutters & windows. Request a free estimate today.';
+const GALLERY_OG_TITLE =
+  'Calgary Roofing Projects & Photo Gallery | AeroDome Roofing';
+const GALLERY_CANONICAL_URL = `${SITE_DOMAIN}/gallery`;
+const GALLERY_OG_IMAGE_URL = `${SITE_DOMAIN}/images/services_aerial_roof.jpg`;
+const GALLERY_OG_IMAGE_ALT =
+  'Completed residential shingle roof replacement aerial view Calgary';
+
+const gallerySchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ImageGallery',
+      '@id': `${GALLERY_CANONICAL_URL}#webpage`,
+      url: GALLERY_CANONICAL_URL,
+      name: GALLERY_PAGE_TITLE,
+      description: GALLERY_PAGE_DESCRIPTION,
+      about: {
+        '@id': `${SITE_DOMAIN}/#business`
+      },
+      image: galleryProjects.map((project) => ({
+        '@type': 'ImageObject',
+        contentUrl: `${SITE_DOMAIN}${project.image}`,
+        name: project.title,
+        description: project.imageAlt || project.title
+      }))
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${SITE_DOMAIN}/`
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Gallery',
+          item: GALLERY_CANONICAL_URL
+        }
+      ]
+    }
+  ]
+};
 
 export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState(galleryCategories[0] || 'All Projects');
 
+  // Detach static Home <head> tags while GalleryPage is mounted to prevent duplicates
+  useEffect(() => {
+    const staticHomeNodes = Array.from(
+      document.head.querySelectorAll('[data-static-home="true"]')
+    );
+    staticHomeNodes.forEach((node) => node.remove());
+
+    return () => {
+      staticHomeNodes.forEach((node) => {
+        if (!document.head.contains(node)) {
+          document.head.appendChild(node);
+        }
+      });
+    };
+  }, []);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.title = GALLERY_PAGE_TITLE;
   }, []);
 
   // Filter projects by active tab
@@ -38,6 +106,37 @@ export default function GalleryPage() {
 
   return (
     <div className="gallery-page-wrapper">
+      <title>{GALLERY_PAGE_TITLE}</title>
+      <meta name="description" content={GALLERY_PAGE_DESCRIPTION} />
+      <link rel="canonical" href={GALLERY_CANONICAL_URL} />
+      <meta name="robots" content="index, follow" />
+
+      {/* Open Graph */}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="AeroDome Roofing" />
+      <meta property="og:locale" content="en_CA" />
+      <meta property="og:url" content={GALLERY_CANONICAL_URL} />
+      <meta property="og:title" content={GALLERY_OG_TITLE} />
+      <meta property="og:description" content={GALLERY_PAGE_DESCRIPTION} />
+      <meta property="og:image" content={GALLERY_OG_IMAGE_URL} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="896" />
+      <meta property="og:image:alt" content={GALLERY_OG_IMAGE_ALT} />
+
+      {/* Twitter Card */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={GALLERY_OG_TITLE} />
+      <meta name="twitter:description" content={GALLERY_PAGE_DESCRIPTION} />
+      <meta name="twitter:image" content={GALLERY_OG_IMAGE_URL} />
+      <meta name="twitter:image:alt" content={GALLERY_OG_IMAGE_ALT} />
+
+      {/* Structured Data (JSON-LD) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(gallerySchema).replace(/</g, '\\u003c')
+        }}
+      />
       
       {/* ========================================================================= */}
       {/* 1. HERO SECTION WITH BREADCRUMB & DARK OVERLAY                            */}
@@ -47,6 +146,9 @@ export default function GalleryPage() {
           <img 
             src={galleryHero.bgImage} 
             alt={galleryHero.bgImageAlt} 
+            width={galleryHero.bgImageWidth}
+            height={galleryHero.bgImageHeight}
+            fetchPriority="high"
             className="gallery-hero-img"
           />
           <div className="gallery-hero-overlay"></div>
@@ -100,14 +202,16 @@ export default function GalleryPage() {
 
           {/* Project Grid */}
           <div className="gallery-projects-grid">
-            {filteredProjects.map((project) => (
+            {filteredProjects.map((project, index) => (
               <div key={project.id} className="gallery-project-card">
                 <div className="gallery-card-img-wrap">
                   <img 
                     src={project.image} 
                     alt={project.imageAlt || project.title} 
+                    width={project.imageWidth}
+                    height={project.imageHeight}
                     className="gallery-card-img"
-                    loading="lazy"
+                    loading={index === 0 ? 'eager' : 'lazy'}
                   />
                 </div>
 

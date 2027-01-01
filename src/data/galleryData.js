@@ -13,7 +13,9 @@ export const galleryHero = {
   subtitle:
     "Roof replacements, hail damage repairs, siding, and exteriors across NW, NE, SE, and SW Calgary.",
   bgImage: "/images/services_aerial_roof.jpg",
-  bgImageAlt: "Completed roof replacement aerial view Calgary"
+  bgImageAlt: "Completed roof replacement aerial view Calgary",
+  bgImageWidth: 1200,
+  bgImageHeight: 896
 };
 
 export const galleryCategories = [
@@ -31,8 +33,10 @@ export const galleryProjects = [
     category: "Roof Replacement",
     categories: ["All Projects", "Roof Replacement", "Asphalt Shingle Roofs"],
     categoryLabel: "RESIDENTIAL ROOFING",
-    image: "/images/about_residential_home.jpg",
+    image: "/about_residential_home.jpg",
     imageAlt: "Class 4 shingle roof replacement NW Calgary",
+    imageWidth: 1376,
+    imageHeight: 768,
     caption: "Full roof replacement with Class 4 impact resistant shingles in NW Calgary, finished with synthetic underlayment and custom drip edge flashing."
   },
   {
@@ -43,6 +47,8 @@ export const galleryProjects = [
     categoryLabel: "ASPHALT SHINGLES",
     image: "/images/after_roof.jpg",
     imageAlt: "IKO Dynasty shingle roof installation Calgary",
+    imageWidth: 1200,
+    imageHeight: 896,
     caption: "Asphalt shingle roof installation with IKO Dynasty shingles, Calgary. Architectural profile, completed by our in-house crew."
   },
   {
@@ -53,6 +59,8 @@ export const galleryProjects = [
     categoryLabel: "HAIL RESTORATION",
     image: "/images/before_hail.jpg",
     imageAlt: "Hail damage roof repair with ridge cap replacement NE Calgary",
+    imageWidth: 1200,
+    imageHeight: 896,
     caption: "Hail damage roof repair with impact resistant shingles, NE Calgary, replacing fractured ridge caps, damaged vents, and dented flashings."
   },
   {
@@ -63,6 +71,8 @@ export const galleryProjects = [
     categoryLabel: "RESIDENTIAL ROOFING",
     image: "/images/services_aerial_roof.jpg",
     imageAlt: "Owens Corning Duration shingle roof SW Calgary",
+    imageWidth: 1200,
+    imageHeight: 896,
     caption: "Complete roof replacement with Owens Corning Duration shingles in SW Calgary, including ice and water shield and ridge ventilation."
   },
   {
@@ -73,6 +83,8 @@ export const galleryProjects = [
     categoryLabel: "IN-HOUSE CREW",
     image: "/images/hero-bg.webp",
     imageAlt: "Asphalt shingle roof replacement crew SE Calgary",
+    imageWidth: 1672,
+    imageHeight: 941,
     caption: "In-progress asphalt shingle roof replacement in SE Calgary, installed by our in-house crew to Alberta building code and manufacturer nailing standards."
   },
   {
@@ -83,6 +95,8 @@ export const galleryProjects = [
     categoryLabel: "INSPECTION & REPAIR",
     image: "/images/service_crew.jpg",
     imageAlt: "Roof leak inspection and repair NW Calgary",
+    imageWidth: 1200,
+    imageHeight: 896,
     caption: "Roof inspection and leak detection in NW Calgary, followed by targeted roof repair to stop moisture entry without a full re-roof."
   },
   {
@@ -93,6 +107,8 @@ export const galleryProjects = [
     categoryLabel: "EAVESTROUGHS",
     image: "/images/service_gutters.jpg",
     imageAlt: "Seamless aluminum gutter installation Airdrie",
+    imageWidth: 1200,
+    imageHeight: 896,
     caption: "Seamless gutter installation with heavy-gauge aluminum and leaf guard screening in Airdrie, routing storm runoff away from the foundation."
   },
   {
@@ -103,6 +119,8 @@ export const galleryProjects = [
     categoryLabel: "FIBER CEMENT",
     image: "/images/services_siding_living.jpg",
     imageAlt: "James Hardie siding and trim installation Cochrane",
+    imageWidth: 1200,
+    imageHeight: 896,
     caption: "James Hardie siding and trim installation in Cochrane, built for Alberta hail, driving rain, and freeze-thaw cycles."
   },
   {
@@ -113,6 +131,8 @@ export const galleryProjects = [
     categoryLabel: "WINDOWS & TRIM",
     image: "/images/service_windows.jpg",
     imageAlt: "Energy efficient window replacement Okotoks",
+    imageWidth: 1376,
+    imageHeight: 768,
     caption: "Window replacement with insulated flashing integration in Okotoks, sealed for Alberta winter temperature swings."
   },
   {
@@ -123,6 +143,8 @@ export const galleryProjects = [
     categoryLabel: "STORM MITIGATION",
     image: "/images/hero-bg.webp",
     imageAlt: "Storm damage roof replacement Chestermere",
+    imageWidth: 1672,
+    imageHeight: 941,
     caption: "Storm damage roof replacement in Chestermere after summer hail, with decking repairs, impact resistant shingles, and insurance documentation."
   }
 ];
