@@ -13,7 +13,7 @@ const SITEMAP_PATH = path.join(PUBLIC_DIR, 'sitemap.xml');
 const CORE_PAGES = [
   {
     name: 'Home',
-    title: 'Calgary Roofing Contractor | Roof Replacement | AeroDome',
+    title: 'Calgary Roofing Contractor | AeroDome Roofing',
     description:
       'Calgary roof replacement, roof repair, hail damage & storm roofing by AeroDome. Free roof inspection, 10-yr warranty, claim help. Call +1 333 456789.'
   },
