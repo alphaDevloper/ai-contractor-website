@@ -8,6 +8,11 @@ export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    // Remove any prerendered static route <head> tags once React handles routing
+    document.head
+      .querySelectorAll('[data-static-route="true"]')
+      .forEach((node) => node.remove());
+
     // 1. Scroll to top or anchor element
     if (hash) {
       const id = hash.replace('#', '');
