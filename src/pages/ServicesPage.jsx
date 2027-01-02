@@ -17,8 +17,11 @@ import {
   Heart, 
   ShieldCheck, 
   Clock, 
-  Calendar 
+  Calendar,
+  AlertCircle,
+  Loader2
 } from 'lucide-react';
+import { useWeb3ContactForm } from '../hooks/useWeb3ContactForm';
 import TickerRibbon from '../components/TickerRibbon';
 import { 
   servicesHero, 
@@ -116,20 +119,22 @@ export default function ServicesPage() {
     }
   }, [location]);
 
-  // Lead form state for bottom CTA
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    phone: '',
-    service: 'Residential Roof Replacement'
+  // Lead form hook (Web3Forms) for bottom CTA
+  const {
+    register,
+    onSubmit: handleFormSubmit,
+    errors,
+    isSubmitting,
+    isSuccess: submitted,
+    errorMessage,
+    lastSubmittedData,
+  } = useWeb3ContactForm({
+    fromName: 'AeroDome Roofing Calgary Services Page',
+    subject: 'New Estimate Request (Services Page) — AeroDome Roofing Calgary',
+    defaultValues: {
+      service: 'Residential Roof Replacement',
+    },
   });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.firstName || !formData.phone) return;
-    setSubmitted(true);
-  };
 
   const getIcon = (iconName) => {
     switch (iconName) {
@@ -470,22 +475,34 @@ export default function ServicesPage() {
                     <CheckCircle2 size={48} color="#10B981" style={{ margin: '0 auto 12px auto' }} />
                     <h3 style={{ color: '#FFFFFF', fontSize: '1.4rem', marginBottom: '8px' }}>Estimate Requested!</h3>
                     <p style={{ color: '#CBD5E1', fontSize: '0.9rem' }}>
-                      Thank you, <strong>{formData.firstName}</strong>. Nolan Thrace or our senior estimator will call you at <strong>{formData.phone}</strong> within 15 minutes.
+                      Thank you, <strong>{lastSubmittedData.firstName}</strong>. Nolan Thrace or our senior estimator will call you at <strong>{lastSubmittedData.phone}</strong> within 15 minutes.
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleFormSubmit}>
+                    <input
+                      type="checkbox"
+                      className="hidden"
+                      style={{ display: 'none' }}
+                      {...register('botcheck')}
+                    />
+
+                    {(errorMessage || Object.keys(errors).length > 0) && (
+                      <div className="contact-error-alert" style={{ marginBottom: '12px' }} role="alert">
+                        <AlertCircle size={16} />
+                        <span>{Object.values(errors)[0]?.message || errorMessage}</span>
+                      </div>
+                    )}
+
                     <div className="form-row-2">
                       <div className="form-group">
                         <label className="form-label-white" htmlFor="serv-first-name">First Name *</label>
                         <input 
                           type="text" 
                           id="serv-first-name" 
-                          required 
                           placeholder="John" 
                           className="form-control-dark"
-                          value={formData.firstName}
-                          onChange={(e) => setFormData({...formData, firstName: e.target.value})}
+                          {...register('firstName', { required: 'Please enter your first name' })}
                         />
                       </div>
                       <div className="form-group">
@@ -495,8 +512,7 @@ export default function ServicesPage() {
                           id="serv-last-name" 
                           placeholder="Smith" 
                           className="form-control-dark"
-                          value={formData.lastName}
-                          onChange={(e) => setFormData({...formData, lastName: e.target.value})}
+                          {...register('lastName')}
                         />
                       </div>
                     </div>
@@ -506,11 +522,9 @@ export default function ServicesPage() {
                       <input 
                         type="tel" 
                         id="serv-phone-num" 
-                        required 
                         placeholder="(403) 555-0199" 
                         className="form-control-dark"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                        {...register('phone', { required: 'Please enter your phone number' })}
                       />
                     </div>
 
@@ -519,8 +533,7 @@ export default function ServicesPage() {
                       <select 
                         id="serv-service-select"
                         className="form-control-dark"
-                        value={formData.service}
-                        onChange={(e) => setFormData({...formData, service: e.target.value})}
+                        {...register('service')}
                       >
                         <option value="Residential Roof Replacement">Residential Roof Replacement</option>
                         <option value="Metal Roofing">Metal Roofing</option>
@@ -536,9 +549,19 @@ export default function ServicesPage() {
                       type="submit" 
                       className="btn-orange" 
                       style={{ width: '100%', marginTop: '8px' }}
+                      disabled={isSubmitting}
                     >
-                      <span>{servicesCta.formButton}</span>
-                      <ChevronRight size={18} />
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 size={18} className="animate-spin" />
+                          <span>SENDING...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{servicesCta.formButton}</span>
+                          <ChevronRight size={18} />
+                        </>
+                      )}
                     </button>
 
                     <div className="hero-form-microcopy">

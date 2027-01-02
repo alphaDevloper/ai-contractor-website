@@ -13,9 +13,11 @@ import {
   ArrowRight, 
   ChevronRight,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  Loader2
 } from 'lucide-react';
 import { getServiceDetail, servicesShowcase, SITE_DOMAIN } from '../data/servicesData';
+import { useWeb3ContactForm } from '../hooks/useWeb3ContactForm';
 import logoImg from '../assets/logo.png';
 
 export default function ServiceDetailPage() {
@@ -61,32 +63,34 @@ export default function ServiceDetailPage() {
     setOpenFaqIndex(openFaqIndex === index ? -1 : index);
   };
 
-  // Estimate Form State
-  const [formData, setFormData] = useState({
-    firstName: '',
-    phone: '',
-    email: '',
-    serviceRequested: service ? service.title : 'Roofing & Exteriors',
-    consent: true
+  // Estimate Form Hook (Web3Forms)
+  const {
+    register,
+    onSubmit: handleFormSubmit,
+    reset: resetEstimateForm,
+    setValue,
+    errors,
+    isSubmitting,
+    isSuccess: submitted,
+    errorMessage,
+    lastSubmittedData,
+  } = useWeb3ContactForm({
+    fromName: 'AeroDome Roofing Calgary Service Detail',
+    subject: `New Estimate Request (${service ? service.title : 'Service Page'}) — AeroDome Roofing`,
+    defaultValues: {
+      serviceRequested: service ? service.title : 'Roofing & Exteriors',
+      consent: true,
+    },
   });
-  const [submitted, setSubmitted] = useState(false);
 
   // Update selected service in form when serviceId changes
   useEffect(() => {
     if (service) {
-      setFormData(prev => ({
-        ...prev,
-        serviceRequested: service.title
-      }));
-      setSubmitted(false);
+      resetEstimateForm();
+      setValue('serviceRequested', service.title);
+      setValue('consent', true);
     }
   }, [serviceId]);
-
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.firstName || !formData.phone) return;
-    setSubmitted(true);
-  };
 
   // Helper to render icon for "Why Aerodome" cards
   const renderWhyIcon = (iconName) => {
@@ -553,23 +557,35 @@ export default function ServiceDetailPage() {
                     <CheckCircle2 size={46} color="#10B981" />
                     <h4>Estimate Request Received!</h4>
                     <p>
-                      Thank you, <strong>{formData.firstName}</strong>. Nolan Thrace or our senior 
-                      estimator will contact you at <strong>{formData.phone}</strong> within 15 minutes.
+                      Thank you, <strong>{lastSubmittedData.firstName}</strong>. Nolan Thrace or our senior 
+                      estimator will contact you at <strong>{lastSubmittedData.phone}</strong> within 15 minutes.
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleFormSubmit} className="lead-form-fields">
+                    <input
+                      type="checkbox"
+                      className="hidden"
+                      style={{ display: 'none' }}
+                      {...register('botcheck')}
+                    />
+
+                    {(errorMessage || Object.keys(errors).length > 0) && (
+                      <div className="contact-error-alert" style={{ marginBottom: '12px' }} role="alert">
+                        <AlertCircle size={16} />
+                        <span>{Object.values(errors)[0]?.message || errorMessage}</span>
+                      </div>
+                    )}
+
                     <div className="form-row-2">
                       <div className="form-field">
                         <label htmlFor="detail-first-name" className="form-label-white">First Name *</label>
                         <input 
                           type="text" 
                           id="detail-first-name" 
-                          required 
                           placeholder="Your Name" 
                           className="form-control-dark"
-                          value={formData.firstName}
-                          onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                          {...register('firstName', { required: 'Please enter your first name' })}
                         />
                       </div>
                       <div className="form-field">
@@ -577,11 +593,9 @@ export default function ServiceDetailPage() {
                         <input 
                           type="tel" 
                           id="detail-phone" 
-                          required 
                           placeholder="(403) 000-0000" 
                           className="form-control-dark"
-                          value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          {...register('phone', { required: 'Please enter your phone number' })}
                         />
                       </div>
                     </div>
@@ -593,8 +607,12 @@ export default function ServiceDetailPage() {
                         id="detail-email" 
                         placeholder="you@example.com" 
                         className="form-control-dark"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        {...register('email', {
+                          pattern: {
+                            value: /^\S+@\S+$/i,
+                            message: 'Please enter a valid email address',
+                          },
+                        })}
                       />
                     </div>
 
@@ -603,8 +621,7 @@ export default function ServiceDetailPage() {
                       <select 
                         id="detail-service-select" 
                         className="form-control-dark"
-                        value={formData.serviceRequested}
-                        onChange={(e) => setFormData({ ...formData, serviceRequested: e.target.value })}
+                        {...register('serviceRequested')}
                       >
                         {servicesShowcase.map((s) => (
                           <option key={s.id} value={s.title}>{s.title}</option>
@@ -617,19 +634,26 @@ export default function ServiceDetailPage() {
                       <input 
                         type="checkbox" 
                         id="detail-consent" 
-                        checked={formData.consent}
-                        onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
                         className="field-checkbox"
-                        required
+                        {...register('consent', { required: 'Please agree to receive communications' })}
                       />
                       <label htmlFor="detail-consent" className="consent-text">
                         I agree to receive communications regarding my estimate request. Message and data rates may apply. Reply STOP to cancel.
                       </label>
                     </div>
 
-                    <button type="submit" className="btn-orange btn-submit-full">
-                      <span>GET MY FREE ESTIMATE</span>
-                      <ArrowRight size={18} />
+                    <button type="submit" className="btn-orange btn-submit-full" disabled={isSubmitting}>
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 size={18} className="animate-spin" />
+                          <span>SENDING...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>GET MY FREE ESTIMATE</span>
+                          <ArrowRight size={18} />
+                        </>
+                      )}
                     </button>
 
                     <div className="hero-form-microcopy">

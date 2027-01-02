@@ -11,8 +11,11 @@ import {
   HardHat, 
   Flag, 
   Eye,
-  Check
+  Check,
+  AlertCircle,
+  Loader2
 } from 'lucide-react';
+import { useWeb3ContactForm } from '../hooks/useWeb3ContactForm';
 import heroHouseImg from '../assets/about_residential_home.jpg';
 import founderImg from '../assets/owner.webp';
 import logoImg from '../assets/logo.png';
@@ -163,16 +166,22 @@ const aboutPageSchema = {
 };
 
 export default function AboutPage() {
-  // Lead form state for the bottom CTA card
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    phone: '',
-    email: '',
-    service: 'Residential Roof Replacement',
-    address: ''
+  // Lead form hook (Web3Forms) for the bottom CTA card
+  const {
+    register,
+    onSubmit: handleFormSubmit,
+    errors,
+    isSubmitting,
+    isSuccess: submitted,
+    errorMessage,
+    lastSubmittedData,
+  } = useWeb3ContactForm({
+    fromName: 'AeroDome Roofing Calgary About Page',
+    subject: 'New Estimate Request (About Page) — AeroDome Roofing Calgary',
+    defaultValues: {
+      service: 'Residential Roof Replacement',
+    },
   });
-  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -191,12 +200,6 @@ export default function AboutPage() {
       });
     };
   }, []);
-
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.firstName || !formData.phone) return;
-    setSubmitted(true);
-  };
 
   return (
     <div className="about-exact-page">
@@ -555,21 +558,33 @@ export default function AboutPage() {
                 <div className="form-success-box">
                   <CheckCircle size={44} color="#10B981" />
                   <h3>Estimate Request Sent!</h3>
-                  <p>Thanks, {formData.firstName}. Nolan Thrace or our senior estimator will call you at <strong>{formData.phone}</strong> within 15 minutes.</p>
+                  <p>Thanks, {lastSubmittedData.firstName}. Nolan Thrace or our senior estimator will call you at <strong>{lastSubmittedData.phone}</strong> within 15 minutes.</p>
                 </div>
               ) : (
                 <form onSubmit={handleFormSubmit}>
+                  <input
+                    type="checkbox"
+                    className="hidden"
+                    style={{ display: 'none' }}
+                    {...register('botcheck')}
+                  />
+
+                  {(errorMessage || Object.keys(errors).length > 0) && (
+                    <div className="contact-error-alert" style={{ marginBottom: '12px' }} role="alert">
+                      <AlertCircle size={16} />
+                      <span>{Object.values(errors)[0]?.message || errorMessage}</span>
+                    </div>
+                  )}
+
                   <div className="form-row-2">
                     <div className="form-group">
                       <label className="form-label-white" htmlFor="about-first-name">First Name *</label>
                       <input 
                         type="text" 
                         id="about-first-name" 
-                        required 
                         placeholder="John" 
                         className="form-control-dark"
-                        value={formData.firstName}
-                        onChange={(e) => setFormData({...formData, firstName: e.target.value})}
+                        {...register('firstName', { required: 'Please enter your first name' })}
                       />
                     </div>
                     <div className="form-group">
@@ -579,8 +594,7 @@ export default function AboutPage() {
                         id="about-last-name" 
                         placeholder="Smith" 
                         className="form-control-dark"
-                        value={formData.lastName}
-                        onChange={(e) => setFormData({...formData, lastName: e.target.value})}
+                        {...register('lastName')}
                       />
                     </div>
                   </div>
@@ -591,11 +605,9 @@ export default function AboutPage() {
                       <input 
                         type="tel" 
                         id="about-phone-input" 
-                        required 
                         placeholder="(403) 555-0192" 
                         className="form-control-dark"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                        {...register('phone', { required: 'Please enter your phone number' })}
                       />
                     </div>
                     <div className="form-group">
@@ -605,8 +617,12 @@ export default function AboutPage() {
                         id="about-email-input" 
                         placeholder="john@example.com" 
                         className="form-control-dark"
-                        value={formData.email}
-                        onChange={(e) => setFormData({...formData, email: e.target.value})}
+                        {...register('email', {
+                          pattern: {
+                            value: /^\S+@\S+$/i,
+                            message: 'Please enter a valid email address',
+                          },
+                        })}
                       />
                     </div>
                   </div>
@@ -616,8 +632,7 @@ export default function AboutPage() {
                     <select 
                       id="about-service-select" 
                       className="form-control-dark"
-                      value={formData.service}
-                      onChange={(e) => setFormData({...formData, service: e.target.value})}
+                      {...register('service')}
                     >
                       <option value="Residential Roof Replacement">Residential Roof Replacement</option>
                       <option value="Hail & Storm Damage Restoration">Hail & Storm Damage Restoration</option>
@@ -630,9 +645,18 @@ export default function AboutPage() {
                   </div>
 
 
-                  <button type="submit" className="btn-orange" style={{ width: '100%', marginTop: '8px' }}>
-                    <span>{aboutCta.submitBtn}</span>
-                    <ChevronRight size={20} />
+                  <button type="submit" className="btn-orange" style={{ width: '100%', marginTop: '8px' }} disabled={isSubmitting}>
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 size={18} className="animate-spin" />
+                        <span>SENDING...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>{aboutCta.submitBtn}</span>
+                        <ChevronRight size={20} />
+                      </>
+                    )}
                   </button>
 
                   <div className="hero-form-microcopy">

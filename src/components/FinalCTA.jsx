@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { Phone, ChevronRight, CheckCircle, ShieldCheck } from 'lucide-react';
+import React from 'react';
+import { Phone, ChevronRight, CheckCircle, ShieldCheck, AlertCircle, Loader2 } from 'lucide-react';
 import Logo from "../assets/logo.png";
 import { finalCtaContent } from '../data/homepageData';
+import { useWeb3ContactForm } from '../hooks/useWeb3ContactForm';
 
 export default function FinalCTA({
   customEyebrow,
@@ -10,20 +11,21 @@ export default function FinalCTA({
   customButtonText
 }) {
   const { eyebrow, heading, desc, phoneLabel, phone, phoneHref, formCard } = finalCtaContent;
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    phone: '',
-    email: '',
-    service: 'Residential Roof Replacement'
+  const {
+    register,
+    onSubmit,
+    errors,
+    isSubmitting,
+    isSuccess,
+    errorMessage,
+    lastSubmittedData,
+  } = useWeb3ContactForm({
+    fromName: 'AeroDome Roofing Calgary Website',
+    subject: 'New Free Estimate Request — AeroDome Roofing Calgary',
+    defaultValues: {
+      service: 'Residential Roof Replacement',
+    },
   });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.firstName || !formData.phone) return;
-    setSubmitted(true);
-  };
 
   return (
     <section className="section-padding final-cta-section" id="final-cta">
@@ -72,25 +74,39 @@ export default function FinalCTA({
                 {formCard.subtitle}
               </p>
 
-              {submitted ? (
+              {isSuccess ? (
                 <div className="form-success-box">
                   <CheckCircle size={44} color="#10B981" />
                   <h3>Estimate Request Sent!</h3>
-                  <p>Thanks, {formData.firstName}. We will call you at <strong>{formData.phone}</strong> shortly to confirm your inspection.</p>
+                  <p>Thanks, {lastSubmittedData.firstName}. We will call you at <strong>{lastSubmittedData.phone}</strong> shortly to confirm your inspection.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={onSubmit}>
+                  <input
+                    type="checkbox"
+                    className="hidden"
+                    style={{ display: 'none' }}
+                    {...register('botcheck')}
+                  />
+
+                  {(errorMessage || Object.keys(errors).length > 0) && (
+                    <div className="contact-error-alert" style={{ marginBottom: '12px' }} role="alert">
+                      <AlertCircle size={16} />
+                      <span>
+                        {Object.values(errors)[0]?.message || errorMessage}
+                      </span>
+                    </div>
+                  )}
+
                   <div className="form-row-2">
                     <div className="form-group">
                       <label className="form-label-white" htmlFor="cta-first-name">First Name *</label>
                       <input 
                         type="text" 
                         id="cta-first-name" 
-                        required 
                         placeholder="John" 
                         className="form-control-dark"
-                        value={formData.firstName}
-                        onChange={(e) => setFormData({...formData, firstName: e.target.value})}
+                        {...register('firstName', { required: 'Please enter your first name' })}
                       />
                     </div>
                     <div className="form-group">
@@ -100,8 +116,7 @@ export default function FinalCTA({
                         id="cta-last-name" 
                         placeholder="Smith" 
                         className="form-control-dark"
-                        value={formData.lastName}
-                        onChange={(e) => setFormData({...formData, lastName: e.target.value})}
+                        {...register('lastName')}
                       />
                     </div>
                   </div>
@@ -111,11 +126,9 @@ export default function FinalCTA({
                     <input 
                       type="tel" 
                       id="cta-phone-num" 
-                      required 
                       placeholder="(403) 555-0192" 
                       className="form-control-dark"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                      {...register('phone', { required: 'Please enter your phone number' })}
                     />
                   </div>
 
@@ -126,8 +139,12 @@ export default function FinalCTA({
                       id="cta-email-addr" 
                       placeholder="john@example.com" 
                       className="form-control-dark"
-                      value={formData.email}
-                      onChange={(e) => setFormData({...formData, email: e.target.value})}
+                      {...register('email', {
+                        pattern: {
+                          value: /^\S+@\S+$/i,
+                          message: 'Please enter a valid email address',
+                        },
+                      })}
                     />
                   </div>
 
@@ -136,8 +153,7 @@ export default function FinalCTA({
                     <select 
                       id="cta-service-sel" 
                       className="form-control-dark"
-                      value={formData.service}
-                      onChange={(e) => setFormData({...formData, service: e.target.value})}
+                      {...register('service')}
                     >
                       <option value="Residential Roof Replacement">Residential Roof Replacement</option>
                       <option value="Hail & Storm Damage Restoration">Hail & Storm Damage Restoration</option>
@@ -147,9 +163,18 @@ export default function FinalCTA({
                     </select>
                   </div>
 
-                  <button type="submit" className="btn-orange" style={{ width: '100%', marginTop: '8px' }}>
-                    <span>{customButtonText || formCard.submitLabel}</span>
-                    <ChevronRight size={20} />
+                  <button type="submit" className="btn-orange" style={{ width: '100%', marginTop: '8px' }} disabled={isSubmitting}>
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 size={18} className="animate-spin" />
+                        <span>SENDING...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>{customButtonText || formCard.submitLabel}</span>
+                        <ChevronRight size={20} />
+                      </>
+                    )}
                   </button>
 
                   <div className="hero-form-microcopy">

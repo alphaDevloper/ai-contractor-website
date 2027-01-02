@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Phone, ArrowRight, ShieldCheck, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { galleryHero, galleryCategories, galleryProjects, galleryCta } from '../data/galleryData';
 import { SITE_DOMAIN } from '../data/servicesData';
+import { useWeb3ContactForm } from '../hooks/useWeb3ContactForm';
 import TickerRibbon from '../components/TickerRibbon';
 import logoImg from '../assets/logo.png';
 
@@ -88,21 +89,23 @@ export default function GalleryPage() {
         (project.categories && project.categories.includes(activeCategory))
       );
 
-  // Bottom lead capture form state
-  const [formData, setFormData] = useState({
-    firstName: '',
-    phone: '',
-    email: '',
-    serviceRequested: 'Residential Roofing',
-    consent: true
+  // Bottom lead capture form hook (Web3Forms)
+  const {
+    register,
+    onSubmit: handleFormSubmit,
+    errors,
+    isSubmitting,
+    isSuccess: submitted,
+    errorMessage,
+    lastSubmittedData,
+  } = useWeb3ContactForm({
+    fromName: 'AeroDome Roofing Calgary Gallery Page',
+    subject: 'New Estimate Request (Gallery Page) — AeroDome Roofing Calgary',
+    defaultValues: {
+      serviceRequested: 'Residential Roofing',
+      consent: true,
+    },
   });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.firstName || !formData.phone) return;
-    setSubmitted(true);
-  };
 
   return (
     <div className="gallery-page-wrapper">
@@ -278,23 +281,35 @@ export default function GalleryPage() {
                     <CheckCircle2 size={46} color="#10B981" />
                     <h4>Estimate Request Received!</h4>
                     <p>
-                      Thank you, <strong>{formData.firstName}</strong>. Nolan Thrace or our senior 
-                      estimator will contact you at <strong>{formData.phone}</strong> within 15 minutes.
+                      Thank you, <strong>{lastSubmittedData.firstName}</strong>. Nolan Thrace or our senior 
+                      estimator will contact you at <strong>{lastSubmittedData.phone}</strong> within 15 minutes.
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleFormSubmit} className="lead-form-fields">
+                    <input
+                      type="checkbox"
+                      className="hidden"
+                      style={{ display: 'none' }}
+                      {...register('botcheck')}
+                    />
+
+                    {(errorMessage || Object.keys(errors).length > 0) && (
+                      <div className="contact-error-alert" style={{ marginBottom: '12px' }} role="alert">
+                        <AlertCircle size={16} />
+                        <span>{Object.values(errors)[0]?.message || errorMessage}</span>
+                      </div>
+                    )}
+
                     <div className="form-row-2">
                       <div className="form-field">
                         <label htmlFor="gallery-first-name" className="form-label-white">First Name *</label>
                         <input 
                           type="text" 
                           id="gallery-first-name" 
-                          required 
                           placeholder="Your Name" 
                           className="form-control-dark"
-                          value={formData.firstName}
-                          onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                          {...register('firstName', { required: 'Please enter your first name' })}
                         />
                       </div>
                       <div className="form-field">
@@ -302,11 +317,9 @@ export default function GalleryPage() {
                         <input 
                           type="tel" 
                           id="gallery-phone" 
-                          required 
                           placeholder="(403) 000-0000" 
                           className="form-control-dark"
-                          value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          {...register('phone', { required: 'Please enter your phone number' })}
                         />
                       </div>
                     </div>
@@ -318,8 +331,12 @@ export default function GalleryPage() {
                         id="gallery-email" 
                         placeholder="you@example.com" 
                         className="form-control-dark"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        {...register('email', {
+                          pattern: {
+                            value: /^\S+@\S+$/i,
+                            message: 'Please enter a valid email address',
+                          },
+                        })}
                       />
                     </div>
 
@@ -328,8 +345,7 @@ export default function GalleryPage() {
                       <select 
                         id="gallery-service-select" 
                         className="form-control-dark"
-                        value={formData.serviceRequested}
-                        onChange={(e) => setFormData({ ...formData, serviceRequested: e.target.value })}
+                        {...register('serviceRequested')}
                       >
                         <option value="Residential Roofing">Residential Roofing</option>
                         <option value="Storm Damage Restoration">Storm Damage Restoration</option>
@@ -344,19 +360,26 @@ export default function GalleryPage() {
                       <input 
                         type="checkbox" 
                         id="gallery-consent" 
-                        checked={formData.consent}
-                        onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
                         className="field-checkbox"
-                        required
+                        {...register('consent', { required: 'Please agree to receive communications' })}
                       />
                       <label htmlFor="gallery-consent" className="consent-text">
                         I agree to receive communications regarding my estimate request. Message and data rates may apply. Reply STOP to cancel.
                       </label>
                     </div>
 
-                    <button type="submit" className="btn-orange btn-submit-full">
-                      <span>{galleryCta.formButton}</span>
-                      <ArrowRight size={18} />
+                    <button type="submit" className="btn-orange btn-submit-full" disabled={isSubmitting}>
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 size={18} className="animate-spin" />
+                          <span>SENDING...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{galleryCta.formButton}</span>
+                          <ArrowRight size={18} />
+                        </>
+                      )}
                     </button>
 
                     <div className="hero-form-microcopy">

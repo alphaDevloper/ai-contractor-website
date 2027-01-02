@@ -1,25 +1,26 @@
-import React, { useState } from 'react';
-import { Star, CheckCircle, ChevronRight, ShieldCheck, Zap } from 'lucide-react';
+import React from 'react';
+import { Star, CheckCircle, ChevronRight, ShieldCheck, Zap, AlertCircle, Loader2 } from 'lucide-react';
 import Herobg from "../assets/hero-bg.webp";
 import { heroContent } from '../data/homepageData';
+import { useWeb3ContactForm } from '../hooks/useWeb3ContactForm';
 
 export default function Hero() {
   const { eyebrow, headline, ratingText, ratingCount, checks, formCard } = heroContent;
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    phone: '',
-    email: '',
-    service: 'Residential Roof Replacement',
-    address: ''
+  const {
+    register,
+    onSubmit,
+    errors,
+    isSubmitting,
+    isSuccess,
+    errorMessage,
+    lastSubmittedData,
+  } = useWeb3ContactForm({
+    fromName: 'AeroDome Roofing Calgary Hero Form',
+    subject: 'New Hero Estimate Request — AeroDome Roofing Calgary',
+    defaultValues: {
+      service: 'Residential Roof Replacement',
+    },
   });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.firstName || !formData.phone) return;
-    setSubmitted(true);
-  };
 
   return (
     <section id="home" className="hero-section">
@@ -78,25 +79,39 @@ export default function Hero() {
                 {formCard.subtitle}
               </p>
 
-              {submitted ? (
+              {isSuccess ? (
                 <div className="form-success-box">
                   <CheckCircle size={44} color="#10B981" />
                   <h3>Estimate Request Sent!</h3>
-                  <p>Thanks, {formData.firstName}. Nolan Thrace or our senior estimator will call you at <strong>{formData.phone}</strong> within 15 minutes.</p>
+                  <p>Thanks, {lastSubmittedData.firstName}. Nolan Thrace or our senior estimator will call you at <strong>{lastSubmittedData.phone}</strong> within 15 minutes.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={onSubmit}>
+                  <input
+                    type="checkbox"
+                    className="hidden"
+                    style={{ display: 'none' }}
+                    {...register('botcheck')}
+                  />
+
+                  {(errorMessage || Object.keys(errors).length > 0) && (
+                    <div className="contact-error-alert" style={{ marginBottom: '12px' }} role="alert">
+                      <AlertCircle size={16} />
+                      <span>
+                        {Object.values(errors)[0]?.message || errorMessage}
+                      </span>
+                    </div>
+                  )}
+
                   <div className="form-row-2">
                     <div className="form-group">
                       <label className="form-label-white" htmlFor="hero-first-name">First Name *</label>
                       <input 
                         type="text" 
                         id="hero-first-name" 
-                        required 
                         placeholder="John" 
                         className="form-control-dark"
-                        value={formData.firstName}
-                        onChange={(e) => setFormData({...formData, firstName: e.target.value})}
+                        {...register('firstName', { required: 'Please enter your first name' })}
                       />
                     </div>
                     <div className="form-group">
@@ -106,8 +121,7 @@ export default function Hero() {
                         id="hero-last-name" 
                         placeholder="Smith" 
                         className="form-control-dark"
-                        value={formData.lastName}
-                        onChange={(e) => setFormData({...formData, lastName: e.target.value})}
+                        {...register('lastName')}
                       />
                     </div>
                   </div>
@@ -118,11 +132,9 @@ export default function Hero() {
                       <input 
                         type="tel" 
                         id="hero-phone-input" 
-                        required 
                         placeholder="(403) 555-0192" 
                         className="form-control-dark"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                        {...register('phone', { required: 'Please enter your phone number' })}
                       />
                     </div>
                     <div className="form-group">
@@ -132,8 +144,12 @@ export default function Hero() {
                         id="hero-email-input" 
                         placeholder="john@example.com" 
                         className="form-control-dark"
-                        value={formData.email}
-                        onChange={(e) => setFormData({...formData, email: e.target.value})}
+                        {...register('email', {
+                          pattern: {
+                            value: /^\S+@\S+$/i,
+                            message: 'Please enter a valid email address',
+                          },
+                        })}
                       />
                     </div>
                   </div>
@@ -143,8 +159,7 @@ export default function Hero() {
                     <select 
                       id="hero-service-select" 
                       className="form-control-dark"
-                      value={formData.service}
-                      onChange={(e) => setFormData({...formData, service: e.target.value})}
+                      {...register('service')}
                     >
                       <option value="Residential Roof Replacement">Residential Roof Replacement</option>
                       <option value="Hail & Storm Damage Restoration">Hail & Storm Damage Restoration</option>
@@ -163,14 +178,22 @@ export default function Hero() {
                       id="hero-address-input" 
                       placeholder="e.g. Aspen Woods, Calgary" 
                       className="form-control-dark"
-                      value={formData.address}
-                      onChange={(e) => setFormData({...formData, address: e.target.value})}
+                      {...register('address')}
                     />
                   </div>
 
-                  <button type="submit" className="btn-orange" style={{ width: '100%', marginTop: '8px' }}>
-                    <span>{formCard.submitLabel}</span>
-                    <ChevronRight size={20} />
+                  <button type="submit" className="btn-orange" style={{ width: '100%', marginTop: '8px' }} disabled={isSubmitting}>
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 size={18} className="animate-spin" />
+                        <span>SENDING...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>{formCard.submitLabel}</span>
+                        <ChevronRight size={20} />
+                      </>
+                    )}
                   </button>
 
                   <div className="hero-form-microcopy">

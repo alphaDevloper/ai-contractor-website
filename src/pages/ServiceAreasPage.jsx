@@ -9,8 +9,11 @@ import {
   ArrowRight, 
   ShieldCheck, 
   CheckCircle2,
-  ExternalLink
+  ExternalLink,
+  AlertCircle,
+  Loader2
 } from 'lucide-react';
+import { useWeb3ContactForm } from '../hooks/useWeb3ContactForm';
 import { 
   serviceAreasHubSeo,
   serviceAreasHero, 
@@ -108,22 +111,24 @@ export default function ServiceAreasPage() {
     document.title = serviceAreasHubSeo.title;
   }, []);
 
-  // Lead Form State
-  const [formData, setFormData] = useState({
-    fullName: '',
-    phone: '',
-    email: '',
-    serviceRequested: 'Residential Roofing',
-    isCommercial: false,
-    consent: true
+  // Lead Form Hook (Web3Forms)
+  const {
+    register,
+    onSubmit: handleFormSubmit,
+    errors,
+    isSubmitting,
+    isSuccess: submitted,
+    errorMessage,
+    lastSubmittedData,
+  } = useWeb3ContactForm({
+    fromName: 'AeroDome Roofing Calgary Service Areas',
+    subject: 'New Estimate Request (Service Areas Hub) — AeroDome Roofing Calgary',
+    defaultValues: {
+      serviceRequested: 'Residential Roofing',
+      isCommercial: false,
+      consent: true,
+    },
   });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.fullName || !formData.phone) return;
-    setSubmitted(true);
-  };
 
   const renderHighlightIcon = (iconName) => {
     switch (iconName) {
@@ -405,23 +410,35 @@ export default function ServiceAreasPage() {
                     <CheckCircle2 size={46} color="#10B981" />
                     <h4>Estimate Request Received!</h4>
                     <p>
-                      Thank you, <strong>{formData.fullName}</strong>. Our senior 
-                      estimator will contact you at <strong>{formData.phone}</strong> shortly.
+                      Thank you, <strong>{lastSubmittedData.fullName}</strong>. Our senior 
+                      estimator will contact you at <strong>{lastSubmittedData.phone}</strong> shortly.
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleFormSubmit} className="lead-form-fields">
+                    <input
+                      type="checkbox"
+                      className="hidden"
+                      style={{ display: 'none' }}
+                      {...register('botcheck')}
+                    />
+
+                    {(errorMessage || Object.keys(errors).length > 0) && (
+                      <div className="contact-error-alert" style={{ marginBottom: '12px' }} role="alert">
+                        <AlertCircle size={16} />
+                        <span>{Object.values(errors)[0]?.message || errorMessage}</span>
+                      </div>
+                    )}
+
                     <div className="form-row-2">
                       <div className="form-field">
                         <label htmlFor="areas-full-name" className="form-label-white">Your Name *</label>
                         <input 
                           type="text" 
                           id="areas-full-name" 
-                          required 
                           placeholder="Your Name" 
                           className="form-control-dark"
-                          value={formData.fullName}
-                          onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                          {...register('fullName', { required: 'Please enter your name' })}
                         />
                       </div>
                       <div className="form-field">
@@ -429,11 +446,9 @@ export default function ServiceAreasPage() {
                         <input 
                           type="tel" 
                           id="areas-phone" 
-                          required 
                           placeholder="Phone Number" 
                           className="form-control-dark"
-                          value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          {...register('phone', { required: 'Please enter your phone number' })}
                         />
                       </div>
                     </div>
@@ -445,8 +460,12 @@ export default function ServiceAreasPage() {
                         id="areas-email" 
                         placeholder="Email Address" 
                         className="form-control-dark"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        {...register('email', {
+                          pattern: {
+                            value: /^\S+@\S+$/i,
+                            message: 'Please enter a valid email address',
+                          },
+                        })}
                       />
                     </div>
 
@@ -455,8 +474,7 @@ export default function ServiceAreasPage() {
                       <select 
                         id="areas-service-select" 
                         className="form-control-dark"
-                        value={formData.serviceRequested}
-                        onChange={(e) => setFormData({ ...formData, serviceRequested: e.target.value })}
+                        {...register('serviceRequested')}
                       >
                         {servicesShowcase.map((s) => (
                           <option key={s.id} value={s.title}>{s.title}</option>
@@ -471,9 +489,8 @@ export default function ServiceAreasPage() {
                       <input 
                         type="checkbox" 
                         id="areas-commercial" 
-                        checked={formData.isCommercial}
-                        onChange={(e) => setFormData({ ...formData, isCommercial: e.target.checked })}
                         className="field-checkbox"
+                        {...register('isCommercial')}
                       />
                       <label htmlFor="areas-commercial" className="consent-text">
                         Commercial
@@ -484,19 +501,26 @@ export default function ServiceAreasPage() {
                       <input 
                         type="checkbox" 
                         id="areas-consent" 
-                        checked={formData.consent}
-                        onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
                         className="field-checkbox"
-                        required
+                        {...register('consent', { required: 'Please agree to receive communications' })}
                       />
                       <label htmlFor="areas-consent" className="consent-text">
                         I agree to receive communications from AeroDome Roofing at the phone number provided, including messages regarding my estimate request. Consent is not a condition of any purchase. Message and data rates may apply. Reply STOP to cancel.
                       </label>
                     </div>
 
-                    <button type="submit" className="btn-orange btn-submit-full">
-                      <span>{serviceAreaLeadSection.submitBtnText}</span>
-                      <ArrowRight size={18} />
+                    <button type="submit" className="btn-orange btn-submit-full" disabled={isSubmitting}>
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 size={18} className="animate-spin" />
+                          <span>SENDING...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{serviceAreaLeadSection.submitBtnText}</span>
+                          <ArrowRight size={18} />
+                        </>
+                      )}
                     </button>
 
                     <div className="hero-form-microcopy">

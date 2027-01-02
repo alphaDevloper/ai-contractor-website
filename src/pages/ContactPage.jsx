@@ -121,6 +121,7 @@ export default function ContactPage() {
     isSuccess: isMainSuccess,
     message: mainSuccessMessage,
     errorMessage: mainErrorMessage,
+    lastSubmittedData: mainSubmittedData,
   } = useWeb3ContactForm({
     fromName: 'AeroDome Roofing Calgary Website',
     subject: 'New Contact Inquiry — AeroDome Roofing Calgary',
@@ -137,13 +138,14 @@ export default function ContactPage() {
     isSuccess: isBottomSuccess,
     message: bottomSuccessMessage,
     errorMessage: bottomErrorMessage,
+    lastSubmittedData: bottomSubmittedData,
   } = useWeb3ContactForm({
     fromName: 'AeroDome Roofing Calgary Quick Estimate',
     subject: 'New Quick Estimate Request — AeroDome Roofing Calgary',
   });
 
-  const mainFullName = watchMain('fullName') || '';
-  const bottomFullName = watchBottom('fullName') || '';
+  const mainFullName = mainSubmittedData.fullName || watchMain('fullName') || '';
+  const bottomFullName = bottomSubmittedData.fullName || watchBottom('fullName') || '';
 
   return (
     <div className="contact-page-wrapper">

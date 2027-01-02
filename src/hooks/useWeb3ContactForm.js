@@ -5,16 +5,11 @@ import useWeb3Forms from '@web3forms/react';
 /**
  * Reusable Web3Forms React hook for contact and estimate forms.
  *
- * Adheres to the official @web3forms/react and react-hook-form integration pattern.
- *
- * @param {Object} options
- * @param {string} [options.accessKey] - Custom access key (defaults to VITE_WEB3FORMS_ACCESS_KEY or PUBLIC_ACCESS_KEY env variable)
- * @param {string} [options.fromName] - Name that appears as the sender (default: "AeroDome Roofing Calgary")
- * @param {string} [options.subject] - Subject line of the email notification
- * @param {Object} [options.settings] - Additional Web3Forms settings (e.g. replyto, redirect)
- * @param {Object} [options.defaultValues] - Initial form field values
- * @param {Function} [options.onSuccess] - Optional callback triggered on success
- * @param {Function} [options.onError] - Optional callback triggered on error
+ * Follows the official @web3forms/react + react-hook-form integration pattern:
+ * - Reads VITE_WEB3FORMS_ACCESS_KEY (or PUBLIC_ACCESS_KEY) from environment
+ * - Tracks isSubmitting, isSuccess, isSubmitSuccessful, message, errorMessage
+ * - Preserves lastSubmittedData so success states can greet the user after reset()
+ * - Handles both Web3Forms API errors and network failures gracefully
  */
 export function useWeb3ContactForm({
   accessKey,
@@ -41,13 +36,14 @@ export function useWeb3ContactForm({
   const [isSuccess, setIsSuccess] = useState(false);
   const [message, setMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [lastSubmittedData, setLastSubmittedData] = useState({});
 
-  // Read access key from environment or fallback
+  // Read access key from Vite environment variables
   const resolvedKey =
     accessKey ||
     import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ||
     import.meta.env.PUBLIC_ACCESS_KEY ||
-    'YOUR_ACCESS_KEY_HERE';
+    '';
 
   const { submit } = useWeb3Forms({
     access_key: resolvedKey,
@@ -65,23 +61,50 @@ export function useWeb3ContactForm({
     },
     onError: (msg, data) => {
       setIsSuccess(false);
-      const errMsg = msg || 'Something went wrong. Please check your information and try again.';
+      const errMsg =
+        msg || 'Something went wrong. Please check your information and try again.';
       setErrorMessage(errMsg);
       if (onError) onError(errMsg, data);
     },
   });
 
+  const handleWeb3Submit = async (formValues) => {
+    setErrorMessage('');
+
+    if (!resolvedKey || resolvedKey === 'YOUR_ACCESS_KEY_HERE') {
+      const missingKeyMsg =
+        'Form submission is not configured yet. Please set VITE_WEB3FORMS_ACCESS_KEY or call +1 333 456789.';
+      setIsSuccess(false);
+      setErrorMessage(missingKeyMsg);
+      if (onError) onError(missingKeyMsg, null);
+      return;
+    }
+
+    setLastSubmittedData(formValues);
+
+    try {
+      await submit(formValues);
+    } catch (err) {
+      const netMsg =
+        err?.message || 'Unable to send your request right now. Please try again or call +1 333 456789.';
+      setIsSuccess(false);
+      setErrorMessage(netMsg);
+      if (onError) onError(netMsg, err);
+    }
+  };
+
   const resetForm = () => {
     setIsSuccess(false);
     setMessage('');
     setErrorMessage('');
+    setLastSubmittedData({});
     reset();
   };
 
   return {
     register,
     handleSubmit,
-    onSubmit: handleSubmit(submit),
+    onSubmit: handleSubmit(handleWeb3Submit),
     reset: resetForm,
     watch,
     setValue,
@@ -92,9 +115,9 @@ export function useWeb3ContactForm({
     isSuccess,
     message,
     errorMessage,
+    lastSubmittedData,
     setErrorMessage,
   };
 }
 
 export default useWeb3ContactForm;
-
