@@ -21,6 +21,7 @@ import NavigationPage from './pages/NavigationPage';
 import BlogPage from './pages/BlogPage';
 import BlogDetailPage from './pages/BlogDetailPage';
 import ContactPage from './pages/ContactPage';
+import { Analytics } from "@vercel/analytics/react"
 
 export default function App() {
   return (
@@ -89,6 +90,7 @@ export default function App() {
 
         {/* Floating Scroll to Top */}
         <ScrollToTopButton />
+        <Analytics/>
       </div>
     </BrowserRouter>
   );
