@@ -507,6 +507,51 @@ function buildRouteList() {
     });
   }
 
+  // 9. Contact Page (+ /contact-us alias canonicalized to /contact)
+  const contactTitle = 'Contact AeroDome Roofing | Free Inspection Calgary';
+  const contactDesc =
+    'Contact AeroDome Roofing in Calgary by phone at +1 333 456789 or send a message online to book a free roof inspection and written report. Call anytime.';
+  const contactCanonical = `${SITE_DOMAIN}/contact`;
+  const contactPage = {
+    title: contactTitle,
+    description: contactDesc,
+    ogTitle: 'Contact AeroDome Roofing | Calgary Roofing Estimates',
+    ogDescription: contactDesc,
+    canonical: contactCanonical,
+    ogImage: `${SITE_DOMAIN}/about_residential_home.jpg`,
+    ogImageWidth: '1376',
+    ogImageHeight: '768',
+    ogImageAlt: 'Residential shingle roof and exterior in Calgary, Alberta',
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'ContactPage',
+          '@id': `${contactCanonical}#webpage`,
+          url: contactCanonical,
+          name: contactTitle,
+          description: contactDesc,
+          isPartOf: {
+            '@type': 'WebSite',
+            '@id': `${SITE_DOMAIN}/#website`,
+            url: `${SITE_DOMAIN}/`,
+            name: 'AeroDome Roofing'
+          },
+          about: { '@id': `${SITE_DOMAIN}/#business` }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_DOMAIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Contact', item: contactCanonical }
+          ]
+        }
+      ]
+    }
+  };
+  routes.push({ outPath: 'contact.html', ...contactPage });
+  routes.push({ outPath: 'contact-us.html', ...contactPage });
+
   return routes;
 }
 

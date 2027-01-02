@@ -19,7 +19,45 @@ import {
 } from 'lucide-react';
 import heroBg from '../assets/about_residential_home.jpg';
 import logoImg from '../assets/logo.png';
+import { SITE_DOMAIN } from '../data/servicesData';
 import { useWeb3ContactForm } from '../hooks/useWeb3ContactForm';
+
+const CONTACT_PAGE_TITLE = 'Contact AeroDome Roofing | Free Inspection Calgary';
+const CONTACT_PAGE_DESCRIPTION =
+  'Contact AeroDome Roofing in Calgary by phone at +1 333 456789 or send a message online to book a free roof inspection and written report. Call anytime.';
+const CONTACT_OG_TITLE = 'Contact AeroDome Roofing | Calgary Roofing Estimates';
+const CONTACT_CANONICAL_URL = `${SITE_DOMAIN}/contact`;
+const CONTACT_OG_IMAGE_URL = `${SITE_DOMAIN}/about_residential_home.jpg`;
+const CONTACT_OG_IMAGE_ALT = 'Residential shingle roof and exterior in Calgary, Alberta';
+
+const contactPageSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ContactPage',
+      '@id': `${CONTACT_CANONICAL_URL}#webpage`,
+      url: CONTACT_CANONICAL_URL,
+      name: CONTACT_PAGE_TITLE,
+      description: CONTACT_PAGE_DESCRIPTION,
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${SITE_DOMAIN}/#website`,
+        url: `${SITE_DOMAIN}/`,
+        name: 'AeroDome Roofing'
+      },
+      about: {
+        '@id': `${SITE_DOMAIN}/#business`
+      }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_DOMAIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Contact', item: CONTACT_CANONICAL_URL }
+      ]
+    }
+  ]
+};
 
 /* ==========================================================================
    SCROLLING MARQUEE TICKER (MATCHING DESIGN)
@@ -51,9 +89,25 @@ function ContactMarquee() {
    CONTACT PAGE COMPONENT
    ========================================================================== */
 export default function ContactPage() {
+  // Detach static Home <head> tags while ContactPage is mounted to prevent duplicates
+  useEffect(() => {
+    const staticHomeNodes = Array.from(
+      document.head.querySelectorAll('[data-static-home="true"]')
+    );
+    staticHomeNodes.forEach((node) => node.remove());
+
+    return () => {
+      staticHomeNodes.forEach((node) => {
+        if (!document.head.contains(node)) {
+          document.head.appendChild(node);
+        }
+      });
+    };
+  }, []);
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Contact Calgary Roofing Contractor | AeroDome Roofing";
+    document.title = CONTACT_PAGE_TITLE;
   }, []);
 
   // Main Contact Form Hook (Web3Forms)
@@ -93,6 +147,37 @@ export default function ContactPage() {
 
   return (
     <div className="contact-page-wrapper">
+      <title>{CONTACT_PAGE_TITLE}</title>
+      <meta name="description" content={CONTACT_PAGE_DESCRIPTION} />
+      <link rel="canonical" href={CONTACT_CANONICAL_URL} />
+      <meta name="robots" content="index, follow" />
+
+      {/* Open Graph */}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="AeroDome Roofing" />
+      <meta property="og:locale" content="en_CA" />
+      <meta property="og:url" content={CONTACT_CANONICAL_URL} />
+      <meta property="og:title" content={CONTACT_OG_TITLE} />
+      <meta property="og:description" content={CONTACT_PAGE_DESCRIPTION} />
+      <meta property="og:image" content={CONTACT_OG_IMAGE_URL} />
+      <meta property="og:image:width" content="1376" />
+      <meta property="og:image:height" content="768" />
+      <meta property="og:image:alt" content={CONTACT_OG_IMAGE_ALT} />
+
+      {/* Twitter Card */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={CONTACT_OG_TITLE} />
+      <meta name="twitter:description" content={CONTACT_PAGE_DESCRIPTION} />
+      <meta name="twitter:image" content={CONTACT_OG_IMAGE_URL} />
+      <meta name="twitter:image:alt" content={CONTACT_OG_IMAGE_ALT} />
+
+      {/* Structured Data (JSON-LD) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(contactPageSchema).replace(/</g, '\\u003c')
+        }}
+      />
 
       {/* =================================================================== */}
       {/* 1. HERO SECTION                                                     */}

@@ -703,6 +703,123 @@ for (const row of postRows) {
 }
 console.log(`\nValidated ${blogPostIndex.length} individual blog post pages.`);
 
+// ── CONTACT PAGE VALIDATION (/contact) ──
+const CONTACT_SEO = {
+  path: '/contact',
+  title: 'Contact AeroDome Roofing | Free Inspection Calgary',
+  description:
+    'Contact AeroDome Roofing in Calgary by phone at +1 333 456789 or send a message online to book a free roof inspection and written report. Call anytime.',
+  ogTitle: 'Contact AeroDome Roofing | Calgary Roofing Estimates',
+  ogImage: '/about_residential_home.jpg',
+  robots: 'index, follow',
+  confirmedPhone: '+1 333 456789'
+};
+
+const CONTACT_BANNED_CLAIMS = [
+  { token: 'best', regex: /\bbest\b/i },
+  { token: '#1', regex: /#1\b/i },
+  { token: 'trusted', regex: /\btrusted\b/i },
+  { token: '24/7', regex: /24\/7/i },
+  { token: 'same-day', regex: /\bsame-day\b/i },
+  { token: 'guaranteed', regex: /\bguaranteed\b/i },
+  { token: 'emergency', regex: /\bemergency\b/i }
+];
+
+const contactCanonical = `${SITE_DOMAIN}${CONTACT_SEO.path}`;
+const contactSource = fs.readFileSync(path.join(ROOT_DIR, 'src', 'pages', 'ContactPage.jsx'), 'utf8');
+const indexHtmlSource = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+
+if (!CONTACT_SEO.title || !CONTACT_SEO.description) {
+  errors.push('[contact] Empty title or description.');
+}
+if (CONTACT_SEO.title.length > 60) {
+  errors.push(`[contact] title exceeds 60 chars (${CONTACT_SEO.title.length}).`);
+}
+if (CONTACT_SEO.description.length > 155) {
+  errors.push(`[contact] description exceeds 155 chars (${CONTACT_SEO.description.length}).`);
+}
+if (!/\bCalgary\b/i.test(CONTACT_SEO.title)) {
+  errors.push('[contact] title lacks "Calgary".');
+}
+if (!contactCanonical.startsWith('https://')) {
+  errors.push('[contact] canonical must be absolute https.');
+}
+
+const cTitleKey = CONTACT_SEO.title.toLowerCase();
+if (seenTitles.has(cTitleKey)) {
+  errors.push(`[contact] Duplicate title with ${seenTitles.get(cTitleKey)}.`);
+} else {
+  seenTitles.set(cTitleKey, 'contact');
+}
+
+const cDescKey = CONTACT_SEO.description.toLowerCase();
+if (seenDescriptions.has(cDescKey)) {
+  errors.push(`[contact] Duplicate description with ${seenDescriptions.get(cDescKey)}.`);
+} else {
+  seenDescriptions.set(cDescKey, 'contact');
+}
+
+for (const [fieldName, value] of [
+  ['title', CONTACT_SEO.title],
+  ['description', CONTACT_SEO.description],
+  ['ogTitle', CONTACT_SEO.ogTitle]
+]) {
+  for (const pat of PLACEHOLDER_PATTERNS) {
+    if (pat.regex.test(value)) {
+      errors.push(`[contact] Placeholder "${pat.label}" found in ${fieldName}.`);
+    }
+  }
+  for (const banned of CONTACT_BANNED_CLAIMS) {
+    if (banned.regex.test(value)) {
+      errors.push(`[contact] Banned/unconfirmed word "${banned.token}" found in ${fieldName}.`);
+    }
+  }
+}
+
+// Verify phone digits match across tags, visible ContactPage.jsx, and index.html business schema
+const expectedDigits = CONTACT_SEO.confirmedPhone.replace(/\D/g, '');
+const descDigits = (CONTACT_SEO.description.match(/\+?\d[\d\s\-()]{6,}\d/) || [''])[0].replace(/\D/g, '');
+const visibleTelMatch = contactSource.match(/href="tel:([^"]+)"/);
+const visibleDigits = visibleTelMatch ? visibleTelMatch[1].replace(/\D/g, '') : '';
+const schemaTelMatch = indexHtmlSource.match(/"telephone"\s*:\s*"([^"]+)"/);
+const schemaDigits = schemaTelMatch ? schemaTelMatch[1].replace(/\D/g, '') : '';
+
+if (descDigits && descDigits !== expectedDigits) {
+  errors.push(`[contact] Phone digits in description (${descDigits}) differ from confirmed (${expectedDigits}).`);
+}
+if (visibleDigits !== expectedDigits) {
+  errors.push(`[contact] Phone digits in ContactPage.jsx tel: (${visibleDigits}) differ from confirmed (${expectedDigits}).`);
+}
+if (schemaDigits !== expectedDigits) {
+  errors.push(`[contact] Phone digits in index.html schema (${schemaDigits}) differ from confirmed (${expectedDigits}).`);
+}
+
+// Verify single #business entity in index.html
+const businessEntityDefs = indexHtmlSource.match(/"@type"\s*:\s*"RoofingContractor"/g) || [];
+if (businessEntityDefs.length !== 1) {
+  errors.push(`[contact] Expected exactly 1 RoofingContractor business entity in index.html, found ${businessEntityDefs.length}.`);
+}
+
+if (!fs.existsSync(path.join(PUBLIC_DIR, CONTACT_SEO.ogImage.replace(/^\//, '')))) {
+  errors.push(`[contact] OG image missing on disk: public${CONTACT_SEO.ogImage}`);
+}
+
+if (sitemapContent) {
+  const locTag = `<loc>${contactCanonical}</loc>`;
+  const matches = sitemapContent.split(locTag).length - 1;
+  if (matches !== 1) {
+    errors.push(`[contact] Expected ${contactCanonical} once in sitemap.xml, found ${matches}.`);
+  }
+}
+
+console.log('\n=== CONTACT PAGE SEO VALIDATION TABLE ===\n');
+console.log('| URL | Title | Desc Len | Canonical | Robots |');
+console.log('| --- | --- | --- | --- | --- |');
+console.log(
+  `| ${CONTACT_SEO.path} | ${CONTACT_SEO.title} | ${CONTACT_SEO.description.length} | ${contactCanonical} | ${CONTACT_SEO.robots} |`
+);
+console.log('\nValidated 1 contact page.');
+
 if (warnings.length > 0) {
   console.log(`\nWarnings (${warnings.length}):`);
   for (const w of warnings) {

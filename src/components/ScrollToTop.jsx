@@ -75,7 +75,7 @@ export default function ScrollToTop() {
         document.title = "Article Not Found | AeroDome Roofing";
       }
     } else if (pathname === '/contact' || pathname === '/contact-us') {
-      document.title = "Contact Calgary Roofing Contractor | AeroDome Roofing";
+      document.title = "Contact AeroDome Roofing | Free Inspection Calgary";
     } else if (pathname === '/navigation' || pathname === '/nav' || pathname === '/sitemap') {
       document.title = "Site Directory & Navigation | AeroDome Roofing Calgary";
     } else {
