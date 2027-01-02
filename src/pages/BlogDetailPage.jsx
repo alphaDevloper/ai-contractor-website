@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { 
   ArrowLeft, 
   Copy, 
@@ -10,6 +10,8 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { getBlogBySlug, getRelatedBlogs } from '../data/blogs';
+import { getBlogPostSeo } from '../data/blogSeoData';
+import { SITE_DOMAIN } from '../data/servicesData';
 import FinalCTA from '../components/FinalCTA';
 import TickerRibbon from '../components/TickerRibbon';
 import heroBg from '../assets/about_residential_home.jpg';
@@ -19,18 +21,46 @@ export default function BlogDetailPage() {
   const [copied, setCopied] = useState(false);
 
   const post = getBlogBySlug(slug);
+  const seo = post ? getBlogPostSeo(post.slug) : null;
+  const isFutureDated = seo ? new Date(seo.datePublished).getTime() > Date.now() : false;
+  const isUnavailable = !post || (seo && (seo.draft || isFutureDated));
+
+  // Detach static Home <head> tags while BlogDetailPage is mounted to prevent duplicates
+  useEffect(() => {
+    const staticHomeNodes = Array.from(
+      document.head.querySelectorAll('[data-static-home="true"]')
+    );
+    staticHomeNodes.forEach((node) => node.remove());
+
+    return () => {
+      staticHomeNodes.forEach((node) => {
+        if (!document.head.contains(node)) {
+          document.head.appendChild(node);
+        }
+      });
+    };
+  }, []);
 
   // Scroll to top and set page title whenever slug changes
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (post && post.title) {
-      document.title = `${post.title} | AeroDome Roofing Calgary`;
+    if (isUnavailable) {
+      document.title = 'Article Not Found | AeroDome Roofing';
+    } else if (seo?.title) {
+      document.title = seo.title;
     }
-  }, [slug, post]);
+  }, [slug, isUnavailable, seo]);
 
-  if (!post) {
+  // Redirect legacy slugs to their current canonical slug
+  if (post && slug && slug.toLowerCase().trim() !== post.slug) {
+    return <Navigate to={`/blog/${post.slug}`} replace />;
+  }
+
+  if (isUnavailable) {
     return (
       <div className="blog-page-wrapper" style={{ padding: '140px 24px 100px', textAlign: 'center' }}>
+        <title>Article Not Found | AeroDome Roofing</title>
+        <meta name="robots" content="noindex, follow" />
         <div className="container" style={{ maxWidth: '600px', margin: '0 auto' }}>
           <h1 style={{ color: 'var(--color-navy)', fontSize: '3rem', marginBottom: '16px' }}>ARTICLE NOT FOUND</h1>
           <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem', marginBottom: '32px' }}>
@@ -44,6 +74,67 @@ export default function BlogDetailPage() {
     );
   }
 
+  // Enforce per-post SEO registry with no silent default fallback
+  const requiredPostSeoFields = [
+    'slug',
+    'title',
+    'description',
+    'primaryKeyword',
+    'ogTitle',
+    'ogDescription',
+    'ogImage',
+    'ogImageAlt',
+    'datePublished',
+    'dateModified',
+    'category'
+  ];
+  if (!seo || requiredPostSeoFields.some((f) => !seo[f])) {
+    throw new Error(`Missing required SEO metadata for blog post "${post.slug}".`);
+  }
+
+  const canonicalUrl = `${SITE_DOMAIN}/blog/${seo.slug}`;
+  const ogImageUrl = seo.ogImage.startsWith('http')
+    ? seo.ogImage
+    : `${SITE_DOMAIN}${seo.ogImage}`;
+  const robotsContent = seo.noindex ? 'noindex, follow' : 'index, follow';
+
+  const articleAuthor =
+    seo.author && seo.author !== 'company'
+      ? { '@type': 'Person', name: seo.author }
+      : { '@id': `${SITE_DOMAIN}/#business` };
+
+  const postSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${canonicalUrl}#article`,
+        headline: (seo.headline || post.title).slice(0, 110),
+        description: seo.description,
+        image: ogImageUrl,
+        datePublished: seo.datePublished,
+        dateModified: seo.dateModified,
+        inLanguage: 'en-CA',
+        mainEntityOfPage: canonicalUrl,
+        isPartOf: {
+          '@id': `${SITE_DOMAIN}/blog#blog`
+        },
+        author: articleAuthor,
+        publisher: {
+          '@id': `${SITE_DOMAIN}/#business`
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_DOMAIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_DOMAIN}/blog` },
+          { '@type': 'ListItem', position: 3, name: post.title, item: canonicalUrl }
+        ]
+      }
+    ]
+  };
+
   const relatedPosts = getRelatedBlogs(post.slug, post.category, 3);
 
   const handleCopyLink = () => {
@@ -54,6 +145,43 @@ export default function BlogDetailPage() {
 
   return (
     <div className="blog-detail-wrapper">
+      <title>{seo.title}</title>
+      <meta name="description" content={seo.description} />
+      <link rel="canonical" href={canonicalUrl} />
+      <meta name="robots" content={robotsContent} />
+
+      {/* Open Graph (Article) */}
+      <meta property="og:type" content="article" />
+      <meta property="og:site_name" content="AeroDome Roofing" />
+      <meta property="og:locale" content="en_CA" />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:title" content={seo.ogTitle} />
+      <meta property="og:description" content={seo.ogDescription} />
+      <meta property="og:image" content={ogImageUrl} />
+      <meta property="og:image:width" content={seo.ogImageWidth || '1200'} />
+      <meta property="og:image:height" content={seo.ogImageHeight || '630'} />
+      <meta property="og:image:alt" content={seo.ogImageAlt} />
+      <meta property="article:published_time" content={seo.datePublished} />
+      <meta property="article:modified_time" content={seo.dateModified} />
+      <meta property="article:section" content={seo.category} />
+      {(seo.tags || []).map((tag) => (
+        <meta key={tag} property="article:tag" content={tag} />
+      ))}
+
+      {/* Twitter Card */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={seo.ogTitle} />
+      <meta name="twitter:description" content={seo.ogDescription} />
+      <meta name="twitter:image" content={ogImageUrl} />
+      <meta name="twitter:image:alt" content={seo.ogImageAlt} />
+
+      {/* Structured Data (JSON-LD) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(postSchema).replace(/</g, '\\u003c')
+        }}
+      />
 
       {/* ========================================================================= */}
       {/* 1. ARTICLE HERO BANNER WITH COMPACT HEIGHT                                 */}

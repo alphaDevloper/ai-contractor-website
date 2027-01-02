@@ -1,6 +1,43 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/blog/clogged-gutters-in-parkville-warning-sign",
+      "destination": "/blog/clogged-gutters-calgary-roof-warning-signs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/roof-replacement-cost-in-kansas-city-what-drives-the-price",
+      "destination": "/blog/roof-replacement-cost-calgary-what-drives-price",
+      "permanent": true
+    },
+    {
+      "source": "/blog/storm-chaser-roofers-in-overland-park-6-red-flags-homeowners-miss",
+      "destination": "/blog/storm-chaser-roofers-calgary-6-red-flags",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-file-a-roof-insurance-claim-in-lees-summit-before-winter",
+      "destination": "/blog/how-to-file-roof-insurance-claim-calgary-before-winter",
+      "permanent": true
+    },
+    {
+      "source": "/blog/grain-valley-roof-inspection-checklist-what-to-check-before-winter",
+      "destination": "/blog/calgary-roof-inspection-checklist-before-winter",
+      "permanent": true
+    },
+    {
+      "source": "/blog/7-smart-key-tips-for-fall-roof-maintenance-in-independence-homes",
+      "destination": "/blog/7-fall-roof-maintenance-tips-calgary-homeowners",
+      "permanent": true
+    },
+    {
+      "source": "/blog/busting-metal-roofing-myths-in-lees-summit-for-homeowners",
+      "destination": "/blog/metal-roofing-calgary-5-common-myths-explained",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

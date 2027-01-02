@@ -7,7 +7,7 @@ import {
   serviceAreaSeoBySlug,
   serviceAreasHubSeo
 } from '../src/data/serviceAreasData.js';
-import { blogHubSeo, blogPostIndex } from '../src/data/blogSeoData.js';
+import { blogHubSeo, blogPostIndex, VALID_BLOG_CATEGORIES } from '../src/data/blogSeoData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -501,6 +501,207 @@ console.log(
   `| ${blogHubSeo.path} | ${blogHubSeo.title} | ${blogHubSeo.description.length} | ${blogCanonical} | ${blogHubSeo.robots} |`
 );
 console.log('\nValidated 1 blog hub page.');
+
+// ── INDIVIDUAL BLOG POST PAGES VALIDATION (13) ──
+const POST_REQUIRED_FIELDS = [
+  'slug',
+  'title',
+  'description',
+  'primaryKeyword',
+  'ogTitle',
+  'ogDescription',
+  'ogImage',
+  'ogImageAlt',
+  'datePublished',
+  'dateModified',
+  'author',
+  'category',
+  'relatedService'
+];
+
+const POST_BANNED_CLAIMS = [
+  { token: 'best', regex: /\bbest\b/i },
+  { token: '#1', regex: /#1\b/i },
+  { token: 'ultimate', regex: /\bultimate\b/i },
+  { token: 'complete guide', regex: /\bcomplete guide\b/i },
+  { token: 'trusted', regex: /\btrusted\b/i },
+  { token: 'guaranteed', regex: /\bguaranteed\b/i },
+  { token: 'cheapest', regex: /\bcheapest\b/i }
+];
+
+const ISO_TZ_REGEX = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/;
+const servicePrimaryKeywords = new Set(
+  servicesShowcase.map((s) => (s.seo?.primaryKeyword || '').toLowerCase())
+);
+const validCategorySet = new Set(VALID_BLOG_CATEGORIES);
+const vercelJsonText = fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8');
+
+const seenPostSlugs = new Set();
+const seenPostKeywords = new Set();
+const postRows = [];
+
+for (const post of blogPostIndex) {
+  const label = `post:${post.slug}`;
+
+  for (const field of POST_REQUIRED_FIELDS) {
+    if (!post[field] || (typeof post[field] === 'string' && post[field].trim() === '')) {
+      errors.push(`[${label}] Missing required field "${field}".`);
+    }
+  }
+
+  if (seenPostSlugs.has(post.slug)) {
+    errors.push(`[${label}] Duplicate post slug.`);
+  }
+  seenPostSlugs.add(post.slug);
+
+  if (!blogsSource.includes(`'${post.slug}'`)) {
+    errors.push(`[${label}] Slug not found in src/data/blogs.js.`);
+  }
+
+  const pk = (post.primaryKeyword || '').toLowerCase();
+  if (seenPostKeywords.has(pk)) {
+    errors.push(`[${label}] Duplicate primaryKeyword "${post.primaryKeyword}".`);
+  }
+  seenPostKeywords.add(pk);
+  if (servicePrimaryKeywords.has(pk)) {
+    errors.push(`[${label}] primaryKeyword "${post.primaryKeyword}" overlaps a service page primaryKeyword.`);
+  }
+
+  const tKey = (post.title || '').toLowerCase();
+  if (seenTitles.has(tKey)) {
+    errors.push(`[${label}] Duplicate title with ${seenTitles.get(tKey)}: "${post.title}".`);
+  } else {
+    seenTitles.set(tKey, label);
+  }
+
+  const dKey = (post.description || '').toLowerCase();
+  if (seenDescriptions.has(dKey)) {
+    errors.push(`[${label}] Duplicate description with ${seenDescriptions.get(dKey)}: "${post.description}".`);
+  } else {
+    seenDescriptions.set(dKey, label);
+  }
+
+  const ogKey = (post.ogTitle || '').toLowerCase();
+  if (seenOgTitles.has(ogKey)) {
+    errors.push(`[${label}] Duplicate ogTitle with ${seenOgTitles.get(ogKey)}: "${post.ogTitle}".`);
+  } else {
+    seenOgTitles.set(ogKey, label);
+  }
+
+  if (post.title && post.title.length > 60) {
+    errors.push(`[${label}] title exceeds 60 chars (${post.title.length}): "${post.title}".`);
+  }
+  if (post.description && post.description.length > 155) {
+    errors.push(`[${label}] description exceeds 155 chars (${post.description.length}): "${post.description}".`);
+  }
+  if (post.description && post.description.length < 110) {
+    warnings.push(`[${label}] description is short (${post.description.length} chars).`);
+  }
+  if (post.title && /\b\d{4}\b/.test(post.title)) {
+    errors.push(`[${label}] title contains a 4-digit year: "${post.title}".`);
+  }
+
+  for (const [fieldName, value] of [
+    ['title', post.title],
+    ['description', post.description],
+    ['ogTitle', post.ogTitle],
+    ['ogDescription', post.ogDescription]
+  ]) {
+    if (!value) continue;
+    for (const pat of PLACEHOLDER_PATTERNS) {
+      if (pat.regex.test(value)) {
+        errors.push(`[${label}] Placeholder "${pat.label}" found in ${fieldName}.`);
+      }
+    }
+    for (const banned of POST_BANNED_CLAIMS) {
+      if (banned.regex.test(value) && !post.claimsConfirmed) {
+        errors.push(`[${label}] Banned word "${banned.token}" found in ${fieldName}.`);
+      }
+    }
+    if (!post.claimsConfirmed && (fieldName === 'title' || fieldName === 'description')) {
+      if (/[%$]|\b\d+\b/.test(value)) {
+        errors.push(`[${label}] Unconfirmed stat/number/currency found in ${fieldName}: "${value}".`);
+      }
+    }
+  }
+
+  if (!ISO_TZ_REGEX.test(post.datePublished || '')) {
+    errors.push(`[${label}] datePublished must be ISO 8601 with timezone: "${post.datePublished}".`);
+  }
+  if (!ISO_TZ_REGEX.test(post.dateModified || '')) {
+    errors.push(`[${label}] dateModified must be ISO 8601 with timezone: "${post.dateModified}".`);
+  }
+  const pubMs = Date.parse(post.datePublished);
+  const modMs = Date.parse(post.dateModified);
+  if (!Number.isNaN(pubMs) && !Number.isNaN(modMs) && modMs < pubMs) {
+    errors.push(`[${label}] dateModified (${post.dateModified}) is before datePublished (${post.datePublished}).`);
+  }
+  if (!post.draft && !Number.isNaN(pubMs) && pubMs > Date.now()) {
+    errors.push(`[${label}] Published post has a future datePublished (${post.datePublished}).`);
+  }
+
+  if (!validCategorySet.has(post.category)) {
+    errors.push(`[${label}] Invalid category "${post.category}".`);
+  }
+
+  if (post.ogImage) {
+    const relPath = post.ogImage.replace(/^\//, '');
+    if (!fs.existsSync(path.join(PUBLIC_DIR, relPath))) {
+      errors.push(`[${label}] OG image file not found on disk: public/${relPath}`);
+    }
+  }
+
+  const postCanonical = `${SITE_DOMAIN}/blog/${post.slug}`;
+  if (!postCanonical.startsWith('https://')) {
+    errors.push(`[${label}] Canonical URL must start with https://.`);
+  }
+
+  if (sitemapContent) {
+    const locTag = `<loc>${postCanonical}</loc>`;
+    const matches = sitemapContent.split(locTag).length - 1;
+    if (post.draft || post.noindex) {
+      if (matches > 0) {
+        errors.push(`[${label}] Draft/noindex post must not appear in sitemap.xml.`);
+      }
+    } else if (matches === 0) {
+      errors.push(`[${label}] Missing from public/sitemap.xml: ${postCanonical}`);
+    } else if (matches > 1) {
+      errors.push(`[${label}] Appears ${matches} times in public/sitemap.xml: ${postCanonical}`);
+    }
+  }
+
+  if (post.legacySlug && !vercelJsonText.includes(`/blog/${post.legacySlug}`)) {
+    errors.push(`[${label}] Missing 301 redirect in vercel.json for legacySlug "/blog/${post.legacySlug}".`);
+  }
+
+  // Warning: H1 vs primaryKeyword alignment
+  const h1 = (post.headline || '').toLowerCase();
+  const kwWords = pk.split(/\s+/).filter((w) => w.length > 2 && w !== 'calgary' && w !== 'alberta');
+  if (!kwWords.some((w) => h1.includes(w))) {
+    warnings.push(`[${label}] H1 ("${post.headline}") lacks words from primaryKeyword ("${post.primaryKeyword}").`);
+  }
+
+  postRows.push({
+    slug: post.slug,
+    title: post.title,
+    titleLen: post.title.length,
+    descLen: post.description.length,
+    primaryKeyword: post.primaryKeyword,
+    published: post.datePublished.slice(0, 10),
+    modified: post.dateModified.slice(0, 10),
+    ogImage: post.ogImage
+  });
+}
+
+console.log('\n=== BLOG POST SEO VALIDATION TABLE ===\n');
+console.log('| Slug | Title | Len | Desc Len | Primary Keyword | Published | Modified | OG Image |');
+console.log('| --- | --- | --- | --- | --- | --- | --- | --- |');
+for (const row of postRows) {
+  console.log(
+    `| ${row.slug} | ${row.title} | ${row.titleLen} | ${row.descLen} | ${row.primaryKeyword} | ${row.published} | ${row.modified} | ${row.ogImage} |`
+  );
+}
+console.log(`\nValidated ${blogPostIndex.length} individual blog post pages.`);
 
 if (warnings.length > 0) {
   console.log(`\nWarnings (${warnings.length}):`);

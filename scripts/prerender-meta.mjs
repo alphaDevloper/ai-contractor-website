@@ -34,12 +34,13 @@ function escapeHtml(str) {
 
 function buildHeadTags(page) {
   const jsonLd = JSON.stringify(page.schema).replace(/</g, '\\u003c');
-  return [
+  const ogType = page.ogType || 'website';
+  const tags = [
     `    <title data-static-route="true">${escapeHtml(page.title)}</title>`,
     `    <meta data-static-route="true" name="description" content="${escapeAttr(page.description)}" />`,
     `    <link data-static-route="true" rel="canonical" href="${escapeAttr(page.canonical)}" />`,
-    `    <meta data-static-route="true" name="robots" content="index, follow" />`,
-    `    <meta data-static-route="true" property="og:type" content="website" />`,
+    `    <meta data-static-route="true" name="robots" content="${escapeAttr(page.robots || 'index, follow')}" />`,
+    `    <meta data-static-route="true" property="og:type" content="${escapeAttr(ogType)}" />`,
     `    <meta data-static-route="true" property="og:site_name" content="AeroDome Roofing" />`,
     `    <meta data-static-route="true" property="og:locale" content="en_CA" />`,
     `    <meta data-static-route="true" property="og:url" content="${escapeAttr(page.canonical)}" />`,
@@ -48,14 +49,34 @@ function buildHeadTags(page) {
     `    <meta data-static-route="true" property="og:image" content="${escapeAttr(page.ogImage)}" />`,
     `    <meta data-static-route="true" property="og:image:width" content="${escapeAttr(page.ogImageWidth || '1200')}" />`,
     `    <meta data-static-route="true" property="og:image:height" content="${escapeAttr(page.ogImageHeight || '630')}" />`,
-    `    <meta data-static-route="true" property="og:image:alt" content="${escapeAttr(page.ogImageAlt)}" />`,
+    `    <meta data-static-route="true" property="og:image:alt" content="${escapeAttr(page.ogImageAlt)}" />`
+  ];
+
+  if (ogType === 'article') {
+    if (page.datePublished) {
+      tags.push(`    <meta data-static-route="true" property="article:published_time" content="${escapeAttr(page.datePublished)}" />`);
+    }
+    if (page.dateModified) {
+      tags.push(`    <meta data-static-route="true" property="article:modified_time" content="${escapeAttr(page.dateModified)}" />`);
+    }
+    if (page.section) {
+      tags.push(`    <meta data-static-route="true" property="article:section" content="${escapeAttr(page.section)}" />`);
+    }
+    for (const tag of page.tags || []) {
+      tags.push(`    <meta data-static-route="true" property="article:tag" content="${escapeAttr(tag)}" />`);
+    }
+  }
+
+  tags.push(
     `    <meta data-static-route="true" name="twitter:card" content="summary_large_image" />`,
     `    <meta data-static-route="true" name="twitter:title" content="${escapeAttr(page.twitterTitle || page.ogTitle)}" />`,
     `    <meta data-static-route="true" name="twitter:description" content="${escapeAttr(page.twitterDescription || page.ogDescription)}" />`,
     `    <meta data-static-route="true" name="twitter:image" content="${escapeAttr(page.ogImage)}" />`,
     `    <meta data-static-route="true" name="twitter:image:alt" content="${escapeAttr(page.ogImageAlt)}" />`,
     `    <script data-static-route="true" type="application/ld+json">${jsonLd}</script>`
-  ].join('\n');
+  );
+
+  return tags.join('\n');
 }
 
 function stripStaticHomeTags(html) {
@@ -413,7 +434,7 @@ function buildRouteList() {
           },
           blogPost: blogPostIndex.map((post) => ({
             '@type': 'BlogPosting',
-            headline: post.title,
+            headline: post.headline,
             url: `${SITE_DOMAIN}/blog/${post.slug}`,
             datePublished: post.datePublished
           }))
@@ -428,6 +449,63 @@ function buildRouteList() {
       ]
     }
   });
+
+  // 8. All 13 Published Blog Post Pages (/blog/:slug)
+  for (const post of blogPostIndex) {
+    if (post.draft) continue;
+    const canonical = `${SITE_DOMAIN}/blog/${post.slug}`;
+    const ogImage = post.ogImage.startsWith('http') ? post.ogImage : `${SITE_DOMAIN}${post.ogImage}`;
+    const authorSchema =
+      post.author && post.author !== 'company'
+        ? { '@type': 'Person', name: post.author }
+        : { '@id': `${SITE_DOMAIN}/#business` };
+
+    routes.push({
+      outPath: path.join('blog', `${post.slug}.html`),
+      ogType: 'article',
+      robots: post.noindex ? 'noindex, follow' : 'index, follow',
+      title: post.title,
+      description: post.description,
+      ogTitle: post.ogTitle,
+      ogDescription: post.ogDescription,
+      canonical,
+      ogImage,
+      ogImageWidth: post.ogImageWidth || '1200',
+      ogImageHeight: post.ogImageHeight || '630',
+      ogImageAlt: post.ogImageAlt,
+      datePublished: post.datePublished,
+      dateModified: post.dateModified,
+      section: post.category,
+      tags: post.tags,
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BlogPosting',
+            '@id': `${canonical}#article`,
+            headline: (post.headline || post.title).slice(0, 110),
+            description: post.description,
+            image: ogImage,
+            datePublished: post.datePublished,
+            dateModified: post.dateModified,
+            inLanguage: 'en-CA',
+            mainEntityOfPage: canonical,
+            isPartOf: { '@id': `${SITE_DOMAIN}/blog#blog` },
+            author: authorSchema,
+            publisher: { '@id': `${SITE_DOMAIN}/#business` }
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_DOMAIN}/` },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_DOMAIN}/blog` },
+              { '@type': 'ListItem', position: 3, name: post.headline, item: canonical }
+            ]
+          }
+        ]
+      }
+    });
+  }
 
   return routes;
 }

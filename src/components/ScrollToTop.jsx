@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { getServiceDetail } from '../data/servicesData';
 import { getServiceAreaDetail, serviceAreasHubSeo } from '../data/serviceAreasData';
 import { getBlogBySlug } from '../data/blogs';
-import { blogHubSeo } from '../data/blogSeoData';
+import { blogHubSeo, getBlogPostSeo } from '../data/blogSeoData';
 
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -68,11 +68,11 @@ export default function ScrollToTop() {
       document.title = blogHubSeo.title;
     } else if (pathname.startsWith('/blog/') || pathname.startsWith('/blogs/')) {
       const slug = pathname.replace(/^\/blogs?\//, '');
-      const post = getBlogBySlug(slug);
-      if (post && post.title) {
-        document.title = `${post.title} | AeroDome Roofing Calgary`;
+      const postSeo = getBlogPostSeo(slug);
+      if (postSeo && postSeo.title) {
+        document.title = postSeo.title;
       } else {
-        document.title = "Roofing Guide | AeroDome Roofing Calgary";
+        document.title = "Article Not Found | AeroDome Roofing";
       }
     } else if (pathname === '/contact' || pathname === '/contact-us') {
       document.title = "Contact Calgary Roofing Contractor | AeroDome Roofing";
