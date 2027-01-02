@@ -7,6 +7,7 @@ import {
   serviceAreaSeoBySlug,
   serviceAreasHubSeo
 } from '../src/data/serviceAreasData.js';
+import { blogHubSeo, blogPostIndex } from '../src/data/blogSeoData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -403,6 +404,103 @@ for (const row of areaRows) {
   );
 }
 console.log(`\nValidated ${areaSlugs.length} curated service area detail pages.`);
+
+// ── BLOG HUB PAGE VALIDATION (/blog) ──
+const BLOG_BANNED_CLAIMS = [
+  { token: 'best', regex: /\bbest\b/i },
+  { token: '#1', regex: /#1\b/i },
+  { token: 'ultimate', regex: /\bultimate\b/i },
+  { token: 'trusted', regex: /\btrusted\b/i },
+  { token: 'weekly', regex: /\bweekly\b/i },
+  { token: 'daily', regex: /\bdaily\b/i },
+  { token: 'guaranteed', regex: /\bguaranteed\b/i }
+];
+
+const blogsSource = fs.readFileSync(path.join(ROOT_DIR, 'src', 'data', 'blogs.js'), 'utf8');
+const blogCanonical = `${SITE_DOMAIN}${blogHubSeo.path}`;
+
+if (!blogHubSeo.title || !blogHubSeo.description) {
+  errors.push('[blog] Empty title or description.');
+}
+if (!blogCanonical.startsWith('https://')) {
+  errors.push('[blog] Canonical must be absolute https.');
+}
+if (blogHubSeo.title.length > 60) {
+  errors.push(`[blog] title exceeds 60 chars (${blogHubSeo.title.length}): "${blogHubSeo.title}".`);
+}
+if (blogHubSeo.description.length > 155) {
+  errors.push(`[blog] description exceeds 155 chars (${blogHubSeo.description.length}): "${blogHubSeo.description}".`);
+}
+if (!/\bCalgary\b/i.test(blogHubSeo.title)) {
+  errors.push(`[blog] title lacks "Calgary": "${blogHubSeo.title}".`);
+}
+if (/\b\d{4}\b/.test(blogHubSeo.title)) {
+  errors.push(`[blog] title must not contain a 4-digit year: "${blogHubSeo.title}".`);
+}
+
+const blogTitleKey = blogHubSeo.title.toLowerCase();
+if (seenTitles.has(blogTitleKey)) {
+  errors.push(`[blog] Duplicate title with ${seenTitles.get(blogTitleKey)}: "${blogHubSeo.title}".`);
+} else {
+  seenTitles.set(blogTitleKey, 'blog');
+}
+
+const blogDescKey = blogHubSeo.description.toLowerCase();
+if (seenDescriptions.has(blogDescKey)) {
+  errors.push(`[blog] Duplicate description with ${seenDescriptions.get(blogDescKey)}: "${blogHubSeo.description}".`);
+} else {
+  seenDescriptions.set(blogDescKey, 'blog');
+}
+
+for (const [fieldName, value] of [
+  ['title', blogHubSeo.title],
+  ['description', blogHubSeo.description],
+  ['ogTitle', blogHubSeo.ogTitle],
+  ['ogDescription', blogHubSeo.ogDescription]
+]) {
+  if (!value) continue;
+  for (const pat of PLACEHOLDER_PATTERNS) {
+    if (pat.regex.test(value)) {
+      errors.push(`[blog] Placeholder "${pat.label}" found in ${fieldName}.`);
+    }
+  }
+  for (const banned of BLOG_BANNED_CLAIMS) {
+    if (banned.regex.test(value)) {
+      errors.push(`[blog] Banned/unconfirmed word "${banned.token}" found in ${fieldName}.`);
+    }
+  }
+}
+
+if (blogHubSeo.ogImage) {
+  const relPath = blogHubSeo.ogImage.replace(/^\//, '');
+  if (!fs.existsSync(path.join(PUBLIC_DIR, relPath))) {
+    errors.push(`[blog] OG image file not found on disk: public/${relPath}`);
+  }
+}
+
+for (const post of blogPostIndex) {
+  if (!blogsSource.includes(`'${post.slug}'`)) {
+    errors.push(`[blog] JSON-LD blogPost slug "${post.slug}" not found in src/data/blogs.js.`);
+  }
+}
+
+if (sitemapContent) {
+  const locTag = `<loc>${blogCanonical}</loc>`;
+  const matches = sitemapContent.split(locTag).length - 1;
+  if (matches === 0) {
+    errors.push(`[blog] Missing from public/sitemap.xml: ${blogCanonical}`);
+  } else if (matches > 1) {
+    errors.push(`[blog] Appears ${matches} times in public/sitemap.xml: ${blogCanonical}`);
+  }
+}
+
+console.log('\n=== BLOG HUB SEO VALIDATION TABLE ===\n');
+console.log('| URL | Title | Desc Len | Canonical | Robots |');
+console.log('| --- | --- | --- | --- | --- |');
+console.log(
+  `| ${blogHubSeo.path} | ${blogHubSeo.title} | ${blogHubSeo.description.length} | ${blogCanonical} | ${blogHubSeo.robots} |`
+);
+console.log('\nValidated 1 blog hub page.');
 
 if (warnings.length > 0) {
   console.log(`\nWarnings (${warnings.length}):`);

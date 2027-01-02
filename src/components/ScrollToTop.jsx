@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { getServiceDetail } from '../data/servicesData';
 import { getServiceAreaDetail, serviceAreasHubSeo } from '../data/serviceAreasData';
 import { getBlogBySlug } from '../data/blogs';
+import { blogHubSeo } from '../data/blogSeoData';
 
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -64,7 +65,7 @@ export default function ScrollToTop() {
         document.title = "Service Area | AeroDome Roofing";
       }
     } else if (pathname === '/blog' || pathname === '/blogs') {
-      document.title = "Calgary Roofing Tips & Guides | AeroDome Roofing Blog";
+      document.title = blogHubSeo.title;
     } else if (pathname.startsWith('/blog/') || pathname.startsWith('/blogs/')) {
       const slug = pathname.replace(/^\/blogs?\//, '');
       const post = getBlogBySlug(slug);

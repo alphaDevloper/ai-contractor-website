@@ -1,11 +1,53 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { BLOG_CATEGORIES, blogPosts, getFeaturedBlog } from '../data/blogs';
+import { BLOG_POSTS_PER_PAGE, blogHubSeo, blogPostIndex } from '../data/blogSeoData';
+import { SITE_DOMAIN } from '../data/servicesData';
 import FinalCTA from '../components/FinalCTA';
 import TickerRibbon from '../components/TickerRibbon';
 import heroBg from '../assets/about_residential_home.jpg';
 
-const POSTS_PER_PAGE = 6;
+const POSTS_PER_PAGE = BLOG_POSTS_PER_PAGE;
+const BLOG_CANONICAL_URL = `${SITE_DOMAIN}${blogHubSeo.path}`;
+const BLOG_OG_IMAGE_URL = blogHubSeo.ogImage.startsWith('http')
+  ? blogHubSeo.ogImage
+  : `${SITE_DOMAIN}${blogHubSeo.ogImage}`;
+
+const blogHubSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Blog',
+      '@id': `${BLOG_CANONICAL_URL}#blog`,
+      url: BLOG_CANONICAL_URL,
+      name: blogHubSeo.title,
+      description: blogHubSeo.description,
+      inLanguage: 'en-CA',
+      publisher: {
+        '@id': `${SITE_DOMAIN}/#business`
+      },
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${SITE_DOMAIN}/#website`,
+        url: `${SITE_DOMAIN}/`,
+        name: 'AeroDome Roofing'
+      },
+      blogPost: blogPostIndex.map((post) => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        url: `${SITE_DOMAIN}/blog/${post.slug}`,
+        datePublished: post.datePublished
+      }))
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_DOMAIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: BLOG_CANONICAL_URL }
+      ]
+    }
+  ]
+};
 
 export default function BlogPage() {
   const [selectedCategory, setSelectedCategory] = useState('All Posts');
@@ -14,9 +56,26 @@ export default function BlogPage() {
 
   const featuredPost = getFeaturedBlog();
 
+  // Detach static Home <head> tags while BlogPage is mounted to prevent duplicates
+  useEffect(() => {
+    const staticHomeNodes = Array.from(
+      document.head.querySelectorAll('[data-static-home="true"]')
+    );
+    staticHomeNodes.forEach((node) => node.remove());
+
+    return () => {
+      staticHomeNodes.forEach((node) => {
+        if (!document.head.contains(node)) {
+          document.head.appendChild(node);
+        }
+      });
+    };
+  }, []);
+
   // Scroll to top on initial page mount
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.title = blogHubSeo.title;
   }, []);
 
   // Filter posts (excluding featured post in the standard grid when on ALL, or filtering properly)
@@ -47,6 +106,37 @@ export default function BlogPage() {
 
   return (
     <div className="blog-page-wrapper">
+      <title>{blogHubSeo.title}</title>
+      <meta name="description" content={blogHubSeo.description} />
+      <link rel="canonical" href={BLOG_CANONICAL_URL} />
+      <meta name="robots" content={blogHubSeo.robots} />
+
+      {/* Open Graph */}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="AeroDome Roofing" />
+      <meta property="og:locale" content="en_CA" />
+      <meta property="og:url" content={BLOG_CANONICAL_URL} />
+      <meta property="og:title" content={blogHubSeo.ogTitle} />
+      <meta property="og:description" content={blogHubSeo.ogDescription} />
+      <meta property="og:image" content={BLOG_OG_IMAGE_URL} />
+      <meta property="og:image:width" content={blogHubSeo.ogImageWidth} />
+      <meta property="og:image:height" content={blogHubSeo.ogImageHeight} />
+      <meta property="og:image:alt" content={blogHubSeo.ogImageAlt} />
+
+      {/* Twitter Card */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={blogHubSeo.ogTitle} />
+      <meta name="twitter:description" content={blogHubSeo.ogDescription} />
+      <meta name="twitter:image" content={BLOG_OG_IMAGE_URL} />
+      <meta name="twitter:image:alt" content={blogHubSeo.ogImageAlt} />
+
+      {/* Structured Data (JSON-LD) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(blogHubSchema).replace(/</g, '\\u003c')
+        }}
+      />
 
       {/* ========================================================================= */}
       {/* 1. HERO SECTION                                                           */}
@@ -219,16 +309,16 @@ export default function BlogPage() {
                 PREV
               </button>
 
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNumItem) => (
                 <button
-                  key={pageNum}
+                  key={pageNumItem}
                   type="button"
-                  className={`pagination-btn ${currentPage === pageNum ? 'active' : ''}`}
-                  onClick={() => handlePageChange(pageNum)}
-                  aria-label={`Page ${pageNum}`}
-                  aria-current={currentPage === pageNum ? 'page' : undefined}
+                  className={`pagination-btn ${currentPage === pageNumItem ? 'active' : ''}`}
+                  onClick={() => handlePageChange(pageNumItem)}
+                  aria-label={`Page ${pageNumItem}`}
+                  aria-current={currentPage === pageNumItem ? 'page' : undefined}
                 >
-                  {pageNum}
+                  {pageNumItem}
                 </button>
               ))}
 

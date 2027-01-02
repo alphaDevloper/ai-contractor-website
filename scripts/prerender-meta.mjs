@@ -9,6 +9,7 @@ import {
   serviceAreaDetails,
   serviceAreaSeoBySlug
 } from '../src/data/serviceAreasData.js';
+import { blogHubSeo, blogPostIndex } from '../src/data/blogSeoData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -376,6 +377,57 @@ function buildRouteList() {
       schema: { '@context': 'https://schema.org', '@graph': graph }
     });
   }
+
+  // 7. Blog Hub Page (/blog only)
+  const blogCanonical = `${SITE_DOMAIN}${blogHubSeo.path}`;
+  const blogOgImage = blogHubSeo.ogImage.startsWith('http')
+    ? blogHubSeo.ogImage
+    : `${SITE_DOMAIN}${blogHubSeo.ogImage}`;
+  routes.push({
+    outPath: 'blog.html',
+    title: blogHubSeo.title,
+    description: blogHubSeo.description,
+    ogTitle: blogHubSeo.ogTitle,
+    ogDescription: blogHubSeo.ogDescription,
+    canonical: blogCanonical,
+    ogImage: blogOgImage,
+    ogImageWidth: blogHubSeo.ogImageWidth || '1200',
+    ogImageHeight: blogHubSeo.ogImageHeight || '630',
+    ogImageAlt: blogHubSeo.ogImageAlt,
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Blog',
+          '@id': `${blogCanonical}#blog`,
+          url: blogCanonical,
+          name: blogHubSeo.title,
+          description: blogHubSeo.description,
+          inLanguage: 'en-CA',
+          publisher: { '@id': `${SITE_DOMAIN}/#business` },
+          isPartOf: {
+            '@type': 'WebSite',
+            '@id': `${SITE_DOMAIN}/#website`,
+            url: `${SITE_DOMAIN}/`,
+            name: 'AeroDome Roofing'
+          },
+          blogPost: blogPostIndex.map((post) => ({
+            '@type': 'BlogPosting',
+            headline: post.title,
+            url: `${SITE_DOMAIN}/blog/${post.slug}`,
+            datePublished: post.datePublished
+          }))
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_DOMAIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Blog', item: blogCanonical }
+          ]
+        }
+      ]
+    }
+  });
 
   return routes;
 }
